@@ -136,4 +136,17 @@ class HomepageTest extends TestCase
         $this->assertFileExists($buildingGlb);
         $this->assertSame('glTF', substr((string) file_get_contents($buildingGlb, false, null, 0, 4), 0, 4));
     }
+
+    public function test_reverse_proxy_https_headers_generate_https_asset_and_form_urls(): void
+    {
+        $html = $this->withHeaders([
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'hostel-single.onrender.com',
+            'X-Forwarded-Port' => '443',
+        ])->get('https://hostel-single.onrender.com/')->assertStatus(200)->getContent();
+
+        $this->assertMatchesRegularExpression('/href="https:\/\/hostel-single\.onrender\.com\/build\/assets\/app-[^"]+\.css"/i', $html);
+        $this->assertMatchesRegularExpression('/src="https:\/\/hostel-single\.onrender\.com\/build\/assets\/app-[^"]+\.js"/i', $html);
+        $this->assertStringContainsString('action="https://hostel-single.onrender.com/admission-enquiry"', $html);
+    }
 }

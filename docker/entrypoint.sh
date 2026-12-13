@@ -25,7 +25,8 @@ mkdir -p /var/www/html/storage/framework/cache \
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Cache configuration, routes, and views for production
+# Clear any stale caches and rebuild production caches
+php artisan optimize:clear
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
