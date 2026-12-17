@@ -14,18 +14,13 @@
     },
     "dependencies": {
         "@fontsource/cormorant-garamond": "^5.3.1",
-        "@fontsource/dm-sans": "^5.3.1",
-        "@fontsource/ibm-plex-mono": "^5.3.2",
-        "@fontsource/instrument-serif": "^5.3.1",
-        "@fontsource/jetbrains-mono": "^5.3.1",
         "@fontsource/manrope": "^5.3.2",
-        "@fontsource/newsreader": "^5.3.1",
         "@fontsource/playfair-display": "^5.3.1",
         "@popperjs/core": "^2.11.8",
         "alpinejs": "^3.17.6",
         "bootstrap": "5.3",
         "bootstrap-icons": "^1.13.2",
         "gsap": "^3.15.1",
-        "three": "^0.187.0"
+        "leaflet": "^1.9.4"
     }
 }

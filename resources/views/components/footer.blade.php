@@ -1,30 +1,43 @@
+@props(['socialLinks' => [], 'visitorStats' => null])
+
 <style>
     /* =====================================================================
-       SECTION 15: HOSPITALITY BRAND FOOTER
+       SECTION 15: SEPARATE WARM-IVORY LUXURY FOOTER + LEFT ARCH ILLUSTRATION
     ===================================================================== */
     .shms-footer {
-        background-color: var(--shms-obsidian);
-        color: rgba(233, 223, 204, 0.78);
-        border-top: 1px solid rgba(185, 154, 104, 0.35);
+        position: relative;
+        background-color: var(--shms-bg);
+        color: var(--shms-heading);
+        border-top: 2px solid var(--shms-champagne);
+        overflow: hidden;
     }
 
-    .shms-footer-cta-band {
-        border-bottom: 1px solid rgba(250, 248, 243, 0.1);
-        padding: 3.25rem 0;
+    .shms-footer-arch-bg {
+        position: absolute;
+        left: -24px;
+        bottom: 44px;
+        width: 240px;
+        height: 290px;
+        pointer-events: none;
+        opacity: 0.45;
+        z-index: 0;
     }
 
     .shms-footer-main {
-        padding: 4.25rem 0 3.5rem;
-        border-bottom: 1px solid rgba(250, 248, 243, 0.09);
+        position: relative;
+        z-index: 1;
+        padding: 3.65rem 0 2.9rem;
+        border-bottom: 1px solid var(--shms-border);
     }
 
     .shms-footer-col-title {
-        font-family: var(--shms-font-mono);
-        font-size: 0.72rem;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        color: var(--shms-gold);
-        margin-bottom: 1.25rem;
+        font-family: var(--shms-font-sans);
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--shms-primary);
+        margin-bottom: 1.05rem;
     }
 
     .shms-footer-nav {
@@ -33,232 +46,332 @@
         margin: 0;
     }
     .shms-footer-nav li + li {
-        margin-top: 0.65rem;
+        margin-top: 0.58rem;
     }
     .shms-footer-nav a,
     .shms-footer-nav button {
+        display: inline-block;
         background: none;
         border: none;
         padding: 0;
-        color: rgba(250, 248, 243, 0.8) !important;
+        color: var(--shms-heading) !important;
         text-decoration: none !important;
         font-family: var(--shms-font-sans);
-        font-size: 0.9rem;
-        font-weight: 400;
+        font-size: 0.89rem;
+        font-weight: 500;
+        line-height: 1.45;
         cursor: pointer;
-        transition: color 0.18s ease;
+        transition: color 0.22s ease, transform 0.22s ease;
     }
     .shms-footer-nav a:hover,
-    .shms-footer-nav button:hover {
-        color: var(--shms-gold) !important;
+    .shms-footer-nav a:focus-visible,
+    .shms-footer-nav button:hover,
+    .shms-footer-nav button:focus-visible {
+        color: var(--shms-primary) !important;
+        transform: translateX(3px);
     }
 
-    .shms-footer-address {
-        border-top: 1px solid rgba(250, 248, 243, 0.1);
-        padding-top: 1.15rem;
-        margin-top: 1.35rem;
-        font-size: 0.85rem;
-        line-height: 1.65;
-        color: rgba(233, 223, 204, 0.75);
+    .shms-footer-contact-link {
+        color: var(--shms-heading) !important;
+        text-decoration: none !important;
+        transition: color 0.2s ease;
+    }
+    .shms-footer-contact-link:hover,
+    .shms-footer-contact-link:focus-visible {
+        color: var(--shms-primary) !important;
+    }
+
+    .shms-social-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 1.15rem;
+    }
+    .shms-social-link {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        color: var(--shms-primary) !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.92rem;
+        transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shms-social-link:hover,
+    .shms-social-link:focus-visible {
+        background-color: var(--shms-secondary);
+        border-color: var(--shms-champagne);
+        color: var(--shms-heading) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(84, 38, 56, 0.1);
     }
 
     .shms-footer-bottom {
-        padding: 1.4rem 0;
+        position: relative;
+        z-index: 1;
+        background-color: var(--shms-blush);
+        padding: 1.15rem 0;
         font-size: 0.82rem;
-        color: rgba(233, 223, 204, 0.62);
+        color: var(--shms-muted);
     }
     .shms-footer-legal button {
         background: none;
         border: none;
         padding: 0;
-        color: rgba(233, 223, 204, 0.74);
+        color: var(--shms-heading);
         font-size: 0.82rem;
-        transition: color 0.18s ease;
+        font-weight: 600;
+        transition: color 0.2s ease;
     }
-    .shms-footer-legal button:hover {
-        color: var(--shms-gold);
+    .shms-footer-legal button:hover,
+    .shms-footer-legal button:focus-visible {
+        color: var(--shms-primary);
     }
 
-    .shms-top-btn {
+    .shms-visitor-pill {
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        padding: 0.4rem 0.8rem;
-        border-radius: 2px;
-        border: 1px solid rgba(233, 223, 204, 0.2);
-        color: var(--shms-soft-white) !important;
-        text-decoration: none !important;
-        font-family: var(--shms-font-mono);
-        font-size: 0.72rem;
-        transition: border-color 0.18s ease, color 0.18s ease;
+        gap: 0.5rem;
+        padding: 0.3rem 0.85rem 0.3rem 0.38rem;
+        border-radius: 999px;
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        box-shadow: 0 2px 10px rgba(84, 38, 56, 0.05);
+        color: var(--shms-muted);
+        font-size: 0.77rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .shms-top-btn:hover {
-        border-color: var(--shms-gold);
-        color: var(--shms-gold) !important;
+    .shms-visitor-pill:hover {
+        border-color: var(--shms-champagne);
+        box-shadow: 0 4px 14px rgba(84, 38, 56, 0.08);
+    }
+    .shms-visitor-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: var(--shms-blush);
+        border: 1px solid rgba(217, 180, 119, 0.55);
+        color: var(--shms-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.74rem;
+        flex-shrink: 0;
+    }
+    .shms-visitor-label {
+        font-weight: 500;
+        color: var(--shms-muted);
+    }
+    .shms-visitor-num {
+        color: var(--shms-heading);
+        font-weight: 700;
+    }
+    .shms-visitor-unavailable {
+        color: var(--shms-subtle);
+        font-weight: 600;
+    }
+
+    @media (min-width: 992px) and (max-width: 1460px) {
+        .shms-footer-legal {
+            padding-right: 3.5rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .shms-footer-nav a,
+        .shms-footer-nav button,
+        .shms-social-link {
+            transition: none;
+        }
+        .shms-footer-nav a:hover,
+        .shms-footer-nav button:hover,
+        .shms-social-link:hover {
+            transform: none;
+        }
     }
 </style>
 
 <footer class="shms-footer" aria-label="Hostel Footer">
-    <div class="shms-footer-cta-band">
-        <div class="container d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-4">
-            <div>
-                <div class="font-mono-tabular mb-2" style="font-size: 0.74rem; color: var(--shms-gold);">
-                    Admissions Desk &middot; Academic Session Intake
-                </div>
-                <h2 class="font-editorial text-white mb-0" style="font-size: clamp(1.85rem, 2.8vw, 2.5rem); line-height: 1.05;">
-                    Plan Your Residence at ABC Student Hostel
-                </h2>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="#rooms" class="btn btn-shms-ghost-light">
-                    <span>Explore 3D Rooms</span>
-                </a>
-                <a href="#contact" class="btn btn-shms-copper">
-                    <span>Submit Admission Enquiry</span>
-                    <i class="bi bi-arrow-up-right"></i>
-                </a>
-            </div>
-        </div>
-    </div>
+    {{-- Delicate Architectural Illustration on Left --}}
+    <svg class="shms-footer-arch-bg d-none d-lg-block" viewBox="0 0 240 290" fill="none" aria-hidden="true">
+        <path d="M18 282V112C18 55 64 10 120 10C176 10 222 55 222 112V282" stroke="#D9B477" stroke-width="1.2"/>
+        <path d="M46 282V124C46 82 79 48 120 48C161 48 194 82 194 124V282" stroke="#EBDAD5" stroke-width="1.1"/>
+        <path d="M78 282V144C78 120 97 100 120 100C143 100 162 120 162 144V282" stroke="#D9B477" stroke-width="1"/>
+        <line x1="10" y1="282" x2="230" y2="282" stroke="#D9B477" stroke-width="1"/>
+    </svg>
 
     <div class="shms-footer-main">
         <div class="container">
-            <div class="row g-4 g-lg-5">
-                <div class="col-lg-4">
+            <div class="row g-4 g-lg-5 align-items-start" data-shms-stagger-group>
+                {{-- Column 1: Brand --}}
+                <div class="col-lg-4 pe-lg-3" data-shms-stagger-item>
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <span class="shms-brand-crest" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 24.5H25" stroke="#B99A68" stroke-width="1.4"/>
-                                <rect x="5" y="6" width="7" height="18.5" stroke="#FAF8F3" stroke-width="1.4"/>
-                                <rect x="16" y="9" width="7" height="15.5" stroke="#FAF8F3" stroke-width="1.4"/>
-                                <path d="M12 14.5H16" stroke="#B99A68" stroke-width="1.4"/>
+                            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 23.5H23" stroke="#D9B477" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M7 23.5V12.5C7 8.634 10.134 5.5 14 5.5C17.866 5.5 21 8.634 21 12.5V23.5" stroke="#FFFFFF" stroke-width="1.6"/>
+                                <path d="M11 23.5V14C11 12.343 12.343 11 14 11C15.657 11 17 12.343 17 14V23.5" stroke="#D9B477" stroke-width="1.5"/>
+                                <circle cx="14" cy="8.2" r="1.1" fill="#D9B477"/>
                             </svg>
                         </span>
                         <div>
-                            <div class="font-editorial text-white" style="font-size: 1.45rem; line-height: 1.04;">ABC Student Hostel</div>
-                            <div class="small" style="font-size: 0.75rem; color: var(--shms-warm-ivory);">
-                                Safe &middot; Comfortable &middot; Affordable
+                            <div class="font-editorial" style="font-size: 1.54rem; line-height: 1.05; color: var(--shms-heading);">{{ config('hostel.name') }}</div>
+                            <div class="small" style="font-size: 0.7rem; color: var(--shms-primary); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
+                                {{ config('hostel.tagline') }}
                             </div>
                         </div>
                     </div>
 
-                    <p class="mb-0" style="max-width: 360px; font-size: 0.89rem; color: rgba(250, 248, 243, 0.72);">
-                        Purpose-managed student accommodation uniting calm residential architecture, four daily meals, and structured Single Hostel Management System (SHMS) administration.
+                    <p class="mb-3" style="max-width: 345px; font-size: 0.89rem; line-height: 1.6; color: var(--shms-muted);">
+                        A thoughtfully managed student residence designed around comfortable living, supportive services and a welcoming community.
                     </p>
 
-                    <div class="shms-footer-address">
-                        <div>Door No. 42, Academic Avenue, Vidya Nagar, Hyderabad – 500001 (Sample)</div>
-                        <div class="font-mono-tabular mt-1" style="font-size: 0.78rem; color: var(--shms-warm-ivory);">
-                            Gate Hours 5:30 AM – 9:30 PM &middot; admissions@abchostel.example
+                    <div class="small d-grid gap-1" style="color: var(--shms-heading);">
+                        <div>
+                            <i class="bi bi-telephone me-2" style="color: var(--shms-primary);"></i>
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('hostel.contact.phone')) }}" class="shms-footer-contact-link">{{ config('hostel.contact.phone') }}</a>
+                            <span style="color: var(--shms-subtle);"> (Sample Desk)</span>
+                        </div>
+                        <div>
+                            <i class="bi bi-envelope me-2" style="color: var(--shms-primary);"></i>
+                            <a href="mailto:{{ config('hostel.contact.email') }}" class="shms-footer-contact-link">{{ config('hostel.contact.email') }}</a>
                         </div>
                     </div>
+
+                    @if(!empty($socialLinks))
+                        <div class="shms-social-row" aria-label="Official Social Channels">
+                            @foreach($socialLinks as $social)
+                                <a
+                                    href="{{ $social['url'] }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="shms-social-link"
+                                    aria-label="{{ $social['label'] }}"
+                                    title="{{ $social['label'] }}">
+                                    <i class="bi {{ $social['icon'] }}" aria-hidden="true"></i>
+                                </a>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
-                    <h3 class="shms-footer-col-title">About Hostel</h3>
-                    <ul class="shms-footer-nav">
-                        <li><a href="#overview">Hostel Profile</a></li>
-                        <li><a href="#management">Management</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <li>
-                            <button type="button" data-bs-toggle="modal" data-bs-target="#galleryInfoModal">
-                                Gallery
-                            </button>
-                        </li>
-                    </ul>
-                </div>
+                {{-- Columns 2-4: Evenly Aligned Navigation Columns --}}
+                <div class="col-lg-7 offset-lg-1 pt-lg-1" data-shms-stagger-item>
+                    <div class="row g-4">
+                        {{-- Column 2: Explore --}}
+                        <div class="col-6 col-sm-4">
+                            <h3 class="shms-footer-col-title">Explore</h3>
+                            <ul class="shms-footer-nav">
+                                <li><a href="#about">About Residence</a></li>
+                                <li><a href="#facilities">Facilities</a></li>
+                                <li><a href="#rooms">Room Categories</a></li>
+                                <li><a href="#services">Services</a></li>
+                                <li><a href="#gallery">Gallery</a></li>
+                            </ul>
+                        </div>
 
-                <div class="col-6 col-md-4 col-lg-2">
-                    <h3 class="shms-footer-col-title">Quick Links</h3>
-                    <ul class="shms-footer-nav">
-                        <li><a href="#facilities">Facilities</a></li>
-                        <li><a href="#rooms">Rooms</a></li>
-                        <li><a href="#food-menu">Food Menu</a></li>
-                        <li><a href="#rules">Hostel Rules</a></li>
-                    </ul>
-                </div>
+                        {{-- Column 3: Information --}}
+                        <div class="col-6 col-sm-4">
+                            <h3 class="shms-footer-col-title">Information</h3>
+                            <ul class="shms-footer-nav">
+                                <li><a href="#admission">Admission &amp; Fees</a></li>
+                                <li><a href="#dining">Dining</a></li>
+                                <li><a href="#policies">Timings &amp; Rules</a></li>
+                                <li><a href="#faq">Resident FAQ</a></li>
+                                <li><a href="#contact">Contact &amp; Location</a></li>
+                            </ul>
+                        </div>
 
-                <div class="col-12 col-md-4 col-lg-3">
-                    <h3 class="shms-footer-col-title">Student Services</h3>
-                    <ul class="shms-footer-nav">
-                        <li>
-                            <button type="button" data-bs-toggle="modal" data-bs-target="#studentPortalModal">
-                                Student Login
-                            </button>
-                        </li>
-                        <li><a href="#admission-fees">Payment Information</a></li>
-                        <li>
-                            <button type="button" data-bs-toggle="modal" data-bs-target="#studentPortalModal">
-                                Leave Requests
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" data-bs-toggle="modal" data-bs-target="#studentPortalModal">
-                                Complaints
-                            </button>
-                        </li>
-                    </ul>
+                        {{-- Column 4: Support --}}
+                        <div class="col-12 col-sm-4">
+                            <h3 class="shms-footer-col-title">Support</h3>
+                            <ul class="shms-footer-nav">
+                                <li>
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#studentPortalModal">
+                                        Portal Sign In
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#studentPortalModal">
+                                        Student Support
+                                    </button>
+                                </li>
+                                <li><a href="#contact">General Enquiry</a></li>
+                                <li><a href="#admission">Apply for Admission</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    @php
+        $visitorAvailable = is_array($visitorStats) && ($visitorStats['available'] ?? false) === true && isset($visitorStats['count']);
+        $visitorCount = $visitorAvailable ? (int) $visitorStats['count'] : null;
+        $visitorLabel = is_array($visitorStats) && !empty($visitorStats['label']) ? $visitorStats['label'] : 'Recorded Visits';
+        $visitorDescription = is_array($visitorStats) && !empty($visitorStats['description'])
+            ? $visitorStats['description']
+            : 'Database-recorded daily visits (refreshes & bots excluded)';
+    @endphp
+
     <div class="shms-footer-bottom">
-        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-            <div>
-                &copy; {{ date('Y') }} <strong class="text-white fw-medium">ABC Student Hostel</strong> &middot; Single Hostel Management System (SHMS)
+        <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+            <div class="text-center text-lg-start">
+                &copy; {{ date('Y') }} <strong style="color: var(--shms-heading);">{{ config('hostel.name') }}</strong>
+                <span class="mx-1" aria-hidden="true">&middot;</span>
+                <span>Single Hostel Management System (SHMS)</span>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-3 shms-footer-legal">
+
+            <div
+                class="shms-visitor-pill"
+                id="shmsFooterVisitorBadge"
+                title="{{ $visitorDescription }}"
+                aria-label="{{ $visitorAvailable ? ($visitorLabel . ': ' . number_format($visitorCount)) : ($visitorLabel . ': Temporarily unavailable') }}">
+                <span class="shms-visitor-icon" aria-hidden="true">
+                    <i class="bi bi-people-fill"></i>
+                </span>
+                <span class="shms-visitor-label">{{ $visitorLabel }}:</span>
+                @if($visitorAvailable)
+                    <span
+                        id="shmsFooterVisitorCount"
+                        class="shms-visitor-num font-mono-tabular"
+                        data-visitor-target="{{ $visitorCount }}">{{ number_format($visitorCount) }}</span>
+                @else
+                    <span id="shmsFooterVisitorCount" class="shms-visitor-unavailable">Unavailable</span>
+                @endif
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 shms-footer-legal">
                 <button type="button" data-bs-toggle="modal" data-bs-target="#privacyPolicyModal">Privacy Policy</button>
                 <span aria-hidden="true">&middot;</span>
                 <button type="button" data-bs-toggle="modal" data-bs-target="#termsModal">Terms &amp; Conditions</button>
-                <a href="#home" class="shms-top-btn ms-md-2" id="shmsBackToTop" aria-label="Back to top">
-                    <i class="bi bi-arrow-up"></i> Top
-                </a>
             </div>
         </div>
     </div>
 </footer>
-
-{{-- Gallery Info Modal --}}
-<div class="modal fade shms-modal" id="galleryInfoModal" tabindex="-1" aria-labelledby="galleryInfoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title font-editorial fs-3 mb-0" id="galleryInfoModalLabel">3D Architectural Tour &amp; Campus Visits</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body small" style="color: var(--shms-muted);">
-                <p class="mb-2">
-                    This public residence portal presents ABC Student Hostel through real-time interactive 3D environments—covering the four-storey exterior, individual campus facilities, and all four room categories—without stock or promotional photography.
-                </p>
-                <p class="mb-0">
-                    Students and parents are welcome to tour the residence in person during office hours (<strong>Monday – Saturday, 9:00 AM – 6:00 PM</strong>) by submitting an admission enquiry.
-                </p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-shms-outline btn-sm" data-bs-dismiss="modal">Close</button>
-                <a href="#contact" class="btn btn-shms-copper btn-sm" data-bs-dismiss="modal" onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});">Schedule a Visit</a>
-            </div>
-        </div>
-    </div>
-</div>
 
 {{-- Privacy Policy Modal --}}
 <div class="modal fade shms-modal" id="privacyPolicyModal" tabindex="-1" aria-labelledby="privacyPolicyModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title font-editorial fs-3 mb-0" id="privacyPolicyModalLabel">Privacy Policy</h5>
+                <h5 class="modal-title font-editorial fs-3 mb-0" id="privacyPolicyModalLabel" style="color: var(--shms-heading);">Privacy Policy</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body small" style="color: var(--shms-muted);">
-                <p><strong style="color: var(--shms-obsidian);">Data Collection &amp; Purpose:</strong> Details submitted through the Admission Enquiry form (student name, phone number, email, course or occupation, and preferred room type) are used solely to respond to admission enquiries and confirm bed availability.</p>
-                <p><strong style="color: var(--shms-obsidian);">Access Control:</strong> Student identity documents and resident records are restricted to authorised hostel administrators within SHMS.</p>
-                <p class="mb-0"><strong style="color: var(--shms-obsidian);">Public Directory Privacy:</strong> Only staff designations and official desk contacts approved for public display appear on this website.</p>
+            <div class="modal-body small shms-justify" style="color: var(--shms-muted);">
+                <p><strong style="color: var(--shms-heading);">Data Collection &amp; Purpose:</strong> Details submitted through the Admission Enquiry form (student name, phone number, email, course or occupation, and preferred room type) are used solely to respond to admission enquiries and confirm bed availability.</p>
+                <p><strong style="color: var(--shms-heading);">Access Control:</strong> Student identity documents and resident records are restricted to authorised hostel administrators within SHMS.</p>
+                <p class="mb-0"><strong style="color: var(--shms-heading);">Public Directory Privacy:</strong> Only staff designations and official desk contacts approved for public display appear on this website.</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-shms-navy btn-sm" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-shms-burgundy btn-sm" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -269,33 +382,17 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title font-editorial fs-3 mb-0" id="termsModalLabel">Terms &amp; Conditions</h5>
+                <h5 class="modal-title font-editorial fs-3 mb-0" id="termsModalLabel" style="color: var(--shms-heading);">Terms &amp; Conditions</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body small" style="color: var(--shms-muted);">
-                <p><strong style="color: var(--shms-obsidian);">Illustrative Demonstration Records:</strong> Monthly room tariffs, occupancy counts, weekly dining menus, and sample notices displayed on this public page are clearly marked demonstration data pending live MySQL module integration.</p>
-                <p><strong style="color: var(--shms-obsidian);">Admission Confirmation:</strong> Submitting an online enquiry does not automatically reserve a bed. Allocation is completed after document verification, vacant-bed confirmation, and fee payment.</p>
-                <p class="mb-0"><strong style="color: var(--shms-obsidian);">Resident Conduct:</strong> Admitted students agree to observe published gate timings, quiet study hours, dining windows, and visitor registration rules.</p>
+            <div class="modal-body small shms-justify" style="color: var(--shms-muted);">
+                <p><strong style="color: var(--shms-heading);">Illustrative Demonstration Records:</strong> Monthly room tariffs, occupancy counts, weekly dining menus, architectural visuals, and sample notices displayed on this public page are clearly marked demonstration data pending live MySQL module integration.</p>
+                <p><strong style="color: var(--shms-heading);">Admission Confirmation:</strong> Submitting an online enquiry does not automatically reserve a bed. Allocation is completed after document verification, vacant-bed confirmation, and fee payment.</p>
+                <p class="mb-0"><strong style="color: var(--shms-heading);">Resident Conduct:</strong> Admitted students agree to observe published gate timings, quiet study hours, dining windows, and visitor registration rules.</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-shms-navy btn-sm" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-shms-burgundy btn-sm" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
 </div>
-
-@pushOnce('scripts')
-<script>
-    (function () {
-        document.addEventListener('DOMContentLoaded', function () {
-            const backToTop = document.getElementById('shmsBackToTop');
-            if (backToTop) {
-                backToTop.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-            }
-        });
-    })();
-</script>
-@endPushOnce

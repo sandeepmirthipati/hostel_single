@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::post('/admission-enquiry', [HomeController::class, 'submitEnquiry'])->name('enquiry.store');
+Route::post('/contact-enquiry', [HomeController::class, 'submitContact'])->name('contact.store');
 
 Route::get('/student-login', function () {
     return redirect()->route('home')->with('portal_notice', true);

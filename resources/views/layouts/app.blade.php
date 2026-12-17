@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#17191C">
-    <meta name="description" content="@yield('meta_description', 'ABC Student Hostel — Architectural student accommodation with interactive 3D building, facilities and room exploration, four daily meals, and structured SHMS administration.')">
+    <meta name="theme-color" content="#8E2948">
+    <meta name="description" content="@yield('meta_description', 'ABC Student Hostel — Boutique student residence uniting sunlit rooms, curated dining, silent study spaces, and transparent SHMS administration.')">
 
     <title>@yield('title', 'ABC Student Hostel | Single Hostel Management System (SHMS)')</title>
 
-    {{-- Vite Self-Hosted Design System (Newsreader, DM Sans, IBM Plex Mono, Bootstrap 5.3, Icons, Alpine, GSAP & Three.js) --}}
+    {{-- Vite Self-Hosted Design System (Cormorant Garamond, Manrope, Bootstrap 5.3, Icons, Alpine & GSAP) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')
@@ -17,7 +17,7 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    {{-- Section 1: Header & Navigation --}}
+    {{-- Section 1: Floating Luxury Header & Navigation --}}
     <x-header />
 
     {{-- Main Page Content --}}
@@ -25,89 +25,148 @@
         @yield('content')
     </main>
 
-    {{-- Section 15: Footer --}}
-    <x-footer />
+    {{-- Section 15: Separate Warm-Ivory Luxury Footer --}}
+    <x-footer :social-links="$socialLinks ?? []" :visitor-stats="$visitorStats ?? null" />
 
-    {{-- Shared Role-Based Portal Login Modal (Opens over homepage without navigation) --}}
+    {{-- Floating Scroll-to-Top Control (Burgundy + Champagne Ring) --}}
+    <button
+        type="button"
+        id="shmsFloatingTopBtn"
+        class="shms-scroll-top"
+        aria-label="Scroll back to top"
+        title="Back to top">
+        <svg class="shms-scroll-top-ring" viewBox="0 0 50 50" aria-hidden="true">
+            <circle class="shms-scroll-top-track" cx="25" cy="25" r="22"></circle>
+            <circle class="shms-scroll-top-progress" id="shmsScrollProgressRing" cx="25" cy="25" r="22"></circle>
+        </svg>
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    {{-- Functional Quick Section & Keyword Search Modal --}}
+    <div class="modal fade shms-modal" id="shmsQuickSearchModal" tabindex="-1" aria-labelledby="shmsQuickSearchLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" x-data="shmsQuickSearch()">
+                <div class="modal-header">
+                    <div>
+                        <div class="font-mono-tabular mb-1" style="font-size: 0.7rem; color: var(--shms-primary); letter-spacing: 0.1em; text-transform: uppercase;">
+                            Residence Directory
+                        </div>
+                        <h5 class="modal-title font-editorial fs-3 mb-0" id="shmsQuickSearchLabel">Find Rooms, Facilities &amp; Info</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" style="background: var(--shms-bg); border-color: var(--shms-border); color: var(--shms-primary);">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input
+                            type="search"
+                            class="form-control"
+                            placeholder="Search rooms, Wi-Fi, veg menu, gate timings, rules..."
+                            x-model="query"
+                            aria-label="Search residence sections">
+                    </div>
+
+                    <div class="d-grid gap-2" style="max-height: 290px; overflow-y: auto;">
+                        <template x-for="item in results" :key="item.href + '-' + item.title">
+                            <button
+                                type="button"
+                                class="text-start p-2.5 px-3 py-2 rounded-2 d-flex justify-content-between align-items-center"
+                                style="background: var(--shms-bg); border: 1px solid var(--shms-border); color: var(--shms-heading); transition: background-color 0.18s ease;"
+                                @mouseenter="$el.style.backgroundColor='var(--shms-blush)'"
+                                @mouseleave="$el.style.backgroundColor='var(--shms-bg)'"
+                                @click="goTo(item.href)">
+                                <span>
+                                    <span class="d-block fw-bold small" x-text="item.title"></span>
+                                    <span class="d-block" style="font-size: 0.76rem; color: var(--shms-muted);" x-text="item.subtitle"></span>
+                                </span>
+                                <i class="bi bi-arrow-up-right" style="color: var(--shms-primary);"></i>
+                            </button>
+                        </template>
+                        <div class="text-center py-3 small" style="color: var(--shms-muted);" x-show="results.length === 0" x-cloak>
+                            No matching section found. Try "Single", "Dining", "Timings", or "Admission".
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Preserved Review 1 Role-Based Portal Login Modal (Compact Luxury Proportions, 100% Auth Logic Preserved) --}}
     <div class="modal fade shms-modal" id="studentPortalModal" tabindex="-1" aria-labelledby="studentPortalModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-dialog modal-dialog-centered shms-portal-dialog">
             <div
-                class="modal-content"
-                style="background-color: #17191C; color: #FAF8F3; border: 1px solid rgba(185, 154, 104, 0.42);"
+                class="modal-content overflow-hidden"
                 x-data="shmsRoleLoginModal({
                     initialRole: @js(old('selected_role', '')),
                     initialEmail: @js(old('email', '')),
                     authUser: @js(auth()->check() ? ['name' => auth()->user()->name, 'email' => auth()->user()->email, 'role' => auth()->user()->role] : null)
                 })">
-                <div class="modal-header" style="background-color: #17191C; border-bottom: 1px solid rgba(233, 223, 204, 0.14); padding: 1.35rem 1.65rem;">
+                <div class="modal-header" style="background-color: var(--shms-blush); border-bottom: 1.5px solid var(--shms-champagne); padding: 1.15rem 1.4rem;">
                     <div>
-                        <div class="font-mono-tabular mb-1" style="font-size: 0.72rem; color: #B99A68;">
-                            ABC Student Hostel &middot; SHMS Portal
+                        <div class="font-mono-tabular mb-1" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.12em; text-transform: uppercase;">
+                            SHMS Portal
                         </div>
-                        <h5 class="modal-title font-editorial text-white fs-3 mb-0" id="studentPortalModalLabel">
-                            <span x-show="!selectedRole && !authUser">Select Your Portal Role</span>
+                        <h5 class="modal-title font-editorial fs-3 mb-0" id="studentPortalModalLabel" style="color: var(--shms-heading); line-height: 1.1;">
+                            <span x-show="!selectedRole && !authUser">Select Your Portal</span>
                             <span x-show="selectedRole && !authUser" x-cloak x-text="currentRoleMeta.title + ' Sign In'"></span>
                             <span x-show="authUser" x-cloak>Authenticated Session</span>
                         </h5>
+                        <p class="small mb-0 mt-1" style="font-size: 0.78rem; color: var(--shms-muted);" x-show="!selectedRole && !authUser">
+                            Choose your account role to continue to sign in.
+                        </p>
                     </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
-                <div class="modal-body" style="padding: 1.65rem; background-color: #FAF8F3; color: #17191C;">
+                <div class="modal-body" style="padding: 1.25rem 1.4rem; background-color: var(--shms-bg); color: var(--shms-heading);">
                     {{-- Authenticated Session State (Dashboard Pending in Next Milestone) --}}
                     <template x-if="authUser">
                         <div>
-                            <div class="p-3 mb-3" style="background-color: #E9DFCC; border-left: 3px solid #B99A68;">
-                                <div class="fw-semibold mb-1" style="color: #17191C;" x-text="'Signed in as ' + authUser.name + ' (' + roleLabel(authUser.role) + ')'"></div>
-                                <div class="small" style="color: #292D32;">
-                                    Your credentials and database role are verified. Role-specific management dashboards are scheduled for the next milestone and are not part of Review 1.
+                            <div class="p-3 mb-3 rounded-2" style="background-color: var(--shms-white); border: 1px solid var(--shms-border); border-left: 3px solid var(--shms-primary);">
+                                <div class="fw-bold small mb-1" style="color: var(--shms-primary);" x-text="'Signed in as ' + authUser.name + ' (' + roleLabel(authUser.role) + ')'"></div>
+                                <div class="small" style="color: var(--shms-muted); font-size: 0.8rem;">
+                                    Your credentials and database role are verified. Role-specific management dashboards are scheduled for the next milestone.
                                 </div>
                             </div>
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf
-                                <button type="submit" class="btn btn-shms-navy btn-sm">Sign Out</button>
+                                <button type="submit" class="btn btn-shms-burgundy btn-sm">Sign Out</button>
                             </form>
                         </div>
                     </template>
 
-                    {{-- Step 1: Four Role Selection Cards --}}
+                    {{-- Step 1: Compact Four Role Selection Cards --}}
                     <div x-show="!authUser && !selectedRole">
-                        <p class="small mb-3" style="color: #292D32;">
-                            Choose your SHMS role to continue to sign in. Permissions are enforced server-side by your verified account role.
-                        </p>
-                        <div class="row g-3">
+                        <div class="shms-role-grid">
                             <template x-for="role in roles" :key="role.key">
-                                <div class="col-md-6">
-                                    <button
-                                        type="button"
-                                        class="w-100 text-start p-3 h-100 d-flex align-items-start gap-3"
-                                        style="background-color: #FAF8F3; border: 1px solid rgba(23, 25, 28, 0.18); border-radius: 2px; transition: border-color 0.18s ease, background-color 0.18s ease;"
-                                        @mouseenter="$el.style.borderColor='#B99A68'; $el.style.backgroundColor='#E9DFCC';"
-                                        @mouseleave="$el.style.borderColor='rgba(23, 25, 28, 0.18)'; $el.style.backgroundColor='#FAF8F3';"
-                                        @click="chooseRole(role.key)">
-                                        <span class="d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background-color: #17191C; color: #B99A68; border-radius: 2px;">
-                                            <i class="bi" :class="role.icon"></i>
-                                        </span>
-                                        <span>
-                                            <span class="d-block fw-semibold mb-1" style="color: #17191C; font-size: 0.95rem;" x-text="role.title"></span>
-                                            <span class="d-block small" style="color: #292D32; line-height: 1.45;" x-text="role.description"></span>
-                                        </span>
-                                    </button>
-                                </div>
+                                <button
+                                    type="button"
+                                    class="shms-role-card"
+                                    @click="chooseRole(role.key)">
+                                    <span class="shms-role-icon" aria-hidden="true">
+                                        <i class="bi" :class="role.icon"></i>
+                                    </span>
+                                    <span class="min-w-0">
+                                        <span class="d-block fw-bold mb-0.5" style="color: var(--shms-heading); font-size: 0.88rem;" x-text="role.title"></span>
+                                        <span class="d-block" style="color: var(--shms-muted); font-size: 0.75rem; line-height: 1.38;" x-text="role.description"></span>
+                                    </span>
+                                </button>
                             </template>
                         </div>
                     </div>
 
                     {{-- Step 2: Role-Specific Login Form --}}
                     <div x-show="!authUser && selectedRole" x-cloak>
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3" style="border-bottom: 1px solid rgba(23, 25, 28, 0.12);">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3" style="border-bottom: 1px solid var(--shms-border);">
                             <div class="d-flex align-items-center gap-2">
-                                <span class="d-inline-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background-color: #17191C; color: #B99A68; border-radius: 2px;">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-2" style="width: 34px; height: 34px; background-color: var(--shms-primary); color: #FFFFFF;">
                                     <i class="bi" :class="currentRoleMeta.icon"></i>
                                 </span>
                                 <div>
-                                    <div class="fw-semibold small" style="color: #17191C;" x-text="currentRoleMeta.title"></div>
-                                    <div style="font-size: 0.75rem; color: #292D32;" x-text="currentRoleMeta.description"></div>
+                                    <div class="fw-bold small" style="color: var(--shms-heading);" x-text="currentRoleMeta.title"></div>
+                                    <div style="font-size: 0.76rem; color: var(--shms-muted);" x-text="currentRoleMeta.description"></div>
                                 </div>
                             </div>
                             <button type="button" class="btn btn-shms-outline btn-sm" @click="backToRoles()">
@@ -116,14 +175,14 @@
                             </button>
                         </div>
 
-                        <div class="alert small mb-3" role="alert" x-show="errorMessage" x-cloak>
-                            <i class="bi bi-exclamation-circle me-1" style="color: #B99A68;"></i>
+                        <div class="alert alert-danger small mb-3" role="alert" x-show="errorMessage" x-cloak>
+                            <i class="bi bi-exclamation-circle me-1"></i>
                             <span x-text="errorMessage"></span>
                         </div>
 
-                        <div class="alert small mb-3" role="status" x-show="forgotOpen" x-cloak>
-                            <div class="fw-semibold mb-1" style="color: #17191C;">Password Reset Unavailable</div>
-                            <div style="color: #292D32;">
+                        <div class="alert alert-warning small mb-3" role="status" x-show="forgotOpen" x-cloak>
+                            <div class="fw-bold mb-1">Password Reset Unavailable</div>
+                            <div>
                                 Automated email delivery is not configured in this environment. Please contact the Hostel Admin desk to reset your account password.
                             </div>
                         </div>
@@ -132,7 +191,7 @@
                             <input type="hidden" name="selected_role" :value="selectedRole">
 
                             <div class="mb-3">
-                                <label for="shmsLoginEmail" class="form-label small fw-semibold" style="color: #17191C;">Email Address</label>
+                                <label for="shmsLoginEmail" class="form-label small fw-bold" style="color: var(--shms-heading);">Email Address</label>
                                 <input
                                     id="shmsLoginEmail"
                                     type="email"
@@ -145,7 +204,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="shmsLoginPassword" class="form-label small fw-semibold" style="color: #17191C;">Password</label>
+                                <label for="shmsLoginPassword" class="form-label small fw-bold" style="color: var(--shms-heading);">Password</label>
                                 <div class="input-group">
                                     <input
                                         id="shmsLoginPassword"
@@ -169,15 +228,15 @@
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="shmsLoginRemember" x-model="remember">
-                                    <label class="form-check-label small" for="shmsLoginRemember" style="color: #292D32;">Remember me</label>
+                                    <label class="form-check-label small" for="shmsLoginRemember" style="color: var(--shms-heading);">Remember me</label>
                                 </div>
-                                <button type="button" class="btn btn-link btn-sm p-0 small" style="color: #292D32; text-decoration: underline;" @click="forgotOpen = !forgotOpen">
+                                <button type="button" class="btn btn-link btn-sm p-0 small" style="color: var(--shms-primary); text-decoration: underline;" @click="forgotOpen = !forgotOpen">
                                     Forgot password?
                                 </button>
                             </div>
 
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-shms-copper" :disabled="submitting">
+                                <button type="submit" class="btn btn-shms-burgundy" :disabled="submitting">
                                     <span x-show="!submitting" x-text="'Sign In as ' + currentRoleMeta.title"></span>
                                     <span x-show="submitting" x-cloak>
                                         <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
@@ -189,17 +248,55 @@
                     </div>
                 </div>
 
-                <div class="modal-footer" style="background-color: #17191C; border-top: 1px solid rgba(233, 223, 204, 0.14); padding: 0.9rem 1.65rem;">
-                    <span class="small me-auto" style="color: rgba(233, 223, 204, 0.72);">
-                        Applying for admission? <a href="{{ route('home') }}#contact" data-bs-dismiss="modal" style="color: #B99A68; text-decoration: underline;" onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});">Submit Enquiry</a>
+                <div class="modal-footer">
+                    <span class="small me-auto" style="color: var(--shms-muted);">
+                        Applying for admission? <a href="{{ route('home') }}#admission" data-bs-dismiss="modal" style="color: var(--shms-primary); font-weight: 700; text-decoration: underline;" onclick="document.getElementById('admission')?.scrollIntoView({behavior:'smooth'});">Apply for Admission</a>
                     </span>
-                    <button type="button" class="btn btn-shms-ghost-light btn-sm" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-shms-outline btn-sm" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
+        function shmsQuickSearch() {
+            const index = [
+                { title: 'About Our Residence', subtitle: 'Hostel overview, architectural profile & pillars', href: '#about' },
+                { title: 'Hostel Facilities Explorer', subtitle: 'Accommodation, Dining, Wi-Fi, Security, Study, Laundry', href: '#facilities' },
+                { title: 'Room Categories & Comparison', subtitle: 'Single Sharing, Double Sharing, Triple Sharing, Dormitory', href: '#rooms' },
+                { title: 'Residence Services', subtitle: 'Supervised campus living, power backup, RO water & housekeeping', href: '#services' },
+                { title: 'Weekly Food Menu (Veg & Non-Veg)', subtitle: 'Monday to Sunday breakfast, lunch, snacks & dinner', href: '#dining' },
+                { title: 'Admission & Online Enquiry', subtitle: 'Admission steps, fee heads, documents & application form', href: '#admission' },
+                { title: 'Editorial Photo Gallery', subtitle: 'Residence interiors, rooms & study spaces in full-screen lightbox', href: '#gallery' },
+                { title: 'Timings & Hostel Rules', subtitle: 'Gate hours (5:30 AM – 9:30 PM), quiet study & visitor policies', href: '#policies' },
+                { title: 'Announcements & Notices', subtitle: 'Latest sample hostel circulars & intake updates', href: '#announcements' },
+                { title: 'Frequently Asked Questions', subtitle: 'Documents, fee payments, dining & leave approvals', href: '#faq' },
+                { title: 'Contact & Campus Map', subtitle: 'Admissions desk phone, email & campus location map', href: '#contact' },
+            ];
+            return {
+                query: '',
+                get results() {
+                    const q = this.query.trim().toLowerCase();
+                    if (!q) return index;
+                    return index.filter((item) =>
+                        item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q),
+                    );
+                },
+                goTo(href) {
+                    const modalEl = document.getElementById('shmsQuickSearchModal');
+                    const modal = modalEl && window.bootstrap ? window.bootstrap.Modal.getInstance(modalEl) : null;
+                    if (modal) {
+                        modalEl.addEventListener('hidden.bs.modal', () => {
+                            document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+                        }, { once: true });
+                        modal.hide();
+                    } else {
+                        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                },
+            };
+        }
+
         function shmsRoleLoginModal(initial) {
             const roles = [
                 { key: 'super_admin', title: 'Super Admin', icon: 'bi-shield-lock', description: 'System administration and overall application control.' },

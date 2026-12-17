@@ -1,571 +1,722 @@
 @extends('layouts.app')
 
-@section('title', 'ABC Student Hostel | Interactive 3D Student Residence (SHMS)')
-@section('meta_description', 'Explore ABC Student Hostel in interactive 3D. Safe, comfortable, and affordable student accommodation with 4 room categories, hygienic dining, and transparent SHMS administration.')
+@section('title', 'ABC Student Hostel | Single Hostel Management System (SHMS)')
+@section('meta_description', 'A Better Way to Experience Student Living — ABC Student Hostel offers sunlit boutique accommodation, interactive room and facility discovery, weekly Veg & Non-Veg dining, and transparent SHMS administration.')
 
 @push('styles')
 <style>
     /* =====================================================================
-       SHMS PREMIUM 3D HOMEPAGE — SECTION ARCHITECTURE
+       SECTION 2: CINEMATIC ARCHITECTURAL OPENING HERO (85-92vh)
     ===================================================================== */
-    .shms-sec {
-        padding: 5.5rem 0;
+    .shms-hero {
         position: relative;
-    }
-    .shms-sec--ivory {
-        background-color: var(--shms-ivory);
-    }
-    .shms-sec--white {
-        background-color: var(--shms-white);
-        border-top: 1px solid var(--shms-line);
-        border-bottom: 1px solid var(--shms-line);
-    }
-    .shms-sec--sand {
-        background-color: var(--shms-sand);
-        border-top: 1px solid var(--shms-line);
-        border-bottom: 1px solid var(--shms-line);
-    }
-    .shms-sec--dark {
-        background-color: var(--shms-deep);
-        color: var(--shms-ivory);
-    }
-
-    /* =====================================================================
-       SECTION 2: INTERACTIVE 3D HERO & FLOOR EXPLORER
-    ===================================================================== */
-    .shms-hero-3d {
-        position: relative;
-        min-height: clamp(700px, 88vh, 900px);
-        background-color: var(--shms-obsidian);
-        color: var(--shms-ivory);
-        overflow: hidden;
+        min-height: clamp(610px, 86vh, 840px);
+        background-color: var(--shms-bg);
         display: flex;
-        align-items: stretch;
-        border-bottom: 1px solid rgba(185, 154, 104, 0.26);
-    }
-
-    .shms-hero-stage {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-    }
-
-    .shms-hero-vignette {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        pointer-events: none;
-        background:
-            linear-gradient(94deg, rgba(23, 25, 28, 0.88) 0%, rgba(23, 25, 28, 0.72) 25%, rgba(23, 25, 28, 0.24) 44%, rgba(23, 25, 28, 0) 60%),
-            linear-gradient(180deg, rgba(23, 25, 28, 0.16) 0%, rgba(23, 25, 28, 0) 18%, rgba(23, 25, 28, 0) 74%, rgba(23, 25, 28, 0.78) 100%);
-    }
-
-    .shms-hero-overlay {
-        position: relative;
-        z-index: 5;
-        width: 100%;
-        padding: 4.25rem 0 2.5rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        pointer-events: none;
-    }
-    .shms-hero-copy-card,
-    .shms-hero-hud,
-    .shms-floor-drawer {
-        pointer-events: auto;
-    }
-
-    .shms-hero-copy-card {
-        max-width: 492px;
-        background: transparent;
-        border: none;
-        border-left: 1px solid rgba(185, 154, 104, 0.55);
-        padding: 0.25rem 0 0.25rem 1.85rem;
-    }
-    .shms-hero-h1 {
-        font-family: var(--shms-font-serif);
-        font-size: clamp(2.5rem, 4.1vw, 3.65rem);
-        font-weight: 400;
-        line-height: 1.07;
-        letter-spacing: -0.022em;
-        color: var(--shms-soft-white);
-        margin-bottom: 0.75rem;
-    }
-    .shms-hero-sub {
-        font-family: var(--shms-font-serif);
-        font-weight: 400;
-        font-size: clamp(1.12rem, 1.5vw, 1.3rem);
-        line-height: 1.38;
-        color: var(--shms-warm-ivory);
-        margin-bottom: 1rem;
-    }
-    .shms-hero-lead {
-        font-size: 0.96rem;
-        line-height: 1.72;
-        color: rgba(250, 248, 243, 0.78);
-        max-width: 44ch;
-        margin-bottom: 1.85rem;
-    }
-
-    /* Subtle Editorial Highlights inside Hero */
-    .shms-trust-trio {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.15rem;
-        margin-top: 2.15rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid rgba(233, 223, 204, 0.18);
-    }
-    .shms-trust-item {
-        display: block;
-    }
-    .shms-trust-item + .shms-trust-item {
-        border-left: 1px solid rgba(233, 223, 204, 0.14);
-        padding-left: 1rem;
-    }
-    .shms-trust-num {
-        font-family: var(--shms-font-mono);
-        font-size: 0.68rem;
-        color: var(--shms-gold);
-        display: block;
-        margin-bottom: 0.2rem;
-    }
-    .shms-trust-title {
-        font-weight: 500;
-        font-size: 0.84rem;
-        color: var(--shms-soft-white);
-        line-height: 1.25;
-    }
-    .shms-trust-caption {
-        font-size: 0.74rem;
-        color: rgba(233, 223, 204, 0.68);
-        line-height: 1.35;
-        margin-top: 2px;
-    }
-
-    /* Floating Floor Inspector Panel */
-    .shms-floor-drawer {
-        max-width: 372px;
-        background: rgba(23, 25, 28, 0.94);
-        border: 1px solid rgba(185, 154, 104, 0.45);
-        border-radius: 2px;
-        padding: 1.4rem 1.5rem;
-    }
-
-    /* Bottom 3D Architectural Control Bar */
-    .shms-hero-hud {
-        margin-top: 2rem;
-        background: rgba(23, 25, 28, 0.92);
-        border: 1px solid rgba(233, 223, 204, 0.18);
-        border-radius: 2px;
-        padding: 0.65rem 0.95rem;
-        display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-    }
-    .shms-floor-pill {
-        background: transparent;
-        border: 1px solid rgba(233, 223, 204, 0.16);
-        color: rgba(250, 248, 243, 0.86);
-        border-radius: 2px;
-        padding: 0.36rem 0.72rem;
-        font-size: 0.78rem;
-        font-weight: 500;
-        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-    .shms-floor-pill:hover {
-        background: rgba(250, 248, 243, 0.08);
-        border-color: rgba(185, 154, 104, 0.48);
-        color: var(--shms-soft-white);
-    }
-    .shms-floor-pill.is-active {
-        background: var(--shms-gold);
-        border-color: var(--shms-gold);
-        color: var(--shms-obsidian);
-        font-weight: 600;
-    }
-
-    /* =====================================================================
-       SECTION 3: HOSTEL OVERVIEW (ARCHITECTURAL DOSSIER)
-    ===================================================================== */
-    .shms-manifesto-quote {
-        font-family: var(--shms-font-serif);
-        font-size: 1.22rem;
-        line-height: 1.55;
-        color: var(--shms-navy);
-        border-left: 3px solid var(--shms-copper);
-        padding-left: 1.15rem;
-        margin: 1.5rem 0;
-    }
-    .shms-overview-pillars {
-        list-style: none;
-        padding: 0;
-        margin: 1.5rem 0 0;
-        display: grid;
-        gap: 0.85rem;
-    }
-    .shms-overview-pillars li {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.8rem;
-        padding: 0.85rem 1rem;
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-line);
-        border-radius: var(--shms-radius-sm);
-        font-size: 0.9rem;
-    }
-    .shms-overview-pillars i {
-        color: var(--shms-copper);
-        font-size: 1.05rem;
-        margin-top: 0.1rem;
-    }
-
-    .shms-dossier {
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-line);
-        border-radius: 2px;
+        padding: 3rem 0 3.5rem;
+        border-bottom: 1px solid var(--shms-border);
         overflow: hidden;
     }
-    .shms-dossier-header {
-        background-color: var(--shms-navy);
-        color: var(--shms-ivory);
-        padding: 1.15rem 1.5rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 2px solid var(--shms-copper);
-    }
-    .shms-dossier-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .shms-dossier-cell {
-        padding: 1rem 1.4rem;
-        border-bottom: 1px solid var(--shms-line);
-    }
-    .shms-dossier-cell:nth-child(odd) {
-        border-right: 1px solid var(--shms-line);
-    }
-    .shms-dossier-label {
-        font-family: var(--shms-font-mono);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.09em;
-        color: var(--shms-muted);
-        margin-bottom: 0.22rem;
-    }
-    .shms-dossier-val {
-        font-weight: 700;
-        font-size: 0.95rem;
-        color: var(--shms-navy);
-    }
-
-    /* =====================================================================
-       SECTION 4: HOSTEL STATISTICS PAVILION
-    ===================================================================== */
-    .shms-stats-sec {
-        background:
-            radial-gradient(circle at 18% 20%, rgba(185, 154, 104, 0.14) 0%, transparent 45%),
-            linear-gradient(180deg, var(--shms-navy) 0%, var(--shms-deep) 100%);
-        color: var(--shms-ivory);
-        padding: 5rem 0;
-        position: relative;
+    /* Wide layered architectural stage on desktop right */
+    .shms-hero-backdrop-stage {
+        position: absolute;
+        top: 24px;
+        right: 0;
+        bottom: 24px;
+        width: 57%;
+        border-radius: 24px 0 0 24px;
         overflow: hidden;
+        border: 1px solid var(--shms-border);
+        border-right: none;
+        box-shadow: var(--shms-shadow-lg);
+        background-color: var(--shms-blush);
+        z-index: 1;
     }
-    .shms-stats-sec::after {
+    .shms-hero-backdrop-stage::after {
         content: "";
         position: absolute;
         inset: 0;
-        background-image: radial-gradient(rgba(250, 248, 243, 0.08) 1px, transparent 1px);
-        background-size: 28px 28px;
+        background: linear-gradient(90deg, rgba(255, 249, 245, 0.72) 0%, rgba(255, 249, 245, 0.16) 24%, rgba(255, 249, 245, 0) 48%);
         pointer-events: none;
     }
-    .shms-stats-matrix {
+    .shms-hero-photo-img {
+        width: 100%;
+        height: 112%;
+        object-fit: cover;
+        object-position: center 45%;
+        display: block;
+        will-change: transform;
+    }
+    .shms-hero-inner {
         position: relative;
-        z-index: 2;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        border: 1px solid rgba(250, 248, 243, 0.16);
-        border-radius: var(--shms-radius-md);
-        background: rgba(23, 25, 28, 0.55);
+        z-index: 3;
+        width: 100%;
+    }
+    .shms-hero-editorial {
+        max-width: 600px;
+        background: rgba(255, 249, 245, 0.9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(235, 218, 213, 0.85);
+        border-left: 3px solid var(--shms-champagne);
+        border-radius: var(--shms-radius-lg);
+        padding: 2.35rem 2.5rem;
+        box-shadow: var(--shms-shadow-md);
+    }
+    .shms-hero-h1 {
+        font-family: var(--shms-font-serif);
+        font-size: clamp(2.65rem, 4.3vw, 4.15rem);
+        font-weight: 600;
+        line-height: 1.03;
+        letter-spacing: -0.025em;
+        color: var(--shms-heading);
+        margin-bottom: 1.1rem;
+    }
+    .shms-hero-line {
+        display: block;
         overflow: hidden;
     }
+    .shms-hero-lead {
+        font-size: 1rem;
+        line-height: 1.74;
+        color: var(--shms-muted);
+        max-width: 46ch;
+        margin-bottom: 1.75rem;
+    }
+    .shms-hero-divider {
+        width: 68px;
+        height: 2px;
+        background-color: var(--shms-champagne);
+        margin: 1.1rem 0 1.2rem;
+    }
+    .shms-hero-floating-tag {
+        position: absolute;
+        right: 28px;
+        bottom: 44px;
+        z-index: 4;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--shms-champagne);
+        border-radius: var(--shms-radius-sm);
+        padding: 0.72rem 1.05rem;
+        box-shadow: var(--shms-shadow-md);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .shms-trust-trio {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.75rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--shms-border);
+    }
+    .shms-trust-item + .shms-trust-item {
+        border-left: 1px solid var(--shms-border);
+        padding-left: 0.9rem;
+    }
+    .shms-trust-num {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--shms-champagne);
+        letter-spacing: 0.1em;
+        display: block;
+        margin-bottom: 0.15rem;
+    }
+    .shms-trust-title {
+        font-weight: 700;
+        font-size: 0.86rem;
+        color: var(--shms-heading);
+    }
+    .shms-trust-caption {
+        font-size: 0.75rem;
+        color: var(--shms-muted);
+    }
+    .shms-scroll-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--shms-primary) !important;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none !important;
+        margin-top: 1.5rem;
+    }
+    .shms-scroll-cue-pill {
+        width: 22px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1.5px solid var(--shms-champagne);
+        background-color: var(--shms-white);
+        position: relative;
+        display: inline-block;
+    }
+    .shms-scroll-cue-pill::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 6px;
+        width: 3px;
+        height: 7px;
+        border-radius: 2px;
+        background-color: var(--shms-primary);
+        transform: translateX(-50%);
+        animation: shmsScrollWheel 1.9s ease-in-out infinite;
+    }
+    @keyframes shmsScrollWheel {
+        0% { opacity: 1; transform: translate(-50%, 0); }
+        70% { opacity: 0.25; transform: translate(-50%, 10px); }
+        100% { opacity: 0; transform: translate(-50%, 12px); }
+    }
+
+    /* =====================================================================
+       SECTION 3 & 4: ABOUT / EDITORIAL PHOTOGRAPHY & STATISTICS
+    ===================================================================== */
+    .shms-editorial-photo {
+        position: relative;
+        border-radius: var(--shms-radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--shms-border);
+        box-shadow: var(--shms-shadow-md);
+        background-color: var(--shms-white);
+        aspect-ratio: 5 / 4;
+    }
+    .shms-editorial-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shms-editorial-photo:hover img {
+        transform: scale(1.03);
+    }
+    .shms-photo-caption-pill {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--shms-border);
+        border-left: 3px solid var(--shms-champagne);
+        border-radius: var(--shms-radius-sm);
+        padding: 0.68rem 0.95rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--shms-heading);
+    }
+    .shms-benefit-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.95rem;
+        padding: 0.95rem 1.1rem;
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-sm);
+    }
+    .shms-benefit-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background-color: var(--shms-blush);
+        border: 1px solid var(--shms-champagne);
+        color: var(--shms-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1rem;
+    }
+
+    /* Statistics Band (Warm White & Champagne Editorial) */
+    .shms-stats-sec {
+        background-color: var(--shms-white);
+        border-bottom: 1px solid var(--shms-border);
+        padding: 4.5rem 0;
+    }
+    .shms-stats-matrix {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background-color: var(--shms-blush);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shms-shadow-sm);
+    }
     .shms-stat-box {
-        padding: 2.25rem 1.85rem;
+        padding: 2.15rem 1.75rem;
         position: relative;
     }
     .shms-stat-box + .shms-stat-box {
-        border-left: 1px solid rgba(250, 248, 243, 0.14);
+        border-left: 1px solid var(--shms-border);
     }
     .shms-stat-box::before {
         content: "";
         position: absolute;
         top: 0;
-        left: 1.85rem;
-        width: 36px;
+        left: 1.75rem;
+        width: 44px;
         height: 3px;
-        background-color: var(--shms-copper);
+        background-color: var(--shms-champagne);
     }
     .shms-stat-num {
         font-family: var(--shms-font-serif);
-        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-size: clamp(2.65rem, 4vw, 3.65rem);
         font-weight: 700;
         line-height: 1;
-        color: var(--shms-white);
+        color: var(--shms-primary);
         font-variant-numeric: tabular-nums;
     }
     .shms-stat-title {
         font-weight: 700;
-        font-size: 1rem;
-        color: var(--shms-ivory);
+        font-size: 0.98rem;
+        color: var(--shms-heading);
         margin-top: 0.65rem;
     }
     .shms-stat-sub {
-        font-family: var(--shms-font-mono);
-        font-size: 0.74rem;
-        color: rgba(250, 248, 243, 0.62);
+        font-size: 0.78rem;
+        color: var(--shms-muted);
         margin-top: 0.25rem;
     }
 
     /* =====================================================================
-       SECTION 5: 3D FACILITIES STUDIO + 9-AMENITY LEDGER
+       SHARED CONTAINED EXPLORER GRID (FACILITIES & ROOMS — ZERO OVERLAP)
     ===================================================================== */
-    .shms-studio-shell {
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-line);
-        border-radius: 2px;
+    .shms-explorer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+    .shms-explorer-media {
+        position: relative;
+        min-width: 0;
+        min-height: 460px;
         overflow: hidden;
+        background-color: var(--shms-bg);
+    }
+    .shms-explorer-details {
+        min-width: 0;
+        background-color: var(--shms-white);
+        border-left: 1px solid var(--shms-border);
+    }
+
+    /* =====================================================================
+       SECTION 5: INTERACTIVE VISUAL FACILITIES EXPLORER
+    ===================================================================== */
+    .shms-facility-explorer {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shms-shadow-md);
     }
     .shms-facility-stage {
-        height: 480px;
-        background: #EFE8DC;
-        border-right: 1px solid var(--shms-line);
-    }
-    .shms-mode-switch {
-        display: inline-flex;
-        border: 1px solid var(--shms-line-strong);
-        border-radius: 2px;
+        position: relative;
+        height: 100%;
+        background-color: var(--shms-blush);
         overflow: hidden;
-        background: var(--shms-ivory);
     }
-    .shms-mode-btn {
-        background: transparent;
-        border: none;
-        padding: 0.36rem 0.78rem;
-        font-family: var(--shms-font-sans);
-        font-size: 0.76rem;
-        font-weight: 500;
-        color: var(--shms-graphite);
-        transition: background-color 0.16s ease, color 0.16s ease;
-    }
-    .shms-mode-btn + .shms-mode-btn {
-        border-left: 1px solid var(--shms-line);
-    }
-    .shms-mode-btn.is-active {
-        background-color: var(--shms-obsidian);
-        color: var(--shms-soft-white);
-    }
-    .shms-walk-hud {
+    .shms-facility-slide {
         position: absolute;
-        left: 14px;
-        right: 14px;
-        bottom: 14px;
-        z-index: 6;
-        background: rgba(23, 25, 28, 0.92);
-        border: 1px solid rgba(185, 154, 104, 0.42);
-        border-radius: 2px;
-        padding: 0.65rem 0.9rem;
-        color: var(--shms-soft-white);
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.04);
+        transition: opacity 0.55s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 1;
+    }
+    .shms-facility-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 2;
+    }
+    .shms-facility-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .shms-facility-top-overlay {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        z-index: 4;
         display: flex;
-        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .shms-pill-light {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        color: var(--shms-heading);
+        border: 1px solid var(--shms-border);
+        border-radius: 999px;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .shms-zoom-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        background: rgba(255, 255, 255, 0.94);
+        color: var(--shms-primary);
+        border: 1px solid var(--shms-champagne);
+        border-radius: 999px;
+        padding: 0.36rem 0.82rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .shms-zoom-pill:hover {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+    }
+    .shms-facility-caption-bar {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        z-index: 4;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-sm);
+        padding: 0.75rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .shms-circle-step {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--shms-border);
+        background: var(--shms-bg);
+        color: var(--shms-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .shms-circle-step:hover {
+        background: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+    }
+    .shms-facility-selector {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.72rem 0.95rem;
+        border-radius: var(--shms-radius-sm);
+        border: 1px solid var(--shms-border);
+        background-color: var(--shms-bg);
+        color: var(--shms-heading);
+        font-size: 0.88rem;
+        text-align: left;
+        transition: all 0.22s ease;
+    }
+    .shms-facility-selector:hover {
+        border-color: var(--shms-champagne);
+        background-color: var(--shms-blush);
+    }
+    .shms-facility-selector.is-active {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+        box-shadow: 0 8px 20px rgba(142, 41, 72, 0.2);
+    }
+    .shms-facility-code {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.16rem 0.46rem;
+        border-radius: 4px;
+        background-color: var(--shms-white);
+        color: var(--shms-primary);
+        border: 1px solid var(--shms-border);
+    }
+    .shms-facility-selector.is-active .shms-facility-code {
+        background-color: var(--shms-champagne);
+        border-color: var(--shms-champagne);
+        color: var(--shms-heading);
+    }
+    .shms-facility-mobile-strip {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.35rem;
+    }
+    .shms-facility-chip {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.38rem 0.75rem 0.38rem 0.4rem;
+        border-radius: 999px;
+        border: 1px solid var(--shms-border);
+        background-color: var(--shms-white);
+        color: var(--shms-heading);
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .shms-facility-chip.is-active {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+    }
+    .shms-facility-chip-thumb {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* =====================================================================
+       SECTION 6: ROOM DISCOVERY EXPERIENCE & COMPARISON
+    ===================================================================== */
+    .shms-room-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+    .shms-room-tab {
+        border: 1px solid var(--shms-border);
+        background-color: var(--shms-white);
+        color: var(--shms-heading);
+        border-radius: var(--shms-radius-sm);
+        padding: 0.85rem 1rem;
+        display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 0.65rem;
+        transition: all 0.22s ease;
     }
-    .shms-zone-btn {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.6rem;
-        width: 100%;
-        text-align: left;
-        padding: 0.72rem 0.9rem;
-        border-radius: 2px;
-        border: 1px solid var(--shms-line);
-        background-color: var(--shms-ivory);
-        color: var(--shms-navy);
-        font-size: 0.85rem;
-        font-weight: 500;
-        transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    .shms-room-tab:hover {
+        border-color: var(--shms-champagne);
+        transform: translateY(-1px);
     }
-    .shms-zone-btn:hover {
-        border-color: var(--shms-copper);
-        background-color: var(--shms-white);
-    }
-    .shms-zone-btn.is-active {
-        background-color: var(--shms-navy);
-        border-color: var(--shms-navy);
+    .shms-room-tab.is-active {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
         color: var(--shms-white);
+        box-shadow: 0 10px 22px rgba(142, 41, 72, 0.2);
     }
-    .shms-zone-btn.is-active i {
-        color: #B99A68;
+    .shms-room-tab-price {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.22rem 0.55rem;
+        border-radius: 6px;
+        background-color: var(--shms-blush);
+        color: var(--shms-primary);
+        white-space: nowrap;
     }
-
-    .shms-amenity-ledger {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        border-top: 1px solid var(--shms-line);
-        border-left: 1px solid var(--shms-line);
-        border-radius: 2px;
+    .shms-room-tab.is-active .shms-room-tab-price {
+        background-color: var(--shms-champagne);
+        color: var(--shms-heading);
+    }
+    .shms-room-explorer-shell {
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-lg);
         overflow: hidden;
         background-color: var(--shms-white);
+        box-shadow: var(--shms-shadow-md);
     }
-    .shms-amenity-cell {
-        padding: 1.75rem 1.65rem;
-        border-right: 1px solid var(--shms-line);
-        border-bottom: 1px solid var(--shms-line);
-        background-color: var(--shms-white);
-        transition: background-color 0.2s ease;
+    .shms-room-photo-stage {
         position: relative;
+        height: 100%;
+        background-color: var(--shms-bg);
+        overflow: hidden;
     }
-    .shms-amenity-cell:hover {
-        background-color: #FAF8F3;
+    .shms-room-photo-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.04);
+        transition: opacity 0.5s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 1;
     }
-    .shms-amenity-top {
+    .shms-room-photo-slide.is-active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 2;
+    }
+    .shms-room-photo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .shms-compare-panel {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-md);
+        padding: 1.5rem;
+        box-shadow: var(--shms-shadow-sm);
+    }
+    .shms-compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-sm);
+        overflow: hidden;
+    }
+    .shms-compare-table thead th {
+        background-color: var(--shms-blush);
+        color: var(--shms-heading);
+        padding: 0.9rem 1rem;
+        font-size: 0.85rem;
+        border-bottom: 2px solid var(--shms-champagne);
+        border-right: 1px solid var(--shms-border);
+    }
+    .shms-compare-table tbody th,
+    .shms-compare-table tbody td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid var(--shms-border);
+        border-right: 1px solid var(--shms-border);
+        font-size: 0.86rem;
+        vertical-align: middle;
+    }
+    .shms-compare-table tbody th {
+        background-color: var(--shms-bg);
+        color: var(--shms-primary);
+        font-weight: 700;
+    }
+
+    /* =====================================================================
+       SECTION 7 & 8: SERVICES MOSAIC + DINING & WEEKLY MENU
+    ===================================================================== */
+    .shms-service-featured {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-top: 4px solid var(--shms-primary);
+        border-radius: var(--shms-radius-lg);
+        padding: 2.25rem;
         display: flex;
+        flex-direction: column;
         justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1rem;
+        box-shadow: var(--shms-shadow-md);
     }
-    .shms-amenity-icon {
+    .shms-services-mosaic {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        height: 100%;
+    }
+    .shms-service-panel {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-md);
+        padding: 1.35rem 1.4rem;
+        transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shms-service-panel:last-child {
+        grid-column: span 2;
+    }
+    .shms-service-panel:hover {
+        border-color: var(--shms-champagne);
+        transform: translateY(-2px);
+        box-shadow: var(--shms-shadow-sm);
+    }
+    .shms-service-icon {
         width: 40px;
         height: 40px;
-        border-radius: 2px;
-        background-color: var(--shms-ivory);
-        border: 1px solid var(--shms-line);
-        color: var(--shms-navy);
+        border-radius: 10px;
+        background-color: var(--shms-blush);
+        border: 1px solid var(--shms-border);
+        color: var(--shms-primary);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-size: 1.1rem;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .shms-amenity-cell:hover .shms-amenity-icon {
-        background-color: var(--shms-copper);
-        border-color: var(--shms-copper);
-        color: var(--shms-white);
+    .shms-service-icon--lg {
+        width: 52px;
+        height: 52px;
+        font-size: 1.35rem;
+        border-color: var(--shms-champagne);
     }
 
-    /* =====================================================================
-       SECTION 6: 3D ROOM INTERIOR EXPLORER + COMPARISON MATRIX
-    ===================================================================== */
-    .shms-room-stage {
-        height: 480px;
-        background: #EFE8DC;
-        border-right: 1px solid var(--shms-line);
-    }
-    .shms-room-tab {
-        border: 1px solid var(--shms-line-strong);
+    .shms-diet-switch {
+        display: inline-flex;
+        padding: 4px;
         background-color: var(--shms-white);
-        color: var(--shms-navy);
-        border-radius: 2px;
-        padding: 0.62rem 1.05rem;
-        font-weight: 500;
-        font-size: 0.87rem;
+        border: 1px solid var(--shms-border);
+        border-radius: 10px;
+        gap: 4px;
+    }
+    .shms-diet-btn {
         display: inline-flex;
         align-items: center;
-        gap: 0.6rem;
-        transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+        gap: 0.45rem;
+        border: none;
+        background: transparent;
+        color: var(--shms-heading);
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 0.48rem 0.95rem;
+        border-radius: 7px;
+        transition: all 0.2s ease;
     }
-    .shms-room-tab:hover {
-        border-color: var(--shms-copper);
-    }
-    .shms-room-tab.is-active {
-        background-color: var(--shms-navy);
-        border-color: var(--shms-navy);
+    .shms-diet-btn.is-active.is-veg {
+        background-color: var(--shms-primary);
         color: var(--shms-white);
     }
-    .shms-room-tab-price {
-        font-family: var(--shms-font-mono);
-        font-size: 0.74rem;
-        padding: 0.12rem 0.42rem;
-        border-radius: 2px;
-        background: rgba(185, 154, 104, 0.14);
-        color: var(--shms-obsidian);
+    .shms-diet-btn.is-active.is-nonveg {
+        background-color: var(--shms-heading);
+        color: var(--shms-white);
     }
-    .shms-room-tab.is-active .shms-room-tab-price {
-        background: rgba(250, 248, 243, 0.14);
-        color: #E9DFCC;
+    .shms-diet-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
     }
+    .shms-diet-dot--veg { background-color: #2E6F5E; border: 1.5px solid #FFFFFF; }
+    .shms-diet-dot--nonveg { background-color: #D9B477; border: 1.5px solid #FFFFFF; }
 
-    /* Architectural Comparison Matrix (replaces generic Bootstrap table look) */
-    .shms-matrix-wrap {
+    .shms-menu-stage {
         background-color: var(--shms-white);
-        border: 1px solid var(--shms-line-strong);
-        border-radius: var(--shms-radius-md);
-        overflow: hidden;
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-lg);
+        padding: 1.75rem;
+        box-shadow: var(--shms-shadow-sm);
     }
-    .shms-matrix {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    .shms-matrix thead th {
-        background-color: var(--shms-navy);
-        color: var(--shms-ivory);
-        font-family: var(--shms-font-mono);
-        font-size: 0.72rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        padding: 1rem 1.35rem;
-        border: none;
-        white-space: nowrap;
-    }
-    .shms-matrix tbody td,
-    .shms-matrix tbody th {
-        padding: 1.1rem 1.35rem;
-        border-bottom: 1px solid var(--shms-line);
-        vertical-align: middle;
-        font-size: 0.92rem;
-    }
-    .shms-matrix tbody tr:last-child td,
-    .shms-matrix tbody tr:last-child th {
-        border-bottom: none;
-    }
-    .shms-matrix tbody tr {
-        transition: background-color 0.16s ease;
-    }
-    .shms-matrix tbody tr:hover {
-        background-color: rgba(233, 223, 204, 0.32);
-    }
-
-    /* =====================================================================
-       SECTION 7: WEEKLY FOOD MENU
-    ===================================================================== */
     .shms-day-rail {
         display: flex;
         flex-wrap: wrap;
         gap: 0.45rem;
     }
     .shms-day-tab {
-        border: 1px solid var(--shms-line-strong);
-        background-color: var(--shms-white);
-        color: var(--shms-navy);
-        border-radius: var(--shms-radius-sm);
-        padding: 0.52rem 0.95rem;
+        border: 1px solid var(--shms-border);
+        background-color: var(--shms-bg);
+        color: var(--shms-heading);
+        border-radius: 8px;
+        padding: 0.48rem 0.95rem;
         font-size: 0.84rem;
         font-weight: 700;
-        transition: all 0.18s ease;
+        transition: all 0.2s ease;
     }
     .shms-day-tab:hover {
-        border-color: var(--shms-copper);
+        border-color: var(--shms-champagne);
+        background-color: var(--shms-blush);
     }
     .shms-day-tab.is-active {
-        background-color: var(--shms-navy);
-        border-color: var(--shms-navy);
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
         color: var(--shms-white);
     }
     .shms-meal-grid {
@@ -574,199 +725,242 @@
         gap: 1rem;
     }
     .shms-meal-card {
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-line);
-        border-top: 3px solid var(--shms-copper);
+        background-color: var(--shms-bg);
+        border: 1px solid var(--shms-border);
+        border-top: 3px solid var(--shms-champagne);
         border-radius: var(--shms-radius-md);
-        padding: 1.35rem;
-    }
-    .shms-menu-today-row {
-        background-color: rgba(185, 154, 104, 0.11) !important;
-    }
-    .shms-today-badge {
-        display: inline-block;
-        font-family: var(--shms-font-mono);
-        font-size: 0.65rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        background-color: var(--shms-copper);
-        color: var(--shms-white);
-        padding: 0.14rem 0.45rem;
-        border-radius: 4px;
-        margin-left: 0.45rem;
+        padding: 1.25rem;
     }
 
     /* =====================================================================
-       SECTION 8: HOSTEL TIMINGS VERTICAL TIMELINE
+       SECTION 10: EDITORIAL GALLERY & BRIGHT LUXURY LIGHTBOX
     ===================================================================== */
-    .shms-clock-card {
-        background: linear-gradient(160deg, var(--shms-navy) 0%, var(--shms-deep) 100%);
-        color: var(--shms-ivory);
-        border-radius: var(--shms-radius-lg);
-        padding: 2.25rem;
+    .shms-filter-pill {
+        border: 1px solid var(--shms-border);
+        background-color: var(--shms-white);
+        color: var(--shms-heading);
+        border-radius: 999px;
+        padding: 0.42rem 0.98rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    .shms-filter-pill:hover {
+        border-color: var(--shms-champagne);
+        color: var(--shms-primary);
+    }
+    .shms-filter-pill.is-active {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+    }
+    .shms-masonry-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-auto-rows: 215px;
+        gap: 1rem;
+    }
+    .shms-masonry-item {
+        grid-column: span 4;
+        grid-row: span 1;
+        border-radius: var(--shms-radius-md);
+        overflow: hidden;
+        border: 1px solid var(--shms-border);
+        background-color: var(--shms-white);
+    }
+    .shms-masonry-item--featured { grid-column: span 8; grid-row: span 2; }
+    .shms-masonry-item--tall { grid-column: span 4; grid-row: span 2; }
+    .shms-masonry-item--wide { grid-column: span 8; grid-row: span 1; }
+    .shms-masonry-trigger {
+        position: relative;
+        display: block;
+        width: 100%;
         height: 100%;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        text-align: left;
+    }
+    .shms-masonry-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shms-masonry-trigger:hover .shms-masonry-img,
+    .shms-masonry-trigger:focus-visible .shms-masonry-img {
+        transform: scale(1.06);
+    }
+    .shms-masonry-overlay {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-sm);
+        padding: 0.7rem 0.9rem;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        border: 1px solid rgba(185, 154, 104, 0.35);
+        transition: transform 0.25s ease;
     }
-    .shms-timeline {
-        position: relative;
-        padding-left: 2.1rem;
+    .shms-masonry-trigger:hover .shms-masonry-overlay {
+        transform: translateY(-2px);
     }
-    .shms-timeline::before {
-        content: "";
-        position: absolute;
-        left: 11px;
-        top: 14px;
-        bottom: 14px;
-        width: 2px;
-        background: linear-gradient(180deg, var(--shms-copper) 0%, rgba(23, 25, 28, 0.2) 100%);
+    .shms-masonry-cat {
+        align-self: flex-start;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--shms-primary);
+        margin-bottom: 0.15rem;
     }
-    .shms-timeline-node {
-        position: relative;
-        background-color: var(--shms-ivory);
-        border: 1px solid var(--shms-line);
-        border-radius: var(--shms-radius-md);
-        padding: 1.05rem 1.35rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
+    .shms-masonry-title {
+        font-family: var(--shms-font-serif);
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: var(--shms-heading);
+        line-height: 1.15;
     }
-    .shms-timeline-node + .shms-timeline-node {
-        margin-top: 0.8rem;
-    }
-    .shms-timeline-node:hover {
-        background-color: var(--shms-white);
-        border-color: var(--shms-copper);
-    }
-    .shms-timeline-node::before {
-        content: "";
-        position: absolute;
-        left: -1.68rem;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background-color: var(--shms-copper);
-        border: 2.5px solid var(--shms-white);
-        box-shadow: 0 0 0 2px var(--shms-copper);
-    }
-    .shms-time-pill {
-        font-family: var(--shms-font-mono);
-        font-size: 0.88rem;
-        font-weight: 600;
-        color: var(--shms-navy);
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-line-strong);
-        border-radius: var(--shms-radius-xs);
-        padding: 0.34rem 0.78rem;
-        white-space: nowrap;
+    .shms-masonry-caption {
+        font-size: 0.74rem;
+        color: var(--shms-muted);
+        margin-top: 0.15rem;
     }
 
-    /* =====================================================================
-       SECTION 9: RULES & REGULATIONS CHARTER
-    ===================================================================== */
-    .shms-rules-charter {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
+    /* Light Luxury Lightbox */
+    .shms-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 2050;
+        background: rgba(255, 249, 245, 0.96);
+        backdrop-filter: blur(14px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4.5rem 3.5rem 2.5rem;
     }
-    .shms-rule-card {
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-line);
-        border-radius: 2px;
-        padding: 1.35rem 1.45rem;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
+    .shms-lightbox-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
-    .shms-rule-card:hover {
-        border-color: var(--shms-copper);
-        background-color: #FAF8F3;
-    }
-    .shms-rule-index {
-        font-family: var(--shms-font-mono);
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--shms-copper);
-        background: var(--shms-copper-soft);
-        border: 1px solid rgba(185, 154, 104, 0.3);
-        width: 36px;
-        height: 36px;
-        border-radius: var(--shms-radius-xs);
+    .shms-lightbox-close,
+    .shms-lightbox-nav {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--shms-border);
+        background: var(--shms-white);
+        color: var(--shms-primary);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
+        font-size: 1.15rem;
+        box-shadow: var(--shms-shadow-sm);
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .shms-lightbox-close:hover,
+    .shms-lightbox-nav:hover {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+    }
+    .shms-lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .shms-lightbox-nav--prev { left: 18px; }
+    .shms-lightbox-nav--next { right: 18px; }
+    .shms-lightbox-stage {
+        max-width: min(1060px, 92vw);
+        max-height: 82vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .shms-lightbox-img {
+        max-width: 100%;
+        max-height: 66vh;
+        object-fit: contain;
+        border-radius: var(--shms-radius-md);
+        border: 1px solid var(--shms-border);
+        box-shadow: var(--shms-shadow-lg);
+    }
+    .shms-lightbox-meta {
+        text-align: center;
+        margin-top: 1rem;
+        max-width: 680px;
+        background: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-sm);
+        padding: 0.75rem 1.25rem;
     }
 
     /* =====================================================================
-       SECTION 10: ADMISSION JOURNEY & FEE BREAKDOWN
+       SECTION 11, 12, 13: POLICIES, HORIZONTAL TICKER, STAFF & FAQ
     ===================================================================== */
-    .shms-journey {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        position: relative;
+    .shms-timings-panel {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-top: 4px solid var(--shms-champagne);
+        border-radius: var(--shms-radius-lg);
+        padding: 1.85rem;
+        box-shadow: var(--shms-shadow-sm);
     }
-    .shms-journey-item {
-        display: flex;
-        gap: 1.1rem;
-        position: relative;
-        padding-bottom: 1.5rem;
-    }
-    .shms-journey-item:last-child {
-        padding-bottom: 0;
-    }
-    .shms-journey-item:not(:last-child)::before {
-        content: "";
-        position: absolute;
-        left: 19px;
-        top: 42px;
-        bottom: 4px;
-        width: 1.5px;
-        background-color: var(--shms-line-strong);
-    }
-    .shms-journey-badge {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background-color: var(--shms-navy);
-        border: 2px solid var(--shms-copper);
-        color: var(--shms-white);
-        font-family: var(--shms-font-mono);
-        font-size: 0.78rem;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        position: relative;
-        z-index: 1;
-    }
-    .shms-fee-ledger {
-        background-color: var(--shms-ivory);
-        border: 1px solid var(--shms-line-strong);
-        border-top: 4px solid var(--shms-copper);
-        border-radius: var(--shms-radius-md);
+
+    .shms-ticker-shell {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-lg);
+        padding: 1.25rem;
+        box-shadow: var(--shms-shadow-sm);
         overflow: hidden;
     }
-    .shms-fee-item {
-        padding: 1.05rem 1.5rem;
-        border-bottom: 1px solid var(--shms-line);
+    .shms-ticker-viewport {
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+    }
+    .shms-ticker-track {
         display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 1rem;
-        background-color: var(--shms-white);
+        gap: 1.15rem;
+        width: max-content;
+        animation: shmsMarqueeX 36s linear infinite;
+    }
+    .shms-ticker-viewport:hover .shms-ticker-track,
+    .shms-ticker-viewport:focus-within .shms-ticker-track,
+    .shms-ticker-track.is-paused {
+        animation-play-state: paused;
+    }
+    @keyframes shmsMarqueeX {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .shms-ticker-card {
+        flex: 0 0 330px;
+        background-color: var(--shms-bg);
+        border: 1px solid var(--shms-border);
+        border-left: 3px solid var(--shms-champagne);
+        border-radius: var(--shms-radius-md);
+        padding: 1.25rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .shms-ticker-viewport { overflow-x: auto; }
+        .shms-ticker-track { animation: none !important; flex-wrap: wrap; width: 100%; }
+        .shms-ticker-clone { display: none !important; }
+        .shms-ticker-card { flex: 1 1 280px; }
     }
 
-    /* =====================================================================
-       SECTION 11: MANAGEMENT & STAFF DIRECTORY
-    ===================================================================== */
     .shms-staff-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -774,278 +968,420 @@
     }
     .shms-staff-card {
         background-color: var(--shms-white);
-        border: 1px solid var(--shms-line);
-        border-radius: 2px;
-        padding: 1.65rem;
+        border: 1px solid var(--shms-border);
+        border-top: 3px solid var(--shms-primary);
+        border-radius: var(--shms-radius-md);
+        padding: 1.6rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .shms-staff-card:hover {
-        border-color: var(--shms-copper);
-        background-color: #FAF8F3;
+        box-shadow: var(--shms-shadow-sm);
     }
     .shms-staff-monogram {
-        width: 48px;
-        height: 48px;
-        border-radius: var(--shms-radius-sm);
-        background-color: var(--shms-navy);
-        color: var(--shms-ivory);
-        border: 1px solid var(--shms-copper);
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background-color: var(--shms-blush);
+        color: var(--shms-primary);
+        border: 1.5px solid var(--shms-champagne);
         font-family: var(--shms-font-serif);
         font-weight: 700;
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         display: inline-flex;
         align-items: center;
         justify-content: center;
     }
 
-    /* =====================================================================
-       SECTION 12: ANNOUNCEMENTS & NOTICES
-    ===================================================================== */
-    .shms-notice-list {
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-line-strong);
-        border-radius: var(--shms-radius-md);
-        overflow: hidden;
-    }
-    .shms-notice-row {
-        padding: 1.45rem 1.65rem;
-        border-bottom: 1px solid var(--shms-line);
-        display: grid;
-        grid-template-columns: 210px 1fr auto;
-        gap: 1rem 1.5rem;
-        align-items: center;
-        transition: background-color 0.18s ease;
-    }
-    .shms-notice-row:last-child {
-        border-bottom: none;
-    }
-    .shms-notice-row:hover {
-        background-color: #FAF8F3;
-    }
-
-    /* =====================================================================
-       SECTION 13: PREMIUM FAQ ACCORDION
-    ===================================================================== */
     .shms-faq-stack {
-        border: 1px solid var(--shms-line-strong);
+        border: 1px solid var(--shms-border);
         border-radius: var(--shms-radius-md);
         background-color: var(--shms-white);
         overflow: hidden;
+        box-shadow: var(--shms-shadow-sm);
     }
     .shms-faq-row + .shms-faq-row {
-        border-top: 1px solid var(--shms-line);
+        border-top: 1px solid var(--shms-border);
     }
     .shms-faq-btn {
         width: 100%;
         text-align: left;
         background: transparent;
         border: none;
-        padding: 1.35rem 1.5rem;
+        padding: 1.2rem 1.45rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
         cursor: pointer;
-        transition: background-color 0.18s ease;
+        transition: background-color 0.2s ease;
     }
     .shms-faq-btn:hover {
-        background-color: rgba(250, 248, 243, 0.7);
+        background-color: var(--shms-bg);
     }
     .shms-faq-q {
         font-weight: 700;
-        font-size: 1rem;
-        color: var(--shms-navy);
+        font-size: 0.98rem;
+        color: var(--shms-heading);
     }
     .shms-faq-toggle {
-        width: 32px;
-        height: 32px;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
-        border: 1px solid var(--shms-line-strong);
+        border: 1px solid var(--shms-border-strong);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        color: var(--shms-navy);
+        color: var(--shms-primary);
         transition: all 0.22s ease;
     }
     .shms-faq-btn[aria-expanded="true"] .shms-faq-toggle {
-        background-color: var(--shms-copper);
-        border-color: var(--shms-copper);
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
         color: var(--shms-white);
         transform: rotate(45deg);
     }
     .shms-faq-answer {
-        padding: 0 1.5rem 1.4rem 3.85rem;
+        padding: 0 1.45rem 1.35rem 3.35rem;
         color: var(--shms-muted);
-        font-size: 0.94rem;
-        line-height: 1.7;
+        font-size: 0.92rem;
+        line-height: 1.72;
     }
 
     /* =====================================================================
-       SECTION 14: CONTACT & ADMISSION ENQUIRY SPLIT ARCHITECTURE
+       SECTION 9 & 14: ADMISSION, CONTACT & LOCATION EXPERIENCE
     ===================================================================== */
-    .shms-contact-shell {
-        border: 1px solid var(--shms-line);
-        border-radius: 2px;
+    .shms-contact-section {
+        background: linear-gradient(180deg, var(--shms-blush) 0%, var(--shms-bg) 100%);
+        border-top: 1px solid var(--shms-border);
         overflow: hidden;
-        background-color: var(--shms-white);
     }
-    .shms-contact-concierge {
-        background: linear-gradient(165deg, var(--shms-navy) 0%, var(--shms-deep) 100%);
-        color: rgba(250, 248, 243, 0.84);
-        padding: 2.5rem 2.25rem;
+    .shms-contact-arch {
+        position: absolute;
+        top: 2.5rem;
+        width: 240px;
+        height: 360px;
+        pointer-events: none;
+        opacity: 0.48;
+        z-index: 0;
+    }
+    .shms-contact-arch--left { left: -60px; }
+    .shms-contact-arch--right { right: -60px; transform: scaleX(-1); }
+    .shms-form-card {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-top: 4px solid var(--shms-primary);
+        border-radius: var(--shms-radius-lg);
+        padding: 2.35rem;
+        box-shadow: var(--shms-shadow-md);
+    }
+    .shms-form-card .form-label {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--shms-heading);
+        margin-bottom: 0.38rem;
+    }
+    .shms-form-card .form-control,
+    .shms-form-card .form-select {
+        min-height: 46px;
+        border-radius: 10px;
+    }
+    .shms-form-card textarea.form-control {
+        min-height: 118px;
+    }
+    .shms-contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.41fr) minmax(0, 0.59fr);
+        gap: 1.75rem;
+        align-items: stretch;
+        position: relative;
+        z-index: 1;
+    }
+    .shms-contact-desk-card {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-top: 4px solid var(--shms-champagne);
+        border-radius: var(--shms-radius-lg);
+        padding: 2.35rem;
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        box-shadow: var(--shms-shadow-md);
+        min-width: 0;
     }
     .shms-concierge-item {
         display: flex;
+        align-items: flex-start;
         gap: 0.95rem;
-        padding: 0.95rem 0;
-        border-bottom: 1px solid rgba(250, 248, 243, 0.11);
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--shms-border);
     }
-    .shms-concierge-item:last-of-type {
-        border-bottom: none;
-    }
+    .shms-concierge-item:last-of-type { border-bottom: none; }
     .shms-concierge-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: var(--shms-radius-sm);
-        background: rgba(185, 154, 104, 0.18);
-        border: 1px solid rgba(185, 154, 104, 0.4);
-        color: #B99A68;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: var(--shms-blush);
+        border: 1px solid var(--shms-champagne);
+        color: var(--shms-primary);
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        font-size: 1rem;
     }
 
-    .shms-form-pane {
-        padding: 2.5rem 2.35rem;
-        background-color: var(--shms-white);
+    /* Location Map Inside Contact & Location Section */
+    .shms-location-section {
+        margin-top: 4rem;
+        padding-top: 3.25rem;
+        border-top: 1px solid var(--shms-border);
+        position: relative;
+        z-index: 1;
     }
-    .shms-form-pane .form-label {
-        font-size: 0.82rem;
+    .shms-map-shell {
+        border: 1px solid var(--shms-border);
+        border-radius: 22px;
+        overflow: hidden;
+        background-color: var(--shms-white);
+        box-shadow: var(--shms-shadow-lg);
+    }
+    .shms-map-shell.is-fullscreen {
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--shms-bg);
+    }
+    .shms-map-header {
+        background-color: var(--shms-white);
+        border-bottom: 1px solid var(--shms-border);
+        padding: 1.15rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
+    .shms-map-stage {
+        position: relative;
+        width: 100%;
+    }
+    .shms-map-viewport {
+        position: relative;
+        width: 100%;
+    }
+    .shms-map-canvas {
+        width: 100%;
+        height: 420px;
+        background-color: var(--shms-bg);
+        z-index: 1;
+    }
+    .shms-map-shell.is-fullscreen .shms-map-canvas {
+        height: calc(100vh - 90px);
+    }
+    .leaflet-container img {
+        max-width: none !important;
+    }
+    .shms-map-canvas .leaflet-tile-pane {
+        filter: sepia(12%) saturate(80%) brightness(103%) contrast(96%);
+    }
+    .shms-map-controls {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 450;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .shms-map-ctrl-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid var(--shms-border);
+        color: var(--shms-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        box-shadow: var(--shms-shadow-sm);
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .shms-map-ctrl-btn:hover,
+    .shms-map-ctrl-btn:focus-visible {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+    }
+    .shms-map-floating-card {
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        z-index: 450;
+        max-width: 315px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--shms-border);
+        border-left: 3px solid var(--shms-champagne);
+        border-radius: 14px;
+        padding: 1rem 1.15rem;
+        box-shadow: var(--shms-shadow-md);
+    }
+    .shms-map-pin-wrapper {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .shms-map-pin {
+        position: relative;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--shms-primary);
+        border: 2px solid var(--shms-champagne);
+        box-shadow: 0 6px 18px rgba(84, 38, 56, 0.32);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .shms-map-pin-pulse {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid var(--shms-champagne);
+        background-color: rgba(142, 41, 72, 0.16);
+        animation: shmsMapPulse 2.4s ease-out infinite;
+    }
+    @keyframes shmsMapPulse {
+        0% { transform: scale(0.8); opacity: 0.85; }
+        100% { transform: scale(1.65); opacity: 0; }
+    }
+    .leaflet-popup-content-wrapper {
+        border-radius: 12px;
+        border: 1px solid var(--shms-border);
+        box-shadow: var(--shms-shadow-md);
+        background: var(--shms-white);
+        color: var(--shms-heading);
+    }
+    .shms-map-popup-status {
+        font-size: 0.65rem;
         font-weight: 700;
-        color: var(--shms-navy);
-        margin-bottom: 0.38rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--shms-primary);
+        margin-bottom: 2px;
     }
-    .shms-form-pane .form-control,
-    .shms-form-pane .form-select {
-        background-color: var(--shms-ivory);
-        border: 1px solid var(--shms-line-strong);
-        border-radius: var(--shms-radius-sm);
-        padding: 0.68rem 0.9rem;
-        font-size: 0.92rem;
-        color: var(--shms-text);
-        transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    .shms-map-popup-title {
+        font-family: var(--shms-font-serif);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--shms-heading);
+        line-height: 1.15;
     }
-    .shms-form-pane .form-control:focus,
-    .shms-form-pane .form-select:focus {
-        background-color: var(--shms-white);
-        border-color: var(--shms-copper);
-        box-shadow: 0 0 0 3px rgba(185, 154, 104, 0.18);
+    .shms-map-popup-addr {
+        font-size: 0.78rem;
+        color: var(--shms-muted);
+        margin: 4px 0 8px;
+    }
+    .shms-map-popup-link {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--shms-primary) !important;
+        text-decoration: underline !important;
+    }
+
+    .shms-matrix {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .shms-matrix thead th {
+        background-color: var(--shms-blush);
+        color: var(--shms-heading);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 0.95rem 1.15rem;
+        border-bottom: 2px solid var(--shms-champagne);
+    }
+    .shms-matrix tbody td,
+    .shms-matrix tbody th {
+        padding: 0.95rem 1.15rem;
+        border-bottom: 1px solid var(--shms-border);
+        font-size: 0.9rem;
+        vertical-align: middle;
     }
 
     /* =====================================================================
-       RESPONSIVE BREAKPOINTS
+       RESPONSIVE BREAKPOINTS (1440x900, 768x1024, 390x844)
     ===================================================================== */
     @media (max-width: 991.98px) {
-        .shms-sec {
-            padding: 4.25rem 0;
-        }
-        .shms-hero-3d {
-            min-height: auto;
-            display: block;
-        }
-        .shms-hero-stage {
+        .shms-hero { min-height: auto; display: block; padding: 1.75rem 0 2.75rem; }
+        .shms-hero-backdrop-stage {
             position: relative;
-            height: 410px;
+            top: auto;
+            right: auto;
+            bottom: auto;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: var(--shms-radius-lg);
+            border: 1px solid var(--shms-border);
+            margin-top: 1.75rem;
         }
-        .shms-hero-vignette {
-            display: none;
-        }
-        .shms-hero-overlay {
-            padding: 1.85rem 0 2.25rem;
-        }
-        .shms-hero-copy-card {
+        .shms-hero-backdrop-stage::after { display: none; }
+        .shms-hero-editorial { max-width: 100%; padding: 1.75rem; }
+        .shms-hero-floating-tag { right: 16px; bottom: 16px; }
+        .shms-explorer-grid { grid-template-columns: minmax(0, 1fr); }
+        .shms-explorer-media { min-height: 0; aspect-ratio: 4 / 3; }
+        .shms-explorer-details { border-left: none; border-top: 1px solid var(--shms-border); }
+        .shms-contact-grid { grid-template-columns: minmax(0, 1fr); }
+        .shms-contact-arch { display: none; }
+        .shms-map-canvas { height: 350px; }
+        .shms-map-floating-card {
+            position: static;
             max-width: 100%;
-            padding-left: 1.25rem;
+            margin: 1rem;
+            box-shadow: none;
+            background: var(--shms-bg);
         }
-        .shms-floor-drawer {
-            max-width: 100%;
-            margin-top: 1rem;
-        }
-        .shms-stats-matrix {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .shms-stat-box:nth-child(3) {
-            border-left: none;
-        }
-        .shms-stat-box:nth-child(3),
-        .shms-stat-box:nth-child(4) {
-            border-top: 1px solid rgba(250, 248, 243, 0.14);
-        }
-        .shms-facility-stage,
-        .shms-room-stage {
-            height: 360px;
-            border-right: none;
-            border-bottom: 1px solid var(--shms-line);
-        }
-        .shms-amenity-ledger {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .shms-meal-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .shms-staff-grid {
-            grid-template-columns: 1fr;
-        }
-        .shms-notice-row {
-            grid-template-columns: 1fr;
-            gap: 0.75rem;
-        }
+        .shms-stats-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .shms-stat-box:nth-child(3) { border-left: none; }
+        .shms-stat-box:nth-child(3), .shms-stat-box:nth-child(4) { border-top: 1px solid var(--shms-border); }
+        .shms-room-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .shms-services-mosaic { grid-template-columns: 1fr; }
+        .shms-service-panel:last-child { grid-column: span 1; }
+        .shms-meal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .shms-staff-grid { grid-template-columns: 1fr; }
+        .shms-masonry-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 195px; }
+        .shms-masonry-item, .shms-masonry-item--tall { grid-column: span 3; grid-row: span 1; }
+        .shms-masonry-item--featured, .shms-masonry-item--wide { grid-column: span 6; grid-row: span 1; }
     }
 
     @media (max-width: 767.98px) {
-        .shms-hero-stage {
-            height: 340px;
-        }
-        .shms-hero-copy-card {
-            padding: 0.15rem 0 0.15rem 1rem;
-        }
-        .shms-trust-trio {
-            grid-template-columns: 1fr;
-            gap: 0.75rem;
-        }
-        .shms-trust-item + .shms-trust-item {
-            border-left: none;
-            padding-left: 0;
-            border-top: 1px solid rgba(233, 223, 204, 0.12);
-            padding-top: 0.65rem;
-        }
-        .shms-dossier-grid {
-            grid-template-columns: 1fr;
-        }
-        .shms-dossier-cell:nth-child(odd) {
-            border-right: none;
-        }
-        .shms-amenity-ledger,
-        .shms-meal-grid,
-        .shms-rules-charter {
-            grid-template-columns: 1fr;
-        }
-        .shms-faq-answer {
-            padding-left: 1.5rem;
-        }
-        .shms-contact-concierge,
-        .shms-form-pane {
-            padding: 1.6rem 1.35rem;
-        }
+        .shms-hero { padding: 1.25rem 0 2.25rem; }
+        .shms-hero-editorial { padding: 1.35rem; }
+        .shms-hero-floating-tag { display: none; }
+        .shms-trust-trio { grid-template-columns: 1fr; gap: 0.75rem; }
+        .shms-trust-item + .shms-trust-item { border-left: none; padding-left: 0; border-top: 1px solid var(--shms-border); padding-top: 0.65rem; }
+        .shms-room-tabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.35rem; }
+        .shms-room-tab { flex: 0 0 245px; scroll-snap-align: start; }
+        .shms-meal-grid { grid-template-columns: 1fr; }
+        .shms-faq-answer { padding-left: 1.45rem; }
+        .shms-form-card, .shms-contact-desk-card { padding: 1.5rem; }
+        .shms-map-canvas { height: 300px; }
+        .shms-map-header { padding: 1rem 1.15rem; }
+        .shms-masonry-grid { grid-template-columns: 1fr; grid-auto-rows: 225px; }
+        .shms-masonry-item, .shms-masonry-item--featured, .shms-masonry-item--tall, .shms-masonry-item--wide { grid-column: span 1; grid-row: span 1; }
+        .shms-lightbox { padding: 4rem 1rem 1.5rem; }
+        .shms-lightbox-nav--prev { left: 8px; }
+        .shms-lightbox-nav--next { right: 8px; }
     }
 </style>
 @endPush
@@ -1053,263 +1389,144 @@
 @section('content')
 
 {{-- =====================================================================
-     SECTION 2: INTERACTIVE 3D HERO & BUILDING FLOOR EXPLORER
+     SECTION 2: CINEMATIC ARCHITECTURAL OPENING HERO (86vh, ZERO 3D)
 ===================================================================== --}}
-<section
-    id="home"
-    class="shms-hero-3d"
-    aria-labelledby="heroHeading"
-    x-data="shmsHeroExplorer(@js($floors))">
+<section id="home" class="shms-hero" aria-labelledby="heroHeading">
+    <div class="container shms-hero-inner">
+        <div class="shms-hero-editorial">
+            <div class="shms-kicker" data-hero-stagger>ABC Student Hostel &middot; Boutique Residence</div>
+            <h1 id="heroHeading" class="shms-hero-h1">
+                <span class="shms-hero-line" data-hero-line>A Better Way to</span>
+                <span class="shms-hero-line" data-hero-line>Experience</span>
+                <span class="shms-hero-line" data-hero-line>Student Living.</span>
+            </h1>
+            <div class="shms-hero-divider" data-hero-stagger aria-hidden="true"></div>
+            <p class="shms-hero-lead" data-hero-stagger>
+                Welcome to a calm, sunlit student residence uniting thoughtfully furnished living spaces, four daily hygienic meals, silent academic study rooms, and attentive on-site supervision.
+            </p>
 
-    {{-- Real-Time Three.js Hostel Campus Viewport --}}
-    <div
-        id="shmsHero3DStage"
-        class="shms-3d-viewport shms-hero-stage"
-        tabindex="0"
-        role="region"
-        aria-label="Interactive 3D model of ABC Student Hostel. Use mouse drag or arrow keys to rotate, or select a floor below."
-        data-floors='@json($floors)'>
+            <div class="d-flex flex-wrap align-items-center gap-3" data-hero-stagger>
+                <a href="#about" class="btn btn-shms-burgundy">
+                    <span>Explore Residence</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="#facilities" class="btn btn-shms-peach">
+                    <span>Discover Our Facilities</span>
+                    <i class="bi bi-compass"></i>
+                </a>
+            </div>
 
-        <div class="shms-3d-loader" aria-hidden="true">
-            <div class="spinner-border spinner-border-sm" style="color: #B99A68;" role="status"></div>
-            <span class="font-mono-tabular" style="font-size: 0.74rem; color: rgba(250, 248, 243, 0.78);">
-                Loading 3D residence architecture...
-            </span>
-        </div>
-
-        {{-- Non-WebGL Architectural Isometric SVG Fallback --}}
-        <div class="shms-3d-fallback" aria-hidden="true">
-            <svg width="520" height="320" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="260,290 60,210 260,130 460,210" fill="#292D32" stroke="#B99A68" stroke-width="1.5"/>
-                <polygon points="95,205 95,85 215,40 215,160" fill="#FAF8F3" stroke="#17191C" stroke-width="1.5"/>
-                <polygon points="215,160 215,40 250,55 250,175" fill="#E9DFCC" stroke="#17191C" stroke-width="1.5"/>
-                <polygon points="305,175 305,55 425,100 425,220" fill="#FAF8F3" stroke="#17191C" stroke-width="1.5"/>
-                <rect x="115" y="75" width="24" height="16" fill="#E9DFCC"/><rect x="155" y="62" width="24" height="16" fill="#292D32"/>
-                <rect x="115" y="108" width="24" height="16" fill="#292D32"/><rect x="155" y="95" width="24" height="16" fill="#E9DFCC"/>
-                <rect x="115" y="141" width="24" height="16" fill="#E9DFCC"/><rect x="155" y="128" width="24" height="16" fill="#E9DFCC"/>
-                <rect x="335" y="92" width="24" height="16" fill="#E9DFCC"/><rect x="375" y="107" width="24" height="16" fill="#292D32"/>
-                <rect x="335" y="125" width="24" height="16" fill="#292D32"/><rect x="375" y="140" width="24" height="16" fill="#E9DFCC"/>
-            </svg>
-        </div>
-
-        <div class="shms-hotspot-layer" data-hotspot-layer></div>
-    </div>
-
-    <div class="shms-hero-vignette" aria-hidden="true"></div>
-
-    {{-- Editorial Hero Copy & 3D Floor Explorer HUD --}}
-    <div class="container shms-hero-overlay">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-4">
-            {{-- Left Architectural Editorial Column (No Heavy Card Box) --}}
-            <div class="shms-hero-copy-card">
-                <div class="shms-kicker shms-kicker--light">ABC Student Hostel &middot; 3D Architectural Residence</div>
-                <h1 id="heroHeading" class="shms-hero-h1">Welcome to Our Hostel</h1>
-                <p class="shms-hero-sub">A Comfortable Place to Stay, Learn and Grow</p>
-                <p class="shms-hero-lead">
-                    Calm, purpose-built student accommodation pairing ventilated residential floors and four daily meals with structured on-site supervision.
-                </p>
-
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                    <a href="#contact" class="btn btn-shms-copper" style="padding: 0.82rem 1.6rem;">
-                        <span>Apply for Admission</span>
-                        <i class="bi bi-arrow-up-right"></i>
-                    </a>
-                    <a href="#facilities" class="btn btn-shms-ghost-light" style="padding: 0.82rem 1.4rem;">
-                        <span>Explore Facilities</span>
-                    </a>
+            <div class="shms-trust-trio" aria-label="Residence Pillars" data-hero-stagger>
+                <div class="shms-trust-item">
+                    <span class="shms-trust-num">01</span>
+                    <div class="shms-trust-title">Safe Living</div>
+                    <div class="shms-trust-caption">CCTV &amp; supervised gates</div>
                 </div>
-
-                {{-- 3 Subtle Editorial Highlights --}}
-                <div class="shms-trust-trio" aria-label="Core Hostel Highlights">
-                    <div class="shms-trust-item">
-                        <span class="shms-trust-num">01</span>
-                        <div class="shms-trust-title">Safe Stay</div>
-                        <div class="shms-trust-caption">CCTV, gate hours &amp; warden</div>
-                    </div>
-                    <div class="shms-trust-item">
-                        <span class="shms-trust-num">02</span>
-                        <div class="shms-trust-title">Quality Food</div>
-                        <div class="shms-trust-caption">Four daily dining windows</div>
-                    </div>
-                    <div class="shms-trust-item">
-                        <span class="shms-trust-num">03</span>
-                        <div class="shms-trust-title">Wi-Fi Facility</div>
-                        <div class="shms-trust-caption">Study-grade floor coverage</div>
-                    </div>
+                <div class="shms-trust-item">
+                    <span class="shms-trust-num">02</span>
+                    <div class="shms-trust-title">Quality Dining</div>
+                    <div class="shms-trust-caption">Veg &amp; Non-Veg schedules</div>
+                </div>
+                <div class="shms-trust-item">
+                    <span class="shms-trust-num">03</span>
+                    <div class="shms-trust-title">Focused Study</div>
+                    <div class="shms-trust-caption">Silent hall &amp; campus Wi-Fi</div>
                 </div>
             </div>
 
-            {{-- Right Floor Inspector Panel (Active when a floor is selected) --}}
-            <aside class="shms-floor-drawer" x-show="selectedLevel !== null" x-transition x-cloak aria-live="polite">
-                <template x-if="selectedFloor">
-                    <div>
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                            <div>
-                                <span class="font-mono-tabular" style="font-size: 0.72rem; color: #B99A68;" x-text="'Level ' + selectedFloor.code + ' · ' + selectedFloor.rooms + ' rooms (illustrative)'"></span>
-                                <h2 class="font-editorial text-white h5 mb-0 mt-1" x-text="selectedFloor.name + ' — ' + selectedFloor.title"></h2>
-                            </div>
-                            <button type="button" class="btn-close btn-close-white btn-sm" aria-label="Return to full building view" @click="chooseFloor(null)"></button>
-                        </div>
-
-                        <p class="small mb-3" style="color: rgba(250, 248, 243, 0.78);" x-text="selectedFloor.summary"></p>
-
-                        <div class="mb-2">
-                            <div class="font-mono-tabular mb-1" style="font-size: 0.7rem; color: rgba(233, 223, 204, 0.68);">Room categories</div>
-                            <div class="d-flex flex-wrap gap-1">
-                                <template x-for="cat in selectedFloor.categories" :key="cat">
-                                    <span class="font-mono-tabular px-2 py-1" style="font-size: 0.72rem; background: rgba(185, 154, 104, 0.18); border: 1px solid rgba(185, 154, 104, 0.45); color: #E9DFCC;" x-text="cat"></span>
-                                </template>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <div class="font-mono-tabular mb-1" style="font-size: 0.7rem; color: rgba(233, 223, 204, 0.68);">Key spaces &amp; utilities</div>
-                            <div class="d-flex flex-wrap gap-1">
-                                <template x-for="am in selectedFloor.amenities" :key="am">
-                                    <span class="px-2 py-1" style="font-size: 0.74rem; background: rgba(250, 248, 243, 0.08); color: rgba(250, 248, 243, 0.88);" x-text="am"></span>
-                                </template>
-                            </div>
-                        </div>
-
-                        <div class="d-flex flex-wrap gap-2 pt-2" style="border-top: 1px solid rgba(250, 248, 243, 0.14);">
-                            <button type="button" class="btn btn-shms-copper btn-sm" @click="exploreFeaturedRoom(selectedFloor.featured_room)">
-                                <span x-text="'Explore ' + selectedFloor.featured_room + ' in 3D'"></span>
-                            </button>
-                            <button type="button" class="btn btn-shms-ghost-light btn-sm" @click="chooseFloor(null)">
-                                Full Building
-                            </button>
-                        </div>
-                    </div>
-                </template>
-            </aside>
-        </div>
-
-        {{-- Bottom Interactive 3D Floor, Elevation & Lighting Control Bar --}}
-        <div class="shms-hero-hud">
-            <div class="d-flex flex-wrap align-items-center gap-1.5 gap-2">
-                <span class="font-mono-tabular me-1" style="font-size: 0.72rem; color: #B99A68;">
-                    Floors
-                </span>
-                <button
-                    type="button"
-                    class="shms-floor-pill"
-                    :class="{ 'is-active': selectedLevel === null && activeView === 'hero' }"
-                    @click="chooseFloor(null)">
-                    All Floors
-                </button>
-                @foreach($floors as $floor)
-                    <button
-                        type="button"
-                        class="shms-floor-pill"
-                        :class="{ 'is-active': selectedLevel === {{ $floor['level'] }} }"
-                        @click="chooseFloor({{ $floor['level'] }})">
-                        <span class="font-mono-tabular me-1">{{ $floor['code'] }}</span>{{ $floor['name'] }}
-                    </button>
-                @endforeach
-            </div>
-
-            <div class="d-flex flex-wrap align-items-center gap-1.5 gap-2">
-                <span class="font-mono-tabular me-1 d-none d-xl-inline" style="font-size: 0.72rem; color: rgba(233, 223, 204, 0.72);">
-                    Elevations
-                </span>
-                <button type="button" class="shms-floor-pill" :class="{ 'is-active': selectedLevel === null && activeView === 'front' }" @click="setView('front')">Front</button>
-                <button type="button" class="shms-floor-pill" :class="{ 'is-active': selectedLevel === null && activeView === 'rear' }" @click="setView('rear')">Rear</button>
-                <button type="button" class="shms-floor-pill" :class="{ 'is-active': selectedLevel === null && activeView === 'west' }" @click="setView('west')">Left</button>
-                <button type="button" class="shms-floor-pill" :class="{ 'is-active': selectedLevel === null && activeView === 'east' }" @click="setView('east')">Right</button>
-                <button type="button" class="shms-floor-pill" aria-label="Zoom in" title="Zoom in" @click="zoom('in')"><i class="bi bi-plus-lg"></i></button>
-                <button type="button" class="shms-floor-pill" aria-label="Zoom out" title="Zoom out" @click="zoom('out')"><i class="bi bi-dash-lg"></i></button>
-                <button type="button" class="shms-floor-pill" aria-label="Reset 3D camera" title="Reset camera" @click="resetCamera()">
-                    <span>Reset</span>
-                </button>
-                <button type="button" class="shms-floor-pill" @click="toggleLighting()">
-                    <i class="bi" :class="lighting === 'evening' ? 'bi-sun' : 'bi-moon-stars'"></i>
-                    <span class="ms-1" x-text="lighting === 'evening' ? 'Daylight' : 'Evening'"></span>
-                </button>
-            </div>
+            <a href="#about" class="shms-scroll-cue" aria-label="Scroll down to residence overview">
+                <span class="shms-scroll-cue-pill" aria-hidden="true"></span>
+                <span>Scroll to explore</span>
+            </a>
         </div>
     </div>
+
+    <figure class="shms-hero-backdrop-stage mb-0" data-shms-parallax>
+        <img
+            src="/assets/images/hostel/hero/residence-lounge.jpg"
+            alt="Illustrative sunlit interior lounge of ABC Student Hostel overlooking a green courtyard"
+            class="shms-hero-photo-img"
+            loading="eager"
+            decoding="async">
+        <figcaption class="shms-hero-floating-tag">
+            <i class="bi bi-stars" style="color: var(--shms-champagne);" aria-hidden="true"></i>
+            <span class="small fw-semibold" style="color: var(--shms-heading);">Sunlit Residence Lounge &middot; Illustrative Sample Visual</span>
+        </figcaption>
+    </figure>
 </section>
 
 {{-- =====================================================================
-     SECTION 3: HOSTEL OVERVIEW
+     SECTION 3: ABOUT / RESIDENCE OVERVIEW (EDITORIAL TWO-COLUMN)
 ===================================================================== --}}
-<section id="overview" class="shms-sec shms-sec--ivory" aria-labelledby="overviewHeading">
+<section id="about" class="shms-sec shms-sec--blush" aria-labelledby="aboutHeading">
     <div class="container">
-        <div class="row g-4 g-lg-5 align-items-start">
-            <div class="col-lg-5" data-shms-reveal>
-                <div class="shms-kicker">01 &middot; Residence Identity</div>
-                <h2 id="overviewHeading" class="shms-heading-lg mb-3">Hostel Overview</h2>
-                <p class="shms-lead mb-0">
-                    <strong>{{ $hostelProfile['name'] }}</strong> is an individual, purpose-managed student residence crafted around calm academic study, hygienic daily dining, and dependable security.
-                </p>
-
-                <blockquote class="shms-manifesto-quote">
-                    &ldquo;Architecture that respects a student&rsquo;s daily rhythm—structured hours, naturally ventilated rooms, and transparent digital administration.&rdquo;
-                </blockquote>
-
-                <ul class="shms-overview-pillars">
-                    <li>
-                        <i class="bi bi-building-check"></i>
-                        <span><strong>Single-Hostel Focus:</strong> Dedicated administration and on-site warden supervision across Blocks A &amp; B.</span>
-                    </li>
-                    <li>
-                        <i class="bi bi-grid-3x3-gap"></i>
-                        <span><strong>Verified Bed Allocation:</strong> Structured room and bed tracking that prevents overlapping assignments.</span>
-                    </li>
-                    <li>
-                        <i class="bi bi-journal-check"></i>
-                        <span><strong>Transparent Operations:</strong> Published weekly menus, clear fee heads, and documented resident policies.</span>
-                    </li>
-                </ul>
+        <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6" data-shms-reveal>
+                <figure class="shms-editorial-photo mb-0" data-shms-image-reveal>
+                    <img
+                        src="/assets/images/hostel/campus/courtyard-exterior.jpg"
+                        alt="Illustrative architectural visual of the hostel courtyard colonnade and residential facade"
+                        loading="lazy"
+                        decoding="async">
+                    <figcaption class="shms-photo-caption-pill">
+                        <span>Blocks A &amp; B Courtyard Colonnade</span>
+                        <span class="badge" style="background: var(--shms-champagne-soft); color: var(--shms-heading); border: 1px solid var(--shms-champagne);">Illustrative Visual</span>
+                    </figcaption>
+                </figure>
             </div>
 
-            <div class="col-lg-7" data-shms-reveal>
-                <div class="shms-dossier" role="region" aria-label="Hostel Profile Specification">
-                    <div class="shms-dossier-header">
+            <div class="col-lg-6" data-shms-reveal>
+                <div class="shms-kicker">Discover Our Residence</div>
+                <h2 id="aboutHeading" class="shms-heading-lg mb-3">Designed Around Calm Academic Living</h2>
+                <p class="shms-lead shms-justify mb-4">
+                    <strong>{{ $hostelProfile['name'] }}</strong> provides purpose-managed student accommodation shaped around quiet academic routines, nutritious in-house dining, and transparent Single Hostel Management System (SHMS) administration.
+                </p>
+
+                <div class="d-grid gap-3 mb-4" data-shms-stagger-group>
+                    <div class="shms-benefit-item" data-shms-stagger-item>
+                        <span class="shms-benefit-icon" aria-hidden="true"><i class="bi bi-building-check"></i></span>
                         <div>
-                            <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; letter-spacing: 0.12em; color: #B99A68;">
-                                Architectural &amp; Operational Profile
-                            </div>
-                            <div class="font-editorial fs-5 text-white">{{ $hostelProfile['name'] }}</div>
+                            <div class="fw-bold small" style="color: var(--shms-heading);">Single-Hostel Focus &amp; Warden Care</div>
+                            <div class="small shms-justify" style="color: var(--shms-muted);">Dedicated administration and active on-site wardens supporting daily safety and resident welfare.</div>
                         </div>
-                        <span class="badge font-mono-tabular" style="background: rgba(185, 154, 104,0.24); border: 1px solid rgba(185, 154, 104,0.55); color: #E9DFCC;">
-                            Sample Profile
-                        </span>
                     </div>
-
-                    <div class="shms-dossier-grid">
-                        @foreach($overviewRows as $row)
-                            <div class="shms-dossier-cell">
-                                <div class="shms-dossier-label">{{ $row['particular'] }}</div>
-                                <div class="shms-dossier-val">{{ $row['details'] }}</div>
-                            </div>
-                        @endforeach
+                    <div class="shms-benefit-item" data-shms-stagger-item>
+                        <span class="shms-benefit-icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap"></i></span>
+                        <div>
+                            <div class="fw-bold small" style="color: var(--shms-heading);">Structured Bed-Level Allocation</div>
+                            <div class="small shms-justify" style="color: var(--shms-muted);">Clear room and bed tracking across Single, Double, Triple, and Dormitory categories.</div>
+                        </div>
                     </div>
-                </div>
-
-                <div class="mt-3">
-                    <div class="shms-disclosure">
-                        <i class="bi bi-info-circle"></i>
-                        <span>Sample hostel profile details are displayed for demonstration. Live registration parameters will load from MySQL once the Hostel Profile module is connected.</span>
+                    <div class="shms-benefit-item" data-shms-stagger-item>
+                        <span class="shms-benefit-icon" aria-hidden="true"><i class="bi bi-journal-check"></i></span>
+                        <div>
+                            <div class="fw-bold small" style="color: var(--shms-heading);">Transparent Schedules &amp; Policies</div>
+                            <div class="small shms-justify" style="color: var(--shms-muted);">Published Veg &amp; Non-Veg meal timetables, clear fee components, and documented resident rules.</div>
+                        </div>
                     </div>
                 </div>
+
+                <a href="#facilities" class="btn btn-shms-burgundy">
+                    <span>Explore More</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
         </div>
     </div>
 </section>
 
 {{-- =====================================================================
-     SECTION 4: HOSTEL STATISTICS
+     SECTION 4: RESIDENCE METRICS (ANIMATED ONCE, NO DUPLICATES)
 ===================================================================== --}}
 <section id="statistics" class="shms-stats-sec" aria-labelledby="statsHeading">
-    <div class="container position-relative" style="z-index: 2;">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+    <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
             <div>
-                <div class="shms-kicker shms-kicker--light">02 &middot; Scale &amp; Capacity</div>
-                <h2 id="statsHeading" class="shms-heading-lg text-white mb-0">Hostel Statistics</h2>
+                <div class="shms-kicker">Residence Scale</div>
+                <h2 id="statsHeading" class="shms-heading-lg mb-0">At a Glance</h2>
             </div>
-            <span class="font-mono-tabular text-uppercase px-3 py-2 rounded-1" style="font-size: 0.72rem; letter-spacing: 0.1em; background: rgba(250, 248, 243,0.07); border: 1px solid rgba(250, 248, 243,0.18); color: #B99A68;">
-                Demo Figures &middot; Pending Live MySQL Integration
+            <span class="badge font-mono-tabular px-3 py-2 align-self-start align-self-lg-end" style="background: var(--shms-bg); border: 1px solid var(--shms-champagne); color: var(--shms-heading);">
+                Illustrative Sample Figures &middot; Pending Live MySQL
             </span>
         </div>
 
@@ -1317,1081 +1534,625 @@
             @foreach($statistics as $stat)
                 <div class="shms-stat-box">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <i class="bi {{ $stat['icon'] }} fs-5" style="color: #B99A68;" aria-hidden="true"></i>
-                        <span class="font-mono-tabular" style="font-size: 0.68rem; color: rgba(250, 248, 243,0.45);">SHMS // 0{{ $loop->iteration }}</span>
+                        <i class="bi {{ $stat['icon'] }} fs-4" style="color: var(--shms-primary);" aria-hidden="true"></i>
+                        <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-subtle);">0{{ $loop->iteration }}</span>
                     </div>
-                    <div class="shms-stat-num" data-count-target="{{ $stat['value'] }}">{{ $stat['value'] }}</div>
+                    <div class="shms-stat-num" data-count-target="{{ $stat['value'] }}">0</div>
                     <div class="shms-stat-title">{{ $stat['label'] }}</div>
                     <div class="shms-stat-sub">{{ $stat['note'] }}</div>
                 </div>
             @endforeach
         </div>
-
-        <p class="mt-3 mb-0 small" style="color: rgba(250, 248, 243, 0.66);">
-            <i class="bi bi-database me-1" style="color: #B99A68;"></i>
-            Sample figures shown for architectural preview; actual building, room, bed, and active resident counts will be queried dynamically from MySQL.
-        </p>
     </div>
 </section>
 
-{{-- =====================================================================
-     SECTION 5: HOSTEL FACILITIES & 3D ARCHITECTURAL ENVIRONMENTS
-===================================================================== --}}
-<section
-    id="facilities"
-    class="shms-sec shms-sec--ivory"
-    aria-labelledby="facilitiesHeading"
-    x-data="shmsFacilitiesExplorer(@js($facilityZones))">
-    <div class="container">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
-            <div>
-                <div class="shms-kicker">03 &middot; Campus Infrastructure</div>
-                <h2 id="facilitiesHeading" class="shms-heading-lg mb-2">Hostel Facilities</h2>
-                <p class="shms-lead mb-0">
-                    Explore four dedicated full-scale 3D environments—switch between Orbit view and Guided Walkthrough—followed by our nine-point residential specification.
-                </p>
-            </div>
-            <div class="shms-mode-switch" role="group" aria-label="Facilities 3D navigation mode">
-                <button type="button" class="shms-mode-btn" :class="{ 'is-active': viewMode === 'orbit' }" @click="setMode('orbit')">
-                    Orbit View
-                </button>
-                <button type="button" class="shms-mode-btn" :class="{ 'is-active': viewMode === 'walkthrough' }" @click="setMode('walkthrough')">
-                    Guided Walkthrough
-                </button>
-            </div>
-        </div>
+{{-- SECTION 5: FACILITIES INTERACTIVE VISUAL EXPLORER --}}
+@include('home.partials.facilities-cinematic')
 
-        {{-- Interactive 3D Facilities Environment Studio (1 Full-Scale Environment at a Time) --}}
-        <div class="shms-studio-shell mb-5" data-shms-reveal>
-            <div class="row g-0">
-                <div class="col-lg-8">
-                    <div
-                        id="shmsFacilities3DStage"
-                        class="shms-3d-viewport shms-facility-stage"
-                        tabindex="0"
-                        role="region"
-                        aria-label="Interactive 3D hostel facility environment. Drag to orbit or use Guided Walkthrough."
-                        data-zones='@json($facilityZones)'>
-                        <div class="shms-3d-loader" aria-hidden="true">
-                            <div class="spinner-border spinner-border-sm" style="color: var(--shms-copper);" role="status"></div>
-                            <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-navy);">
-                                Loading 3D Facility Environment...
-                            </span>
-                        </div>
-                        <div class="shms-3d-fallback" aria-hidden="true">
-                            <svg width="360" height="220" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="20" y="20" width="320" height="180" fill="#FAF8F3" stroke="#17191C" stroke-width="1.5"/>
-                                <rect x="36" y="36" width="288" height="148" fill="#E9DFCC" stroke="#B99A68"/>
-                            </svg>
-                        </div>
-                        <div class="shms-hotspot-layer" data-facility-hotspots></div>
+{{-- SECTION 6: ROOM DISCOVERY EXPERIENCE & COMPARISON --}}
+@include('home.partials.rooms-explorer')
 
-                        {{-- Guided Walkthrough Waypoint Bar --}}
-                        <div class="shms-walk-hud" x-show="viewMode === 'walkthrough'" x-transition x-cloak>
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="font-mono-tabular" style="font-size: 0.7rem; color: #B99A68;" x-text="(waypointIndex + 1) + '/' + Math.max(waypoints.length, 1)"></span>
-                                <span class="small fw-medium text-white" x-text="currentWaypoint.title"></span>
-                            </div>
-                            <div class="d-flex align-items-center gap-1.5">
-                                <button type="button" class="shms-floor-pill" aria-label="Previous viewpoint" @click="stepWaypoint('prev')">Prev</button>
-                                <button type="button" class="shms-floor-pill" aria-label="Next viewpoint" @click="stepWaypoint('next')">Next</button>
-                                <button type="button" class="shms-floor-pill" :class="{ 'is-active': autoTour }" @click="toggleAutoTour()" x-text="autoTour ? 'Pause Tour' : 'Auto Tour'"></button>
-                                <button type="button" class="shms-floor-pill" @click="resetCamera()">Reset</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 p-4 d-flex flex-column justify-content-between" style="background: var(--shms-white);">
-                    <div>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-copper);">
-                                Select 3D Environment
-                            </span>
-                            <button type="button" class="btn btn-shms-outline btn-sm py-1 px-2" @click="resetCamera()">
-                                Reset View
-                            </button>
-                        </div>
-
-                        <div class="d-grid gap-2 mb-4">
-                            @foreach($facilityZones as $zone)
-                                <button
-                                    type="button"
-                                    class="shms-zone-btn"
-                                    :class="{ 'is-active': activeKey === '{{ $zone['key'] }}' }"
-                                    @click="selectZone('{{ $zone['key'] }}')">
-                                    <span class="d-flex align-items-center gap-2 text-truncate">
-                                        <i class="bi {{ $zone['icon'] ?? 'bi-building' }}"></i>
-                                        <span class="text-truncate">{{ $zone['title'] }}</span>
-                                    </span>
-                                    <span class="font-mono-tabular" style="font-size: 0.7rem; opacity: 0.72;">{{ $zone['code'] ?? '0'.$loop->iteration }}</span>
-                                </button>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div class="pt-3" style="border-top: 1px solid var(--shms-line);" aria-live="polite">
-                        <div class="font-mono-tabular mb-1" style="font-size: 0.7rem; color: var(--shms-copper);" x-text="currentZone.floor_location || currentZone.timing"></div>
-                        <h3 class="font-editorial h4 mb-2" x-text="currentZone.title"></h3>
-                        <p class="small mb-3" style="color: var(--shms-muted);" x-text="currentZone.description"></p>
-                        <ul class="list-unstyled mb-0 small d-grid gap-1" style="color: var(--shms-graphite);">
-                            <template x-for="feat in currentZone.features" :key="feat">
-                                <li class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-check2" style="color: var(--shms-copper);"></i>
-                                    <span x-text="feat"></span>
-                                </li>
-                            </template>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Complete 9 SRS Hostel Facilities Architectural Grid --}}
-        <div class="shms-amenity-ledger" data-shms-reveal>
-            @foreach($facilities as $facility)
-                <article class="shms-amenity-cell">
-                    <div class="shms-amenity-top">
-                        <span class="shms-amenity-icon" aria-hidden="true">
-                            <i class="bi {{ $facility['icon'] }}"></i>
-                        </span>
-                        <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);">
-                            0{{ $loop->iteration }}
-                        </span>
-                    </div>
-                    <h3 class="h6 fw-bold mb-2" style="color: var(--shms-navy); font-size: 1.04rem;">{{ $facility['title'] }}</h3>
-                    <p class="small mb-0" style="color: var(--shms-muted);">{{ $facility['description'] }}</p>
-                </article>
-            @endforeach
-        </div>
-    </div>
-</section>
+{{-- SECTIONS 7 & 8: SERVICES MOSAIC + DINING & WEEKLY FOOD MENU --}}
+@include('home.partials.services-dining')
 
 {{-- =====================================================================
-     SECTION 6: ACCOMMODATION & INTERACTIVE 3D ROOM EXPLORER
+     SECTION 9: ADMISSION & ENQUIRY EXPERIENCE (SPLIT LAYOUT)
 ===================================================================== --}}
-<section
-    id="rooms"
-    class="shms-sec shms-sec--white"
-    aria-labelledby="roomsHeading"
-    x-data="shmsRoomStudio(@js($rooms))">
+<section id="admission" class="shms-sec shms-sec--ivory" aria-labelledby="admissionHeading">
     <div class="container">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
-            <div>
-                <div class="shms-kicker">04 &middot; Residential Suites &amp; Shared Rooms</div>
-                <h2 id="roomsHeading" class="shms-heading-lg mb-2">Accommodation and Room Details</h2>
-                <p class="shms-lead mb-0">
-                    Inspect four distinct furnished 3D room models—orbit the interior or step inside with Guided Walkthrough—and compare illustrative monthly tariffs.
-                </p>
-            </div>
-            <div class="shms-mode-switch" role="group" aria-label="Room 3D navigation mode">
-                <button type="button" class="shms-mode-btn" :class="{ 'is-active': viewMode === 'orbit' }" @click="setMode('orbit')">
-                    Orbit View
-                </button>
-                <button type="button" class="shms-mode-btn" :class="{ 'is-active': viewMode === 'walkthrough' }" @click="setMode('walkthrough')">
-                    Guided Walkthrough
-                </button>
-            </div>
-        </div>
-
-        {{-- Room Category Selector Tabs --}}
-        <div class="d-flex flex-wrap gap-2 mb-4" role="tablist" aria-label="3D Room Categories">
-            @foreach($rooms as $room)
-                <button
-                    type="button"
-                    class="shms-room-tab"
-                    :class="{ 'is-active': activeKey === '{{ $room['key'] }}' }"
-                    @click="selectRoomKey('{{ $room['key'] }}')">
-                    <span>{{ $room['type'] }}</span>
-                    <span class="shms-room-tab-price">{{ $room['monthly_fee'] }}</span>
-                </button>
-            @endforeach
-        </div>
-
-        {{-- Interactive 3D Room Interior Studio --}}
-        <div class="shms-studio-shell mb-5" data-shms-reveal>
-            <div class="row g-0 align-items-stretch">
-                <div class="col-lg-8">
-                    <div
-                        id="shmsRoom3DStage"
-                        class="shms-3d-viewport shms-room-stage"
-                        tabindex="0"
-                        role="region"
-                        aria-label="Interactive 3D room interior explorer. Drag to orbit or use Guided Walkthrough.">
-                        <div class="shms-3d-loader" aria-hidden="true">
-                            <div class="spinner-border spinner-border-sm" style="color: var(--shms-copper);" role="status"></div>
-                            <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-navy);">
-                                Loading 3D Room Model...
-                            </span>
-                        </div>
-                        <div class="shms-3d-fallback" aria-hidden="true">
-                            <svg width="320" height="200" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <polygon points="160,180 40,120 160,60 280,120" fill="#FAF8F3" stroke="#17191C" stroke-width="1.5"/>
-                                <polygon points="40,120 40,45 160,10 160,60" fill="#E9DFCC" stroke="#17191C" stroke-width="1.5"/>
-                                <rect x="85" y="95" width="60" height="30" fill="#B99A68" fill-opacity="0.7"/>
-                            </svg>
-                        </div>
-                        <div class="shms-hotspot-layer" data-room-hotspots></div>
-
-                        {{-- Guided Walkthrough Waypoint Bar --}}
-                        <div class="shms-walk-hud" x-show="viewMode === 'walkthrough'" x-transition x-cloak>
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="font-mono-tabular" style="font-size: 0.7rem; color: #B99A68;" x-text="(waypointIndex + 1) + '/' + Math.max(waypoints.length, 1)"></span>
-                                <span class="small fw-medium text-white" x-text="currentWaypoint.title"></span>
-                            </div>
-                            <div class="d-flex align-items-center gap-1.5">
-                                <button type="button" class="shms-floor-pill" aria-label="Previous viewpoint" @click="stepWaypoint('prev')">Prev</button>
-                                <button type="button" class="shms-floor-pill" aria-label="Next viewpoint" @click="stepWaypoint('next')">Next</button>
-                                <button type="button" class="shms-floor-pill" :class="{ 'is-active': autoTour }" @click="toggleAutoTour()" x-text="autoTour ? 'Pause Tour' : 'Auto Tour'"></button>
-                                <button type="button" class="shms-floor-pill" @click="resetCamera()">Reset</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 p-4 d-flex flex-column justify-content-between" style="background: var(--shms-ivory);">
-                    <div>
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-copper);" x-text="currentRoom.tag"></span>
-                            <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);" x-text="currentRoom.floors"></span>
-                        </div>
-
-                        <h3 class="font-editorial h3 mb-2" x-text="currentRoom.type"></h3>
-                        <div class="pb-3 mb-3 d-flex align-items-baseline justify-content-between" style="border-bottom: 1px solid var(--shms-line);">
-                            <div>
-                                <span class="font-editorial" style="font-size: 2rem; color: var(--shms-obsidian); line-height: 1;" x-text="currentRoom.monthly_fee"></span>
-                                <span class="small ms-1" style="color: var(--shms-muted);">/ month (illustrative)</span>
-                            </div>
-                            <span class="font-mono-tabular small" style="color: var(--shms-obsidian);" x-text="currentRoom.capacity + (currentRoom.capacity === 1 ? ' Resident' : ' Residents')"></span>
-                        </div>
-
-                        <p class="small mb-3" style="color: var(--shms-muted); line-height: 1.65;" x-text="currentRoom.description"></p>
-
-                        <div class="mb-3">
-                            <div class="font-mono-tabular mb-2" style="font-size: 0.7rem; color: var(--shms-graphite);">
-                                Inclusions &middot; <span x-text="currentRoom.area"></span>
-                            </div>
-                            <ul class="list-unstyled mb-0 small d-grid gap-1.5">
-                                <template x-for="inc in currentRoom.inclusions" :key="inc">
-                                    <li class="d-flex align-items-center gap-2">
-                                        <i class="bi bi-check2" style="color: var(--shms-copper);"></i>
-                                        <span x-text="inc"></span>
-                                    </li>
-                                </template>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="d-grid gap-2 pt-3" style="border-top: 1px solid var(--shms-line);">
-                        <button
-                            type="button"
-                            class="btn btn-shms-copper"
-                            @click="enquireCurrentRoom()">
-                            <span>Enquire for <span x-text="currentRoom.type"></span></span>
-                            <i class="bi bi-arrow-down-right"></i>
-                        </button>
-                        <div class="text-center font-mono-tabular" style="font-size: 0.69rem; color: var(--shms-muted);">
-                            Drag to orbit &middot; Tap pins &middot; Switch to Walkthrough above
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Complete Side-by-Side Accommodation Comparison Matrix --}}
-        <div class="shms-matrix-wrap" data-shms-reveal>
-            <div class="table-responsive">
-                <table class="shms-matrix" aria-label="Accommodation and Room Comparison">
-                    <thead>
-                        <tr>
-                            <th scope="col">Room Type</th>
-                            <th scope="col">Capacity</th>
-                            <th scope="col">Monthly Fee (Illustrative)</th>
-                            <th scope="col">Key Furnishings</th>
-                            <th scope="col" class="text-end">Availability</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($rooms as $room)
-                            <tr>
-                                <th scope="row">
-                                    <div class="fw-bold" style="color: var(--shms-navy);">{{ $room['type'] }}</div>
-                                    <span class="font-mono-tabular" style="font-size: 0.7rem; color: var(--shms-copper);">{{ $room['tag'] }}</span>
-                                </th>
-                                <td class="font-mono-tabular fw-semibold">
-                                    {{ $room['capacity'] }} {{ $room['capacity'] === 1 ? 'Bed' : 'Beds' }}
-                                </td>
-                                <td>
-                                    <span class="font-mono-tabular fw-bold fs-6" style="color: var(--shms-navy);">{{ $room['monthly_fee'] }}</span>
-                                    <span class="small" style="color: var(--shms-muted);"> / month</span>
-                                </td>
-                                <td class="small" style="color: var(--shms-muted);">{{ $room['highlights'] }}</td>
-                                <td class="text-end">
-                                    <button
-                                        type="button"
-                                        class="btn btn-shms-outline btn-sm"
-                                        data-select-room="{{ $room['type'] }}">
-                                        <span>Check availability</span>
-                                        <i class="bi bi-arrow-down-right"></i>
-                                    </button>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="mt-3">
-            <div class="shms-disclosure">
-                <i class="bi bi-exclamation-circle"></i>
-                <span><strong>Illustrative prices only:</strong> Sample tariffs and floor layouts are displayed for reference. Actual room fees and real-time vacant-bed availability come directly from hostel administration records.</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- =====================================================================
-     SECTION 7: WEEKLY FOOD MENU
-===================================================================== --}}
-<section
-    id="food-menu"
-    class="shms-sec shms-sec--sand"
-    aria-labelledby="foodMenuHeading"
-    x-data="shmsFoodMenu(@js($weeklyMenu))">
-    <div class="container">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
-            <div>
-                <div class="shms-kicker">05 &middot; In-House Dining Hall</div>
-                <h2 id="foodMenuHeading" class="shms-heading-lg mb-2">Weekly Food Menu</h2>
-                <p class="shms-lead mb-0">
-                    Four balanced, freshly cooked meals served daily according to a published weekly schedule.
-                    <span class="fw-bold" style="color: var(--shms-navy);" x-show="todayName" x-cloak>
-                        Today&rsquo;s Schedule: <span style="color: var(--shms-copper);" x-text="todayName"></span>
-                    </span>
-                </p>
-            </div>
-            <div>
-                <button
-                    type="button"
-                    class="btn btn-shms-navy btn-sm"
-                    data-bs-toggle="modal"
-                    data-bs-target="#completeFoodMenuModal">
-                    <i class="bi bi-journal-text"></i>
-                    <span>View Complete Food Menu</span>
-                </button>
-            </div>
-        </div>
-
-        {{-- Interactive Day Selector + 4-Course Spotlight --}}
-        <div class="mb-4" data-shms-reveal>
-            <div class="shms-day-rail mb-3" role="tablist" aria-label="Select day of the week">
-                <template x-for="(item, idx) in menu" :key="item.day">
-                    <button
-                        type="button"
-                        class="shms-day-tab"
-                        :class="{ 'is-active': selectedIndex === idx }"
-                        @click="selectedIndex = idx">
-                        <span x-text="item.day"></span>
-                        <span class="ms-1" style="color: #B99A68;" x-show="item.day === todayName" x-cloak>&bull;</span>
-                    </button>
-                </template>
-            </div>
-
-            <div class="shms-meal-grid" x-show="menu[selectedIndex]">
-                <div class="shms-meal-card">
-                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.7rem; color: var(--shms-copper);">07:30 AM &middot; Morning</div>
-                    <div class="small fw-semibold mb-1" style="color: var(--shms-muted);">Breakfast</div>
-                    <div class="font-editorial fs-5 fw-bold" style="color: var(--shms-navy);" x-text="menu[selectedIndex].breakfast"></div>
-                </div>
-                <div class="shms-meal-card">
-                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.7rem; color: var(--shms-copper);">12:30 PM &middot; Afternoon</div>
-                    <div class="small fw-semibold mb-1" style="color: var(--shms-muted);">Lunch</div>
-                    <div class="font-editorial fs-5 fw-bold" style="color: var(--shms-navy);" x-text="menu[selectedIndex].lunch"></div>
-                </div>
-                <div class="shms-meal-card">
-                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.7rem; color: var(--shms-copper);">05:00 PM &middot; Evening</div>
-                    <div class="small fw-semibold mb-1" style="color: var(--shms-muted);">Snacks</div>
-                    <div class="font-editorial fs-5 fw-bold" style="color: var(--shms-navy);" x-text="menu[selectedIndex].snacks"></div>
-                </div>
-                <div class="shms-meal-card">
-                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.7rem; color: var(--shms-copper);">08:00 PM &middot; Night</div>
-                    <div class="small fw-semibold mb-1" style="color: var(--shms-muted);">Dinner</div>
-                    <div class="font-editorial fs-5 fw-bold" style="color: var(--shms-navy);" x-text="menu[selectedIndex].dinner"></div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Full 7-Day Reference Matrix (Desktop & Tablet) --}}
-        <div class="shms-matrix-wrap d-none d-md-block" data-shms-reveal>
-            <div class="table-responsive">
-                <table class="shms-matrix" aria-label="Weekly Hostel Food Menu">
-                    <thead>
-                        <tr>
-                            <th scope="col" style="width: 18%;">Day</th>
-                            <th scope="col">Breakfast (7:30 AM)</th>
-                            <th scope="col">Lunch (12:30 PM)</th>
-                            <th scope="col">Snacks (5:00 PM)</th>
-                            <th scope="col">Dinner (8:00 PM)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($weeklyMenu as $item)
-                            <tr :class="{ 'shms-menu-today-row': todayName === '{{ $item['day'] }}' }">
-                                <th scope="row" class="fw-bold" style="color: var(--shms-navy);">
-                                    {{ $item['day'] }}
-                                    <span class="shms-today-badge" x-show="todayName === '{{ $item['day'] }}'" x-cloak>Today</span>
-                                </th>
-                                <td>{{ $item['breakfast'] }}</td>
-                                <td>{{ $item['lunch'] }}</td>
-                                <td>{{ $item['snacks'] }}</td>
-                                <td>{{ $item['dinner'] }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="mt-3">
-            <div class="shms-disclosure" style="background: rgba(250, 248, 243,0.65);">
-                <i class="bi bi-info-circle"></i>
-                <span>Sample weekly menu shown for demonstration. Live daily and weekly menus are published by the Hostel Admin or Warden from the Food Menu database module.</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- =====================================================================
-     SECTION 8: HOSTEL TIMINGS
-===================================================================== --}}
-<section
-    id="timings"
-    class="shms-sec shms-sec--white"
-    aria-labelledby="timingsHeading"
-    x-data="shmsTimingsStatus()">
-    <div class="container">
-        <div class="row g-4 g-lg-5 align-items-stretch">
-            <div class="col-lg-5" data-shms-reveal>
-                <div class="shms-clock-card">
-                    <div>
-                        <div class="shms-kicker shms-kicker--light">06 &middot; Daily Discipline</div>
-                        <h2 id="timingsHeading" class="shms-heading-lg text-white mb-3">Hostel Timings</h2>
-                        <p class="small mb-4" style="color: rgba(250, 248, 243,0.75); line-height: 1.7;">
-                            Consistent gate and dining schedules foster a calm study atmosphere while ensuring every student&rsquo;s safety and attendance accountability.
-                        </p>
-                    </div>
-
-                    <div class="p-3.5 p-3 rounded-3" style="background: rgba(250, 248, 243,0.06); border: 1px solid rgba(250, 248, 243,0.16);">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; letter-spacing: 0.1em; color: rgba(250, 248, 243,0.65);">
-                                Live Gate Status
-                            </span>
-                            <span
-                                class="badge font-mono-tabular"
-                                :style="gateOpen ? 'background:#B99A68;color:#FAF8F3;' : 'background:#B99A68;color:#FAF8F3;'"
-                                x-text="gateOpen ? 'GATE OPEN' : 'CURFEW HOURS'">
-                            </span>
-                        </div>
-                        <div class="font-editorial fs-5 text-white mb-1" x-text="nextEventText">Checking schedule...</div>
-                        <div class="font-mono-tabular small" style="color: #B99A68;" x-text="'Local Time · ' + currentTimeText"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-7" data-shms-reveal>
-                <div class="shms-timeline" aria-label="Daily Hostel Schedule">
-                    @foreach($timings as $timing)
-                        <div class="shms-timeline-node">
-                            <div class="d-flex align-items-center gap-3">
-                                <span class="rounded-2 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px; background: var(--shms-white); border: 1px solid var(--shms-line); color: var(--shms-copper);">
-                                    <i class="bi {{ $timing['icon'] }}"></i>
-                                </span>
-                                <div>
-                                    <div class="fw-bold" style="color: var(--shms-navy);">{{ $timing['activity'] }}</div>
-                                    <div class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);">{{ $timing['category'] }}</div>
-                                </div>
-                            </div>
-                            <span class="shms-time-pill">{{ $timing['time'] }}</span>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- =====================================================================
-     SECTION 9: HOSTEL RULES AND REGULATIONS
-===================================================================== --}}
-<section id="rules" class="shms-sec shms-sec--ivory" aria-labelledby="rulesHeading">
-    <div class="container">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
-            <div>
-                <div class="shms-kicker">07 &middot; Code of Residence</div>
-                <h2 id="rulesHeading" class="shms-heading-lg mb-2">Hostel Rules and Regulations</h2>
-                <p class="shms-lead mb-0">
-                    Eight foundational resident principles upholding quiet study hours, safety, punctuality, and care for shared facilities.
-                </p>
-            </div>
-            <div>
-                <button
-                    type="button"
-                    class="btn btn-shms-outline btn-sm"
-                    data-bs-toggle="modal"
-                    data-bs-target="#allHostelRulesModal">
-                    <i class="bi bi-file-earmark-text"></i>
-                    <span>View All Hostel Rules</span>
-                </button>
-            </div>
-        </div>
-
-        <div class="shms-rules-charter" data-shms-reveal>
-            @foreach($rules as $rule)
-                <article class="shms-rule-card" x-data="{ expanded: true }">
-                    <div class="d-flex align-items-start gap-3">
-                        <span class="shms-rule-index">{{ $rule['number'] }}</span>
-                        <div class="flex-grow-1">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h3 class="h6 fw-bold mb-1" style="color: var(--shms-navy);">{{ $rule['title'] }}</h3>
-                                <button
-                                    type="button"
-                                    class="btn btn-sm p-0 border-0 text-muted"
-                                    :aria-expanded="expanded"
-                                    aria-label="Toggle rule detail"
-                                    @click="expanded = !expanded">
-                                    <i class="bi" :class="expanded ? 'bi-dash' : 'bi-plus'"></i>
-                                </button>
-                            </div>
-                            <p class="small mb-0 mt-1" style="color: var(--shms-muted);" x-show="expanded" x-transition>{{ $rule['detail'] }}</p>
-                        </div>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- =====================================================================
-     SECTION 10: ADMISSION AND FEE INFORMATION
-===================================================================== --}}
-<section id="admission-fees" class="shms-sec shms-sec--white" aria-labelledby="admissionFeesHeading">
-    <div class="container">
-        <div class="mb-5" data-shms-reveal>
-            <div class="shms-kicker">08 &middot; Onboarding &amp; Tariff Structure</div>
-            <h2 id="admissionFeesHeading" class="shms-heading-lg mb-2">Admission and Fee Information</h2>
-            <p class="shms-lead mb-0">
-                A structured six-step admission journey paired with transparent, itemised fee heads and official payment receipts.
-            </p>
-        </div>
-
         <div class="row g-4 g-lg-5 align-items-start">
-            {{-- 6-Step Admission Procedure --}}
-            <div class="col-lg-6" data-shms-reveal>
-                <h3 class="font-editorial h4 mb-4">Admission Procedure</h3>
-                <ol class="shms-journey">
-                    @foreach($admissionSteps as $step)
-                        <li class="shms-journey-item">
-                            <span class="shms-journey-badge">{{ $step['step'] }}</span>
-                            <div>
-                                <div class="fw-bold mb-1" style="color: var(--shms-navy); font-size: 0.98rem;">{{ $step['title'] }}</div>
-                                <p class="small mb-0" style="color: var(--shms-muted);">{{ $step['description'] }}</p>
-                            </div>
-                        </li>
-                    @endforeach
-                </ol>
-            </div>
+            {{-- Left: Admission Overview, Process, Fees & Documents --}}
+            <div class="col-lg-5" data-shms-reveal>
+                <div class="shms-kicker">Admissions Open</div>
+                <h2 id="admissionHeading" class="shms-heading-lg mb-3">Admission &amp; Enquiry</h2>
+                <p class="shms-lead shms-justify mb-4">
+                    Begin your stay with a straightforward six-step admission process, clear fee components, and transparent documentation verification at the hostel administration desk.
+                </p>
 
-            {{-- 5 Fee Components Ledger --}}
-            <div class="col-lg-6" data-shms-reveal>
-                <div class="shms-fee-ledger">
-                    <div class="p-4 d-flex justify-content-between align-items-center" style="background: var(--shms-ivory); border-bottom: 1px solid var(--shms-line);">
-                        <div>
-                            <h3 class="font-editorial h4 mb-0">Fee Components</h3>
-                            <div class="small" style="color: var(--shms-muted);">Standardised heads configured per admission</div>
-                        </div>
-                        <i class="bi bi-receipt-cutoff fs-3" style="color: var(--shms-copper);" aria-hidden="true"></i>
+                <div class="p-4 rounded-3 mb-3" style="background: var(--shms-white); border: 1px solid var(--shms-border);">
+                    <h3 class="font-editorial h4 mb-3" style="color: var(--shms-heading);">Quick Admission Checklist</h3>
+                    <ul class="list-unstyled d-grid gap-2 small mb-0">
+                        @foreach($requiredDocuments as $doc)
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check2-circle mt-1" style="color: var(--shms-primary);"></i>
+                                <span style="color: var(--shms-muted);">{{ $doc }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-3 mb-4" style="background: var(--shms-blush); border: 1px solid var(--shms-border);">
+                    <div class="font-mono-tabular text-uppercase mb-2" style="font-size: 0.7rem; letter-spacing: 0.1em; color: var(--shms-primary);">
+                        Fee Components
                     </div>
-
-                    <div>
-                        @foreach($feeComponents as $component)
-                            <div class="shms-fee-item">
-                                <div>
-                                    <div class="fw-bold" style="color: var(--shms-navy);">{{ $component['name'] }}</div>
-                                    <div class="small mt-1" style="color: var(--shms-muted);">{{ $component['note'] }}</div>
-                                </div>
-                                <span class="font-mono-tabular px-2 py-1 rounded-1" style="font-size: 0.7rem; font-weight: 600; background: var(--shms-copper-soft); color: var(--shms-copper); white-space: nowrap;">
-                                    {{ $component['frequency'] }}
-                                </span>
-                            </div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        @foreach($feeComponents as $comp)
+                            <span class="badge px-2.5 py-1.5" style="background: var(--shms-white); color: var(--shms-heading); border: 1px solid var(--shms-border);">
+                                {{ $comp['name'] }}
+                            </span>
                         @endforeach
                     </div>
-
-                    <div class="p-4" style="background: var(--shms-ivory);">
-                        <div class="font-mono-tabular text-uppercase mb-2" style="font-size: 0.69rem; letter-spacing: 0.1em; color: var(--shms-muted);">
-                            Accepted Payment Modes
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                            <span class="badge text-bg-white border px-2.5 py-1.5" style="background:#FAF8F3; color: var(--shms-navy);"><i class="bi bi-cash-coin me-1" style="color: var(--shms-copper);"></i>Cash</span>
-                            <span class="badge text-bg-white border px-2.5 py-1.5" style="background:#FAF8F3; color: var(--shms-navy);"><i class="bi bi-qr-code-scan me-1" style="color: var(--shms-copper);"></i>UPI</span>
-                            <span class="badge text-bg-white border px-2.5 py-1.5" style="background:#FAF8F3; color: var(--shms-navy);"><i class="bi bi-bank me-1" style="color: var(--shms-copper);"></i>Bank Transfer</span>
-                            <span class="badge text-bg-white border px-2.5 py-1.5" style="background:#FAF8F3; color: var(--shms-navy);"><i class="bi bi-credit-card me-1" style="color: var(--shms-copper);"></i>Card</span>
-                        </div>
-                        <a href="#contact" class="btn btn-shms-copper w-100">
-                            <span>Apply for Admission</span>
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- =====================================================================
-     SECTION 11: HOSTEL MANAGEMENT AND STAFF
-===================================================================== --}}
-<section id="management" class="shms-sec shms-sec--ivory" aria-labelledby="managementHeading">
-    <div class="container">
-        <div class="mb-4" data-shms-reveal>
-            <div class="shms-kicker">09 &middot; Leadership &amp; Supervision</div>
-            <h2 id="managementHeading" class="shms-heading-lg mb-2">Hostel Management and Staff</h2>
-            <p class="shms-lead mb-0">
-                Experienced administrative and residential officers responsible for admissions, student welfare, daily dining, and campus discipline.
-            </p>
-        </div>
-
-        <div class="shms-staff-grid" data-shms-reveal>
-            @foreach($staffMembers as $staff)
-                <article class="shms-staff-card">
-                    <div>
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <span class="shms-staff-monogram" aria-hidden="true">{{ $staff['initials'] ?? 'SH' }}</span>
-                            <span class="font-mono-tabular px-2.5 py-1 rounded-1" style="font-size: 0.72rem; font-weight: 600; background: var(--shms-sand); color: var(--shms-navy);">
-                                {{ $staff['designation'] }}
-                            </span>
-                        </div>
-                        <h3 class="h5 fw-bold mb-2" style="color: var(--shms-navy);">{{ $staff['name'] }}</h3>
-                        <p class="small mb-3" style="color: var(--shms-muted);">{{ $staff['responsibility'] }}</p>
-                    </div>
-
-                    <div class="pt-3 font-mono-tabular small" style="border-top: 1px solid var(--shms-line); color: var(--shms-navy); font-size: 0.78rem;">
-                        <i class="bi bi-person-lines-fill me-1" style="color: var(--shms-copper);"></i>{{ $staff['contact'] }}
-                    </div>
-                </article>
-            @endforeach
-        </div>
-
-        <div class="mt-3">
-            <div class="shms-disclosure">
-                <i class="bi bi-shield-lock"></i>
-                <span>Only staff details approved for public access are displayed. Sample contacts shown above will be replaced by live database staff records configured by the Hostel Admin.</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- =====================================================================
-     SECTION 12: ANNOUNCEMENTS AND NOTICES
-===================================================================== --}}
-<section id="announcements" class="shms-sec shms-sec--white" aria-labelledby="announcementsHeading">
-    <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4" data-shms-reveal>
-            <div>
-                <div class="shms-kicker">10 &middot; Official Bulletin</div>
-                <h2 id="announcementsHeading" class="shms-heading-lg mb-2">Announcements and Notices</h2>
-                <p class="shms-lead mb-0">
-                    Important updates regarding admission intake, weekly dining revisions, and hostel operational schedules.
-                </p>
-            </div>
-            <span class="font-mono-tabular text-uppercase px-3 py-2 rounded-1" style="font-size: 0.71rem; letter-spacing: 0.09em; background: var(--shms-ivory); border: 1px solid var(--shms-line-strong); color: var(--shms-navy);">
-                Sample Notices &middot; Demo Data
-            </span>
-        </div>
-
-        <div class="shms-notice-list" data-shms-reveal>
-            @foreach($announcements as $notice)
-                <article class="shms-notice-row">
-                    <div>
-                        <div class="d-flex align-items-center gap-2 mb-1">
-                            <span class="badge" style="background: var(--shms-copper-soft); color: var(--shms-copper); border: 1px solid rgba(185, 154, 104,0.35);">
-                                {{ $notice['status'] ?? 'Active' }}
-                            </span>
-                            <span class="font-mono-tabular text-uppercase" style="font-size: 0.7rem; color: var(--shms-navy); font-weight: 600;">
-                                {{ $notice['category'] }}
-                            </span>
-                        </div>
-                        <div class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);">
-                            {{ $notice['date'] }}
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 class="h6 fw-bold mb-1" style="color: var(--shms-navy); font-size: 1.02rem;">{{ $notice['title'] }}</h3>
-                        <p class="small mb-0" style="color: var(--shms-muted);">{{ $notice['summary'] }}</p>
-                    </div>
-
-                    <div>
-                        <a href="{{ $notice['action_href'] }}" class="btn btn-shms-outline btn-sm">
-                            <span>{{ $notice['action_label'] }}</span>
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-
-        <div class="mt-3">
-            <div class="shms-disclosure">
-                <i class="bi bi-megaphone"></i>
-                <span>Example announcements shown; published notices with publication and expiry dates will populate dynamically from the Notices database table.</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- =====================================================================
-     SECTION 13: FREQUENTLY ASKED QUESTIONS
-===================================================================== --}}
-<section id="faq" class="shms-sec shms-sec--ivory" aria-labelledby="faqHeading">
-    <div class="container">
-        <div class="row g-4 g-lg-5">
-            <div class="col-lg-4" data-shms-reveal>
-                <div class="shms-kicker">11 &middot; Resident Guidance</div>
-                <h2 id="faqHeading" class="shms-heading-lg mb-3">Frequently Asked Questions</h2>
-                <p class="small mb-4" style="color: var(--shms-muted); line-height: 1.7;">
-                    Clear answers to common questions about applying for admission, required verification documents, dining schedules, fee payments, and warden-approved leave.
-                </p>
-
-                <div class="p-4 rounded-3" style="background: var(--shms-white); border: 1px solid var(--shms-line-strong);">
-                    <div class="font-editorial h6 fw-bold mb-1" style="color: var(--shms-navy);">Need Personal Assistance?</div>
-                    <p class="small mb-3" style="color: var(--shms-muted);">Our admission desk is available Monday through Saturday to answer parent and student enquiries.</p>
-                    <a href="#contact" class="btn btn-shms-copper btn-sm">
-                        <span>Ask the Hostel Desk</span>
-                        <i class="bi bi-arrow-right"></i>
+                    <a href="#policies" class="small fw-bold" style="color: var(--shms-primary);">
+                        View Full Procedure, Fees &amp; Rules <i class="bi bi-arrow-down-short"></i>
                     </a>
                 </div>
             </div>
 
-            <div class="col-lg-8" data-shms-reveal>
-                <div class="shms-faq-stack" x-data="{ openIndex: 0 }">
-                    @foreach($faqs as $index => $faq)
-                        <div class="shms-faq-row">
-                            <h3 class="mb-0">
-                                <button
-                                    type="button"
-                                    class="shms-faq-btn"
-                                    :aria-expanded="openIndex === {{ $index }}"
-                                    aria-controls="faq-panel-{{ $index }}"
-                                    @click="openIndex = openIndex === {{ $index }} ? null : {{ $index }}">
-                                    <span class="d-flex align-items-center gap-3">
-                                        <span class="font-mono-tabular" style="font-size: 0.78rem; color: var(--shms-copper);">0{{ $index + 1 }}</span>
-                                        <span class="shms-faq-q">{{ $faq['question'] }}</span>
-                                    </span>
-                                    <span class="shms-faq-toggle" aria-hidden="true">
-                                        <i class="bi bi-plus-lg"></i>
-                                    </span>
-                                </button>
-                            </h3>
-                            <div
-                                id="faq-panel-{{ $index }}"
-                                class="shms-faq-answer"
-                                x-show="openIndex === {{ $index }}"
-                                x-transition
-                                @if($index !== 0) x-cloak @endif>
-                                {{ $faq['answer'] }}
+            {{-- Right: Primary Admission Enquiry Form (Preserves CSRF & Validation) --}}
+            <div class="col-lg-7" data-shms-reveal>
+                <div
+                    class="shms-form-card"
+                    x-data="shmsEnquiryForm({
+                        roomType: @js(old('preferred_room_type', '')),
+                        message: @js(old('message', ''))
+                    })"
+                    @shms-select-room.window="selectRoom($event.detail)">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h3 class="font-editorial h3 mb-1" style="color: var(--shms-heading);">Submit Admission Enquiry</h3>
+                            <p class="small mb-0" style="color: var(--shms-muted);">
+                                Fields marked <span style="color: var(--shms-primary);" class="fw-bold">*</span> are required.
+                            </p>
+                        </div>
+                        <span class="badge font-mono-tabular px-2.5 py-1.5" style="font-size: 0.7rem; background: var(--shms-bg); border: 1px solid var(--shms-border); color: var(--shms-primary);">
+                            <i class="bi bi-shield-check me-1"></i>CSRF Protected
+                        </span>
+                    </div>
+
+                    <div
+                        class="alert alert-success py-2 px-3 small d-flex align-items-center justify-content-between mb-3"
+                        x-show="roomPreselectedNotice"
+                        x-transition
+                        x-cloak>
+                        <span><i class="bi bi-check-circle-fill me-1"></i>Preferred room set to <strong x-text="roomType"></strong>.</span>
+                        <button type="button" class="btn-close btn-sm" aria-label="Dismiss" @click="roomPreselectedNotice = false"></button>
+                    </div>
+
+                    @if(session('enquiry_success'))
+                        @php($enq = session('enquiry_success'))
+                        <div class="alert alert-success mb-4" role="alert">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill fs-5 mt-1"></i>
+                                <div>
+                                    <div class="fw-bold">Admission Enquiry Received</div>
+                                    <div class="small mt-1">
+                                        Thank you, <strong>{{ $enq['student_name'] }}</strong>. Your enquiry for <strong>{{ $enq['room_type'] }}</strong> (expected joining: <span class="font-mono-tabular">{{ $enq['joining_date'] }}</span>) has been validated and logged.
+                                    </div>
+                                    <div class="small mt-2 font-mono-tabular">
+                                        Reference ID: <strong>{{ $enq['reference_id'] }}</strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    @endforeach
+                    @endif
+
+                    @if($errors->admission->any())
+                        <div class="alert alert-danger mb-4" role="alert">
+                            <div class="fw-bold small mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Please review the highlighted fields:</div>
+                            <ul class="mb-0 small ps-3">
+                                @foreach($errors->admission->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <div class="alert alert-warning small mb-3" role="alert" x-show="clientError" x-cloak>
+                        <i class="bi bi-exclamation-circle me-1"></i><span x-text="clientError"></span>
+                    </div>
+
+                    <form
+                        action="{{ route('enquiry.store') }}"
+                        method="POST"
+                        novalidate
+                        @submit="validateBeforeSubmit($event)">
+                        @csrf
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="student_name" class="form-label">Student Name <span class="text-danger">*</span></label>
+                                <input
+                                    type="text"
+                                    id="student_name"
+                                    name="student_name"
+                                    class="form-control {{ $errors->admission->has('student_name') ? 'is-invalid' : '' }}"
+                                    value="{{ old('student_name') }}"
+                                    placeholder="e.g., Arjun Reddy"
+                                    required
+                                    minlength="2"
+                                    maxlength="100"
+                                    autocomplete="name">
+                                @if($errors->admission->has('student_name'))
+                                    <div class="invalid-feedback">{{ $errors->admission->first('student_name') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="mobile_number" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                                <input
+                                    type="tel"
+                                    id="mobile_number"
+                                    name="mobile_number"
+                                    class="form-control {{ $errors->admission->has('mobile_number') ? 'is-invalid' : '' }}"
+                                    value="{{ old('mobile_number') }}"
+                                    placeholder="e.g., +91 98765 43210"
+                                    required
+                                    pattern="[0-9+\-\s\(\)]{10,15}"
+                                    autocomplete="tel">
+                                @if($errors->admission->has('mobile_number'))
+                                    <div class="invalid-feedback">{{ $errors->admission->first('mobile_number') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control {{ $errors->admission->has('email') ? 'is-invalid' : '' }}"
+                                    value="{{ old('email') }}"
+                                    placeholder="student@example.com"
+                                    required
+                                    maxlength="120"
+                                    autocomplete="email">
+                                @if($errors->admission->has('email'))
+                                    <div class="invalid-feedback">{{ $errors->admission->first('email') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="course_occupation" class="form-label">Course / Occupation <span class="text-danger">*</span></label>
+                                <input
+                                    type="text"
+                                    id="course_occupation"
+                                    name="course_occupation"
+                                    class="form-control {{ $errors->admission->has('course_occupation') ? 'is-invalid' : '' }}"
+                                    value="{{ old('course_occupation') }}"
+                                    placeholder="e.g., B.Tech CSE, 2nd Year"
+                                    required
+                                    minlength="2"
+                                    maxlength="120">
+                                @if($errors->admission->has('course_occupation'))
+                                    <div class="invalid-feedback">{{ $errors->admission->first('course_occupation') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="preferred_room_type" class="form-label">Preferred Room Type <span class="text-danger">*</span></label>
+                                <select
+                                    id="preferred_room_type"
+                                    name="preferred_room_type"
+                                    class="form-select {{ $errors->admission->has('preferred_room_type') ? 'is-invalid' : '' }}"
+                                    x-model="roomType"
+                                    required>
+                                    <option value="">Select room type...</option>
+                                    <option value="Single Sharing">Single Sharing (1 Bed &middot; ₹8,000 illustrative)</option>
+                                    <option value="Double Sharing">Double Sharing (2 Beds &middot; ₹6,000 illustrative)</option>
+                                    <option value="Triple Sharing">Triple Sharing (3 Beds &middot; ₹5,000 illustrative)</option>
+                                    <option value="Dormitory">Dormitory (4 Beds &middot; ₹4,000 illustrative)</option>
+                                </select>
+                                @if($errors->admission->has('preferred_room_type'))
+                                    <div class="invalid-feedback">{{ $errors->admission->first('preferred_room_type') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="expected_joining_date" class="form-label">Expected Joining Date <span class="text-danger">*</span></label>
+                                <input
+                                    type="date"
+                                    id="expected_joining_date"
+                                    name="expected_joining_date"
+                                    class="form-control {{ $errors->admission->has('expected_joining_date') ? 'is-invalid' : '' }}"
+                                    value="{{ old('expected_joining_date') }}"
+                                    min="{{ date('Y-m-d') }}"
+                                    required>
+                                @if($errors->admission->has('expected_joining_date'))
+                                    <div class="invalid-feedback">{{ $errors->admission->first('expected_joining_date') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <label for="message" class="form-label">Message <span class="fw-normal" style="color: var(--shms-muted);">(Optional)</span></label>
+                                    <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);" x-text="message.length + ' / 1000'">0 / 1000</span>
+                                </div>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    rows="3"
+                                    maxlength="1000"
+                                    x-model="message"
+                                    class="form-control {{ $errors->admission->has('message') ? 'is-invalid' : '' }}"
+                                    placeholder="Share preferred room wing, campus visit timing, or admission questions...">{{ old('message') }}</textarea>
+                                @if($errors->admission->has('message'))
+                                    <div class="invalid-feedback">{{ $errors->admission->first('message') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-12 pt-2 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                <button type="submit" class="btn btn-shms-burgundy px-4" :disabled="submitting">
+                                    <span x-show="!submitting"><i class="bi bi-send-fill me-2"></i>Submit Admission Enquiry</span>
+                                    <span x-show="submitting" x-cloak><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Submitting...</span>
+                                </button>
+                                <span class="small" style="color: var(--shms-muted);">
+                                    <i class="bi bi-lock-fill me-1" style="color: var(--shms-primary);"></i>Validated by SHMS Laravel backend.
+                                </span>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
+{{-- SECTION 10: EDITORIAL PHOTOGRAPHY GALLERY + BRIGHT LIGHTBOX --}}
+@include('home.partials.gallery')
+
+{{-- SECTIONS 11, 12, 13: POLICIES & RULES, HORIZONTAL NOTICES, LEADERSHIP & FAQ --}}
+@include('home.partials.policies-notices-faq')
+
 {{-- =====================================================================
-     SECTION 14: CONTACT AND ADMISSION ENQUIRY
+     SECTION 14: CONTACT & INTERACTIVE LOCATION EXPERIENCE (ONE SECTION)
 ===================================================================== --}}
-<section id="contact" class="shms-sec shms-sec--sand" aria-labelledby="contactHeading">
-    <div class="container">
-        <div class="mb-4" data-shms-reveal>
-            <div class="shms-kicker">12 &middot; Admissions &amp; Visits</div>
-            <h2 id="contactHeading" class="shms-heading-lg mb-2">Contact and Admission Enquiry</h2>
-            <p class="shms-lead mb-0">
-                Reach the hostel administration office directly or submit an online admission enquiry to verify bed availability for your preferred room category.
+<section id="contact" class="shms-sec shms-contact-section" aria-labelledby="contactHeading">
+    {{-- Delicate Architectural Background Linework at Outer Edges --}}
+    <svg class="shms-contact-arch shms-contact-arch--left d-none d-xl-block" viewBox="0 0 240 360" fill="none" aria-hidden="true">
+        <path d="M20 350V140C20 74 74 20 140 20C206 20 220 74 220 140V350" stroke="#D9B477" stroke-width="1.2"/>
+        <path d="M48 350V152C48 102 89 62 139 62C189 62 196 102 196 152V350" stroke="#EBDAD5" stroke-width="1.1"/>
+        <line x1="10" y1="350" x2="230" y2="350" stroke="#D9B477" stroke-width="1"/>
+    </svg>
+    <svg class="shms-contact-arch shms-contact-arch--right d-none d-xl-block" viewBox="0 0 240 360" fill="none" aria-hidden="true">
+        <path d="M20 350V140C20 74 74 20 140 20C206 20 220 74 220 140V350" stroke="#D9B477" stroke-width="1.2"/>
+        <path d="M48 350V152C48 102 89 62 139 62C189 62 196 102 196 152V350" stroke="#EBDAD5" stroke-width="1.1"/>
+        <line x1="10" y1="350" x2="230" y2="350" stroke="#D9B477" stroke-width="1"/>
+    </svg>
+
+    <div class="container position-relative">
+        <div class="mb-4 mb-lg-5" data-shms-reveal>
+            <div class="shms-kicker">Get In Touch</div>
+            <h2 id="contactHeading" class="shms-heading-lg mb-2">We&rsquo;re Here to Help.</h2>
+            <p class="shms-lead shms-justify mb-0">
+                Whether you&rsquo;re a parent planning a visit, a student needing assistance, or someone looking to learn more about our residence, our team is here to help.
             </p>
         </div>
 
-        <div class="shms-contact-shell" data-shms-reveal>
-            <div class="row g-0">
-                {{-- Left: Hostel Contact Concierge --}}
-                <div class="col-lg-5">
-                    <div class="shms-contact-concierge">
+        <div class="shms-contact-grid">
+            {{-- Left: Visit or Reach Us --}}
+            <div data-shms-reveal>
+                <div class="shms-contact-desk-card">
+                    <div>
+                        <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.7rem; letter-spacing: 0.12em; color: var(--shms-primary);">
+                            Residence Desk
+                        </div>
+                        <h3 class="font-editorial h2 mb-2" style="color: var(--shms-heading);">Visit or Reach Us</h3>
+                        <p class="small mb-3" style="color: var(--shms-muted);">
+                            Speak with our hostel office or stop by during working hours for assistance.
+                        </p>
+
+                        <div data-shms-stagger-group>
+                            <div class="shms-concierge-item" data-shms-stagger-item>
+                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+                                <div>
+                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                                        Hostel Address (Sample Placeholder)
+                                    </div>
+                                    <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['address'] }}</div>
+                                    <div class="small" style="color: var(--shms-muted);">{{ $hostelProfile['location'] }} &ndash; {{ $hostelProfile['pin_code'] }}</div>
+                                </div>
+                            </div>
+
+                            <div class="shms-concierge-item" data-shms-stagger-item>
+                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-telephone-fill"></i></span>
+                                <div>
+                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                                        Primary Contact Number
+                                    </div>
+                                    <div class="fw-bold small font-mono-tabular mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['contact_number'] }}</div>
+                                    <div class="small" style="color: var(--shms-muted);">{{ $hostelProfile['phone_note'] }}</div>
+                                </div>
+                            </div>
+
+                            <div class="shms-concierge-item" data-shms-stagger-item>
+                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-envelope-fill"></i></span>
+                                <div>
+                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                                        Official Email Address
+                                    </div>
+                                    <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['email'] }}</div>
+                                    <div class="small" style="color: var(--shms-muted);">Responds during office working hours</div>
+                                </div>
+                            </div>
+
+                            <div class="shms-concierge-item" data-shms-stagger-item>
+                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-clock-fill"></i></span>
+                                <div>
+                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                                        Office Hours
+                                    </div>
+                                    <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['office_hours'] }}</div>
+                                    <div class="small" style="color: var(--shms-muted);">Gate Hours: {{ $hostelProfile['gate_hours'] }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="border-top: 1px solid var(--shms-border);">
+                        <span class="small fw-medium" style="color: var(--shms-muted);">Planning a campus visit?</span>
+                        <a href="#location-map" class="btn btn-shms-peach btn-sm">
+                            <i class="bi bi-compass"></i>
+                            <span>Get Directions</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Right: Send a General Message --}}
+            <div data-shms-reveal>
+                <div class="shms-form-card h-100" x-data="shmsContactForm({ message: @js(old('contact_message', '')) })">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                         <div>
-                            <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.69rem; letter-spacing: 0.12em; color: #B99A68;">
-                                Official Administration Desk
-                            </div>
-                            <h3 class="font-editorial text-white h4 mb-2">Hostel Contact Information</h3>
-                            <p class="small mb-4" style="color: rgba(250, 248, 243,0.68);">
-                                Sample contact coordinates — configurable via the Hostel Registration module.
+                            <h3 class="font-editorial h2 mb-1" style="color: var(--shms-heading);">Send a General Message</h3>
+                            <p class="small mb-0" style="color: var(--shms-muted);">
+                                For parent enquiries, campus visits, existing student assistance and general questions.
                             </p>
+                        </div>
+                        <span class="badge font-mono-tabular px-2.5 py-1.5" style="font-size: 0.7rem; background: var(--shms-bg); border: 1px solid var(--shms-border); color: var(--shms-primary);">
+                            <i class="bi bi-shield-check me-1"></i>CSRF Protected
+                        </span>
+                    </div>
 
-                            <div class="shms-concierge-item">
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+                    @if(session('contact_success'))
+                        @php($msg = session('contact_success'))
+                        <div class="alert alert-success mb-3" role="alert">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill fs-5 mt-1"></i>
                                 <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: rgba(250, 248, 243,0.58);">Hostel Address</div>
-                                    <div class="fw-semibold text-white">{{ $hostelProfile['address'] }}</div>
-                                    <div class="small">{{ $hostelProfile['location'] }} – {{ $hostelProfile['pin_code'] }}</div>
-                                </div>
-                            </div>
-
-                            <div class="shms-concierge-item">
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-telephone"></i></span>
-                                <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: rgba(250, 248, 243,0.58);">Official Contact Number</div>
-                                    <div class="fw-semibold text-white font-mono-tabular">{{ $hostelProfile['contact_number'] }}</div>
-                                    <div class="small">Admissions &amp; Warden Office</div>
-                                </div>
-                            </div>
-
-                            <div class="shms-concierge-item">
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-                                <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: rgba(250, 248, 243,0.58);">Official Email Address</div>
-                                    <div class="fw-semibold text-white">{{ $hostelProfile['email'] }}</div>
-                                </div>
-                            </div>
-
-                            <div class="shms-concierge-item">
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-clock"></i></span>
-                                <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: rgba(250, 248, 243,0.58);">Office Working Hours</div>
-                                    <div class="fw-semibold text-white">{{ $hostelProfile['office_hours'] }}</div>
-                                    <div class="small">In-person campus visits welcome</div>
+                                    <div class="fw-bold">Message Received</div>
+                                    <div class="small mt-1">
+                                        Thank you, <strong>{{ $msg['contact_name'] }}</strong>. Your <strong>{{ $msg['contact_subject'] }}</strong> message has been logged (<span class="font-mono-tabular">{{ $msg['reference_id'] }}</span>).
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    @endif
 
-                        <div class="mt-4 p-3 rounded-2 small" style="background: rgba(250, 248, 243,0.06); border: 1px solid rgba(250, 248, 243,0.14);">
-                            <i class="bi bi-card-checklist me-1" style="color: #B99A68;"></i>
-                            Carry a valid student or government ID card when visiting the campus for an in-person room walkthrough.
+                    @if($errors->contact->any())
+                        <div class="alert alert-danger mb-3" role="alert">
+                            <div class="fw-bold small mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Please review the highlighted fields:</div>
+                            <ul class="mb-0 small ps-3">
+                                @foreach($errors->contact->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
                         </div>
+                    @endif
+
+                    <div class="alert alert-warning small mb-3" role="alert" x-show="clientError" x-cloak>
+                        <i class="bi bi-exclamation-circle me-1"></i><span x-text="clientError"></span>
+                    </div>
+
+                    <form
+                        action="{{ route('contact.store') }}"
+                        method="POST"
+                        novalidate
+                        @submit="validateBeforeSubmit($event)">
+                        @csrf
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="contact_name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input
+                                    type="text"
+                                    id="contact_name"
+                                    name="contact_name"
+                                    class="form-control {{ $errors->contact->has('contact_name') ? 'is-invalid' : '' }}"
+                                    value="{{ old('contact_name') }}"
+                                    placeholder="e.g., Meera Krishnan"
+                                    required
+                                    minlength="2"
+                                    maxlength="100">
+                                @if($errors->contact->has('contact_name'))
+                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_name') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="contact_email_or_phone" class="form-label">Mobile Number or Email <span class="text-danger">*</span></label>
+                                <input
+                                    type="text"
+                                    id="contact_email_or_phone"
+                                    name="contact_email_or_phone"
+                                    class="form-control {{ $errors->contact->has('contact_email_or_phone') ? 'is-invalid' : '' }}"
+                                    value="{{ old('contact_email_or_phone') }}"
+                                    placeholder="Phone number or email address"
+                                    required
+                                    minlength="5"
+                                    maxlength="120">
+                                @if($errors->contact->has('contact_email_or_phone'))
+                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_email_or_phone') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-12">
+                                <label for="contact_subject" class="form-label">Enquiry Topic <span class="text-danger">*</span></label>
+                                <select
+                                    id="contact_subject"
+                                    name="contact_subject"
+                                    class="form-select {{ $errors->contact->has('contact_subject') ? 'is-invalid' : '' }}"
+                                    required>
+                                    <option value="">Select topic...</option>
+                                    @foreach(['General enquiry', 'Parent enquiry', 'Campus visit', 'Existing student support', 'Other'] as $topic)
+                                        <option value="{{ $topic }}" @selected(old('contact_subject') === $topic)>{{ $topic }}</option>
+                                    @endforeach
+                                </select>
+                                @if($errors->contact->has('contact_subject'))
+                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_subject') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <label for="contact_message" class="form-label">Message <span class="text-danger">*</span></label>
+                                    <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);" x-text="message.length + ' / 1000'">0 / 1000</span>
+                                </div>
+                                <textarea
+                                    id="contact_message"
+                                    name="contact_message"
+                                    rows="4"
+                                    required
+                                    minlength="5"
+                                    maxlength="1000"
+                                    x-model="message"
+                                    class="form-control {{ $errors->contact->has('contact_message') ? 'is-invalid' : '' }}"
+                                    placeholder="How can our hostel office assist you?">{{ old('contact_message') }}</textarea>
+                                @if($errors->contact->has('contact_message'))
+                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_message') }}</div>
+                                @endif
+                            </div>
+
+                            <div class="col-12 pt-2 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                                <button type="submit" class="btn btn-shms-burgundy px-4" :disabled="submitting">
+                                    <span x-show="!submitting"><i class="bi bi-chat-left-text-fill me-2"></i>Send Message</span>
+                                    <span x-show="submitting" x-cloak><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...</span>
+                                </button>
+                                <span class="small" style="color: var(--shms-muted);">
+                                    Applying for a room? <a href="#admission" class="fw-bold" style="color: var(--shms-primary); text-decoration: underline;">Go to Admission Enquiry</a>
+                                </span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        {{-- =================================================================
+             LOCATION MAP (WIDE HORIZONTAL COMPOSITION INSIDE #contact)
+        ================================================================= --}}
+        <div id="location-map" class="shms-location-section">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
+                <div>
+                    <div class="shms-kicker">Find Our Residence</div>
+                    <h3 class="shms-heading-lg mb-2">Your Next Destination</h3>
+                    <p class="shms-lead shms-justify mb-0">
+                        Plan your visit and find your way to our residence.
+                    </p>
+                </div>
+                <a
+                    href="{{ $locationConfig['directions_url'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-shms-burgundy align-self-start align-self-lg-end">
+                    <span>View Directions</span>
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="shms-map-shell" id="shmsMapShell" data-shms-reveal>
+                <div class="shms-map-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+                        <div>
+                            <div class="fw-bold" style="color: var(--shms-heading);">{{ $locationConfig['name'] }}</div>
+                            <div class="small" style="color: var(--shms-muted);">
+                                {{ $locationConfig['address'] }}, {{ $locationConfig['city_state'] }} &ndash; {{ $locationConfig['pin_code'] }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="badge px-3 py-2" style="background-color: var(--shms-champagne-soft); color: var(--shms-heading); border: 1px solid var(--shms-champagne);">
+                            <i class="bi bi-exclamation-circle me-1" style="color: var(--shms-primary);"></i>{{ $locationConfig['status_label'] }}
+                        </span>
+                        <a
+                            href="{{ $locationConfig['directions_url'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-shms-peach btn-sm">
+                            <span>View Directions</span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
                     </div>
                 </div>
 
-                {{-- Right: Admission Enquiry Form (Preserves CSRF, Client & Laravel Server-Side Validation) --}}
-                <div class="col-lg-7">
-                    <div
-                        class="shms-form-pane"
-                        x-data="shmsEnquiryForm({
-                            roomType: @js(old('preferred_room_type', '')),
-                            message: @js(old('message', ''))
-                        })"
-                        @shms-select-room.window="selectRoom($event.detail)">
-
-                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                            <div>
-                                <h3 class="font-editorial h4 mb-1">Admission Enquiry Form</h3>
-                                <p class="small mb-0" style="color: var(--shms-muted);">
-                                    Complete your details below. Fields marked <span class="text-danger">*</span> are mandatory.
-                                </p>
-                            </div>
-                            <span class="font-mono-tabular px-2.5 py-1 rounded-1" style="font-size: 0.68rem; background: var(--shms-ivory); border: 1px solid var(--shms-line); color: var(--shms-navy);">
-                                <i class="bi bi-shield-check me-1" style="color: var(--shms-copper);"></i>CSRF Protected
-                            </span>
+                <div class="shms-map-stage">
+                    <div class="shms-map-floating-card" aria-label="Residence Map Location Card">
+                        <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.65rem; letter-spacing: 0.1em; color: var(--shms-primary);">
+                            {{ $locationConfig['status_label'] }}
                         </div>
-
-                        {{-- Room Preselected Confirmation Banner --}}
-                        <div
-                            class="alert py-2 px-3 small d-flex align-items-center justify-content-between mb-3"
-                            style="background: var(--shms-copper-soft); border: 1px solid rgba(185, 154, 104,0.4); color: var(--shms-navy);"
-                            x-show="roomPreselectedNotice"
-                            x-transition
-                            x-cloak>
-                            <span><i class="bi bi-check-circle-fill me-1" style="color: var(--shms-copper);"></i>Preferred room set to <strong x-text="roomType"></strong>. Complete your enquiry below.</span>
-                            <button type="button" class="btn-close btn-sm" aria-label="Dismiss" @click="roomPreselectedNotice = false"></button>
-                        </div>
-
-                        {{-- Server-Side Validated Success Feedback --}}
-                        @if(session('enquiry_success'))
-                            @php($enq = session('enquiry_success'))
-                            <div class="alert alert-success border-success-subtle mb-4" role="alert">
-                                <div class="d-flex align-items-start gap-2">
-                                    <i class="bi bi-check-circle-fill fs-5 mt-1"></i>
-                                    <div>
-                                        <div class="fw-bold">Admission Enquiry Received</div>
-                                        <div class="small mt-1">
-                                            Thank you, <strong>{{ $enq['student_name'] }}</strong>. Your enquiry for <strong>{{ $enq['room_type'] }}</strong> (expected joining: <span class="font-mono-tabular">{{ $enq['joining_date'] }}</span>) has been validated and logged.
-                                        </div>
-                                        <div class="small mt-2 font-mono-tabular">
-                                            Reference ID: <strong>{{ $enq['reference_id'] }}</strong>
-                                        </div>
-                                        <div class="small text-secondary mt-1">
-                                            Note: Permanent MySQL storage will be connected when the Admission Management module is built.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-
-                        {{-- Server-Side Validation Error Summary --}}
-                        @if($errors->any())
-                            <div class="alert alert-danger mb-4" role="alert">
-                                <div class="fw-bold small mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Please review the highlighted fields:</div>
-                                <ul class="mb-0 small ps-3">
-                                    @foreach($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-
-                        {{-- Client-Side Validation Feedback --}}
-                        <div class="alert alert-warning small mb-3" role="alert" x-show="clientError" x-cloak>
-                            <i class="bi bi-exclamation-circle me-1"></i><span x-text="clientError"></span>
-                        </div>
-
-                        <form
-                            action="{{ route('enquiry.store') }}"
-                            method="POST"
-                            novalidate
-                            @submit="validateBeforeSubmit($event)">
-                            @csrf
-
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="student_name" class="form-label">Student Name <span class="text-danger">*</span></label>
-                                    <input
-                                        type="text"
-                                        id="student_name"
-                                        name="student_name"
-                                        class="form-control @error('student_name') is-invalid @enderror"
-                                        value="{{ old('student_name') }}"
-                                        placeholder="e.g., Arjun Reddy"
-                                        required
-                                        minlength="2"
-                                        maxlength="100"
-                                        autocomplete="name">
-                                    @error('student_name')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="mobile_number" class="form-label">Mobile Number <span class="text-danger">*</span></label>
-                                    <input
-                                        type="tel"
-                                        id="mobile_number"
-                                        name="mobile_number"
-                                        class="form-control @error('mobile_number') is-invalid @enderror"
-                                        value="{{ old('mobile_number') }}"
-                                        placeholder="e.g., +91 98765 43210"
-                                        required
-                                        pattern="[0-9+\-\s\(\)]{10,15}"
-                                        autocomplete="tel">
-                                    @error('mobile_number')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        class="form-control @error('email') is-invalid @enderror"
-                                        value="{{ old('email') }}"
-                                        placeholder="student@example.com"
-                                        required
-                                        maxlength="120"
-                                        autocomplete="email">
-                                    @error('email')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="course_occupation" class="form-label">Course / Occupation <span class="text-danger">*</span></label>
-                                    <input
-                                        type="text"
-                                        id="course_occupation"
-                                        name="course_occupation"
-                                        class="form-control @error('course_occupation') is-invalid @enderror"
-                                        value="{{ old('course_occupation') }}"
-                                        placeholder="e.g., B.Tech CSE, 2nd Year"
-                                        required
-                                        minlength="2"
-                                        maxlength="120">
-                                    @error('course_occupation')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="preferred_room_type" class="form-label">Preferred Room Type <span class="text-danger">*</span></label>
-                                    <select
-                                        id="preferred_room_type"
-                                        name="preferred_room_type"
-                                        class="form-select @error('preferred_room_type') is-invalid @enderror"
-                                        x-model="roomType"
-                                        required>
-                                        <option value="">Select room type...</option>
-                                        <option value="Single Sharing">Single Sharing (1 Bed · ₹8,000 illustrative)</option>
-                                        <option value="Double Sharing">Double Sharing (2 Beds · ₹6,000 illustrative)</option>
-                                        <option value="Triple Sharing">Triple Sharing (3 Beds · ₹5,000 illustrative)</option>
-                                        <option value="Dormitory">Dormitory (4 Beds · ₹4,000 illustrative)</option>
-                                    </select>
-                                    @error('preferred_room_type')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="expected_joining_date" class="form-label">Expected Joining Date <span class="text-danger">*</span></label>
-                                    <input
-                                        type="date"
-                                        id="expected_joining_date"
-                                        name="expected_joining_date"
-                                        class="form-control @error('expected_joining_date') is-invalid @enderror"
-                                        value="{{ old('expected_joining_date') }}"
-                                        min="{{ date('Y-m-d') }}"
-                                        required>
-                                    @error('expected_joining_date')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-12">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <label for="message" class="form-label">Message <span class="fw-normal" style="color: var(--shms-muted);">(Optional)</span></label>
-                                        <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);" x-text="message.length + ' / 1000'">0 / 1000</span>
-                                    </div>
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        rows="3"
-                                        maxlength="1000"
-                                        x-model="message"
-                                        class="form-control @error('message') is-invalid @enderror"
-                                        placeholder="Mention preferred floor, campus visit timing, or any specific accommodation questions...">{{ old('message') }}</textarea>
-                                    @error('message')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-12 pt-2 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
-                                    <button type="submit" class="btn btn-shms-copper px-4" :disabled="submitting">
-                                        <span x-show="!submitting"><i class="bi bi-send me-2"></i>Submit Enquiry</span>
-                                        <span x-show="submitting" x-cloak><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Submitting...</span>
-                                    </button>
-                                    <span class="small" style="color: var(--shms-muted);">
-                                        <i class="bi bi-lock me-1" style="color: var(--shms-copper);"></i>Used strictly for hostel admission follow-up.
-                                    </span>
-                                </div>
-                            </div>
-                        </form>
+                        <div class="font-editorial fs-5 fw-bold" style="color: var(--shms-heading);">{{ $locationConfig['name'] }}</div>
+                        <p class="small mb-2" style="color: var(--shms-muted); font-size: 0.78rem; line-height: 1.45;">
+                            {{ $locationConfig['address'] }}, {{ $locationConfig['city_state'] }}
+                        </p>
+                        <a
+                            href="{{ $locationConfig['directions_url'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-shms-burgundy btn-sm w-100">
+                            <span>Open Directions</span>
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
                     </div>
+
+                    <div class="shms-map-viewport">
+                        <div class="shms-map-controls" aria-label="Map Controls">
+                            <button type="button" class="shms-map-ctrl-btn" id="shmsMapZoomIn" aria-label="Zoom in map" title="Zoom in">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                            <button type="button" class="shms-map-ctrl-btn" id="shmsMapZoomOut" aria-label="Zoom out map" title="Zoom out">
+                                <i class="bi bi-dash-lg"></i>
+                            </button>
+                            <button type="button" class="shms-map-ctrl-btn" id="shmsMapRecenter" aria-label="Center map on hostel marker" title="Recenter on hostel">
+                                <i class="bi bi-crosshair"></i>
+                            </button>
+                            <button type="button" class="shms-map-ctrl-btn" id="shmsMapFullscreen" aria-label="Toggle fullscreen map" title="Fullscreen map">
+                                <i class="bi bi-arrows-fullscreen"></i>
+                            </button>
+                        </div>
+
+                        <div
+                            id="shmsResidenceMap"
+                            class="shms-map-canvas"
+                            role="region"
+                            aria-label="{{ $locationConfig['status_label'] }} map for {{ $locationConfig['name'] }}"
+                            data-lat="{{ $locationConfig['lat'] }}"
+                            data-lng="{{ $locationConfig['lng'] }}"
+                            data-zoom="{{ $locationConfig['zoom'] }}"
+                            data-name="{{ $locationConfig['name'] }}"
+                            data-address="{{ $locationConfig['address'] }}, {{ $locationConfig['city_state'] }} – {{ $locationConfig['pin_code'] }}"
+                            data-status="{{ $locationConfig['status_label'] }}"
+                            data-directions-url="{{ $locationConfig['directions_url'] }}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <div class="shms-disclosure">
+                    <i class="bi bi-geo-alt"></i>
+                    <span><strong>Location Accuracy Notice:</strong> {{ $locationConfig['disclaimer'] }}</span>
                 </div>
             </div>
         </div>
@@ -2399,55 +2160,93 @@
 </section>
 
 {{-- =====================================================================
-     SUPPORTING MODALS (COMPLETE FOOD MENU & ALL HOSTEL RULES)
+     SUPPORTING MODALS (COMPLETE VEG & NON-VEG MENU + ALL HOSTEL RULES)
 ===================================================================== --}}
 <div class="modal fade shms-modal" id="completeFoodMenuModal" tabindex="-1" aria-labelledby="completeFoodMenuModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
-        <div class="modal-content">
+        <div class="modal-content" x-data="{ modalDiet: 'veg' }">
             <div class="modal-header">
                 <div>
-                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--shms-copper);">
-                        Sample Dining Schedule
+                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.68rem; letter-spacing: 0.1em; color: var(--shms-primary);">
+                        Illustrative Sample Dining Schedule
                     </div>
-                    <h5 class="modal-title font-editorial mb-0" id="completeFoodMenuModalLabel">Complete Weekly Food Menu &amp; Dining Guidelines</h5>
+                    <h5 class="modal-title font-editorial fs-3 mb-0" id="completeFoodMenuModalLabel">Complete Weekly Food Menu (Veg &amp; Non-Veg)</h5>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="shms-matrix-wrap mb-3">
-                    <div class="table-responsive">
-                        <table class="shms-matrix">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Day</th>
-                                    <th scope="col">Breakfast (7:30 AM)</th>
-                                    <th scope="col">Lunch (12:30 PM)</th>
-                                    <th scope="col">Snacks (5:00 PM)</th>
-                                    <th scope="col">Dinner (8:00 PM)</th>
-                                    <th scope="col">Accompaniments &amp; Notes</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($weeklyMenu as $item)
-                                    <tr>
-                                        <th scope="row" class="fw-bold" style="color: var(--shms-navy);">{{ $item['day'] }}</th>
-                                        <td>{{ $item['breakfast'] }}</td>
-                                        <td>{{ $item['lunch'] }}</td>
-                                        <td>{{ $item['snacks'] }}</td>
-                                        <td>{{ $item['dinner'] }}</td>
-                                        <td class="small" style="color: var(--shms-muted);">{{ $item['full_note'] }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div class="shms-diet-switch" role="tablist">
+                        <button type="button" class="shms-diet-btn" :class="{ 'is-active is-veg': modalDiet === 'veg' }" @click="modalDiet = 'veg'">
+                            <span class="shms-diet-dot shms-diet-dot--veg"></span> Vegetarian Menu
+                        </button>
+                        <button type="button" class="shms-diet-btn" :class="{ 'is-active is-nonveg': modalDiet === 'nonveg' }" @click="modalDiet = 'nonveg'">
+                            <span class="shms-diet-dot shms-diet-dot--nonveg"></span> Non-Vegetarian Menu
+                        </button>
                     </div>
+                    <span class="small" style="color: var(--shms-muted);">Illustrative sample content pending live dining module</span>
                 </div>
-                <div class="p-3 rounded-2 small" style="background: var(--shms-white); border: 1px solid var(--shms-line); color: var(--shms-muted);">
-                    <strong style="color: var(--shms-navy);">Dining Policy:</strong> Purified RO drinking water is available throughout the dining hall. Menus are reviewed periodically by the Hostel Admin and Warden and published to student dashboards.
+
+                <div class="table-responsive border rounded-3 mb-3" style="border-color: var(--shms-border) !important;" x-show="modalDiet === 'veg'">
+                    <table class="shms-matrix">
+                        <thead>
+                            <tr>
+                                <th scope="col">Day</th>
+                                <th scope="col">Breakfast (7:30 AM)</th>
+                                <th scope="col">Lunch (12:30 PM)</th>
+                                <th scope="col">Snacks (5:00 PM)</th>
+                                <th scope="col">Dinner (8:00 PM)</th>
+                                <th scope="col">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($weeklyMenuVeg as $item)
+                                <tr>
+                                    <th scope="row" class="fw-bold">{{ $item['day'] }}</th>
+                                    <td>{{ $item['breakfast'] }}</td>
+                                    <td>{{ $item['lunch'] }}</td>
+                                    <td>{{ $item['snacks'] }}</td>
+                                    <td>{{ $item['dinner'] }}</td>
+                                    <td class="small" style="color: var(--shms-muted);">{{ $item['full_note'] }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-responsive border rounded-3 mb-3" style="border-color: var(--shms-border) !important;" x-show="modalDiet === 'nonveg'" x-cloak>
+                    <table class="shms-matrix">
+                        <thead>
+                            <tr>
+                                <th scope="col">Day</th>
+                                <th scope="col">Breakfast (7:30 AM)</th>
+                                <th scope="col">Lunch (12:30 PM)</th>
+                                <th scope="col">Snacks (5:00 PM)</th>
+                                <th scope="col">Dinner (8:00 PM)</th>
+                                <th scope="col">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($weeklyMenuNonVeg as $item)
+                                <tr>
+                                    <th scope="row" class="fw-bold">{{ $item['day'] }}</th>
+                                    <td>{{ $item['breakfast'] }}</td>
+                                    <td>{{ $item['lunch'] }}</td>
+                                    <td>{{ $item['snacks'] }}</td>
+                                    <td>{{ $item['dinner'] }}</td>
+                                    <td class="small" style="color: var(--shms-muted);">{{ $item['full_note'] }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-3 rounded-2 small shms-justify" style="background: var(--shms-bg); border: 1px solid var(--shms-border); color: var(--shms-muted);">
+                    <strong style="color: var(--shms-primary);">Dining Policy:</strong> Purified RO drinking water is available throughout the dining hall. Vegetarian and Non-Vegetarian dishes are prepared and served with clear separation.
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-shms-navy btn-sm" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-shms-burgundy btn-sm" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -2458,42 +2257,42 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div>
-                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--shms-copper);">
+                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.68rem; letter-spacing: 0.1em; color: var(--shms-primary);">
                         SHMS Resident Charter
                     </div>
-                    <h5 class="modal-title font-editorial mb-0" id="allHostelRulesModalLabel">Complete Hostel Rules &amp; Operational Policies</h5>
+                    <h5 class="modal-title font-editorial fs-3 mb-0" id="allHostelRulesModalLabel">Complete Hostel Rules &amp; Operational Policies</h5>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body small" style="color: var(--shms-muted);">
-                <h6 class="fw-bold mb-2" style="color: var(--shms-navy);">1. Discipline, Study Hours &amp; Cleanliness</h6>
+            <div class="modal-body small shms-justify" style="color: var(--shms-muted);">
+                <h6 class="fw-bold mb-2" style="color: var(--shms-primary);">1. Discipline, Study Hours &amp; Cleanliness</h6>
                 <ul class="mb-3">
                     <li>Maintain personal hygiene, discipline, and cleanliness across rooms, washrooms, and corridors.</li>
                     <li>Observe strict silence during designated evening and night study hours in residential wings and the study hall.</li>
                     <li>Take care of hostel beds, desks, lockers, electrical fittings, and shared amenities.</li>
                 </ul>
 
-                <h6 class="fw-bold mb-2" style="color: var(--shms-navy);">2. Gate Timings, Attendance &amp; Overnight Leave</h6>
+                <h6 class="fw-bold mb-2" style="color: var(--shms-primary);">2. Gate Timings, Attendance &amp; Overnight Leave</h6>
                 <ul class="mb-3">
                     <li>Main hostel gates open at <strong>5:30 AM</strong> and close at <strong>9:30 PM</strong> daily.</li>
-                    <li>Prior written/digital leave approval from the Hostel Warden is mandatory before staying out overnight or travelling outstation.</li>
+                    <li>Prior written or digital leave approval from the Hostel Warden is mandatory before staying out overnight or travelling outstation.</li>
                     <li>Daily resident attendance is recorded by the Hostel Warden.</li>
                 </ul>
 
-                <h6 class="fw-bold mb-2" style="color: var(--shms-navy);">3. Dining Hall &amp; Visitor Protocol</h6>
+                <h6 class="fw-bold mb-2" style="color: var(--shms-primary);">3. Dining Hall &amp; Visitor Protocol</h6>
                 <ul class="mb-3">
                     <li>Follow scheduled dining hours (Breakfast 7:30 AM, Lunch 12:30 PM, Snacks 5:00 PM, Dinner 8:00 PM) and avoid food wastage.</li>
                     <li>Visitors must sign the reception register and meet residents strictly in designated common areas during approved visiting hours.</li>
                 </ul>
 
-                <h6 class="fw-bold mb-2" style="color: var(--shms-navy);">4. Fee Payments &amp; Vacating Clearance</h6>
+                <h6 class="fw-bold mb-2" style="color: var(--shms-primary);">4. Fee Payments &amp; Vacating Clearance</h6>
                 <ul class="mb-0">
                     <li>Clear monthly hostel rent and mess invoices on or before the due date.</li>
                     <li>Provide advance vacating intimation so final dues and refundable security deposit settlement can be completed smoothly.</li>
                 </ul>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-shms-navy btn-sm" data-bs-dismiss="modal">Close Charter</button>
+                <button type="button" class="btn btn-shms-burgundy btn-sm" data-bs-dismiss="modal">Close Charter</button>
             </div>
         </div>
     </div>
@@ -2503,229 +2302,111 @@
 @push('scripts')
 <script>
     /**
-     * Alpine Controller: Section 2 — 3D Hero & Floor Explorer
+     * Alpine Controller: Section 5 — Interactive Visual Facilities Explorer
      */
-    function shmsHeroExplorer(floors) {
-        const roomKeyByType = {
-            'Single Sharing': 'single',
-            'Double Sharing': 'double',
-            'Triple Sharing': 'triple',
-            'Dormitory': 'dormitory',
-        };
-
+    function shmsFacilitiesExplorer(scenes) {
         return {
-            floors: floors,
-            selectedLevel: null,
-            selectedFloor: null,
-            activeView: 'hero',
-            lighting: 'day',
+            scenes: scenes,
+            activeIndex: 0,
 
-            syncFloor(level) {
-                this.selectedLevel = level === null || level === undefined ? null : Number(level);
-                this.selectedFloor =
-                    this.selectedLevel === null
-                        ? null
-                        : this.floors.find((f) => Number(f.level) === this.selectedLevel) || null;
+            get currentScene() {
+                return this.scenes[this.activeIndex] || this.scenes[0];
             },
 
-            init() {
-                window.addEventListener('shms:floor-changed', (e) => {
-                    this.syncFloor(e.detail?.level ?? null);
-                });
-                window.addEventListener('shms:building-view-changed', (e) => {
-                    if (e.detail?.view) this.activeView = e.detail.view;
-                });
-                window.addEventListener('shms:lighting-changed', (e) => {
-                    if (e.detail?.mode) this.lighting = e.detail.mode;
-                });
+            selectScene(index) {
+                if (index >= 0 && index < this.scenes.length) {
+                    this.activeIndex = index;
+                }
             },
 
-            chooseFloor(level) {
-                const next = this.selectedLevel === level ? null : level;
-                this.syncFloor(next);
-                if (next === null) this.activeView = 'hero';
-                window.dispatchEvent(new CustomEvent('shms:select-floor', { detail: { level: next } }));
+            nextScene() {
+                this.activeIndex = (this.activeIndex + 1) % this.scenes.length;
             },
 
-            setView(view) {
-                this.activeView = view;
-                this.syncFloor(null);
-                window.dispatchEvent(new CustomEvent('shms:building-view', { detail: { view } }));
+            prevScene() {
+                this.activeIndex = (this.activeIndex - 1 + this.scenes.length) % this.scenes.length;
             },
 
-            zoom(direction) {
-                window.dispatchEvent(new CustomEvent('shms:building-zoom', { detail: { direction } }));
-            },
-
-            resetCamera() {
-                this.activeView = 'hero';
-                this.syncFloor(null);
-                window.dispatchEvent(new CustomEvent('shms:reset-hero-camera'));
-            },
-
-            toggleLighting() {
-                const next = this.lighting === 'evening' ? 'day' : 'evening';
-                window.dispatchEvent(new CustomEvent('shms:toggle-lighting', { detail: { mode: next } }));
-            },
-
-            exploreFeaturedRoom(roomType) {
-                const key = roomKeyByType[roomType] || 'double';
-                window.dispatchEvent(new CustomEvent('shms:select-room-3d', { detail: { key } }));
-                document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth' });
+            openFullscreen(src, title, caption) {
+                window.dispatchEvent(new CustomEvent('shms:open-lightbox', { detail: { src, title, caption, category: 'Facility' } }));
             },
         };
     }
 
     /**
-     * Alpine Controller: Section 5 — 3D Facilities Environments
+     * Alpine Controller: Section 6 — Room Discovery & Comparison
      */
-    function shmsFacilitiesExplorer(zones) {
-        return {
-            zones: zones,
-            activeKey: 'dining',
-            viewMode: 'orbit',
-            waypoints: [],
-            waypointIndex: 0,
-            autoTour: false,
-
-            get currentZone() {
-                return this.zones.find((z) => z.key === this.activeKey) || this.zones[0];
-            },
-
-            get currentWaypoint() {
-                return this.waypoints[this.waypointIndex] || { title: 'Guided Tour', caption: '' };
-            },
-
-            init() {
-                window.addEventListener('shms:facility-changed', (e) => {
-                    if (e.detail?.key) this.activeKey = e.detail.key;
-                    if (e.detail?.mode) this.viewMode = e.detail.mode;
-                    if (Array.isArray(e.detail?.waypoints)) this.waypoints = e.detail.waypoints;
-                    if (typeof e.detail?.waypointIndex === 'number') this.waypointIndex = e.detail.waypointIndex;
-                });
-                window.addEventListener('shms:facility-mode-changed', (e) => {
-                    if (e.detail?.mode) this.viewMode = e.detail.mode;
-                });
-                window.addEventListener('shms:facility-waypoint-changed', (e) => {
-                    if (typeof e.detail?.index === 'number') this.waypointIndex = e.detail.index;
-                });
-                window.addEventListener('shms:facility-autotour-changed', (e) => {
-                    this.autoTour = Boolean(e.detail?.active);
-                });
-            },
-
-            selectZone(key) {
-                if (!key) return;
-                this.activeKey = key;
-                window.dispatchEvent(new CustomEvent('shms:select-facility-zone', { detail: { key } }));
-            },
-
-            setMode(mode) {
-                this.viewMode = mode;
-                window.dispatchEvent(new CustomEvent('shms:facility-set-mode', { detail: { mode } }));
-            },
-
-            stepWaypoint(direction) {
-                window.dispatchEvent(new CustomEvent('shms:facility-step-waypoint', { detail: { direction } }));
-            },
-
-            toggleAutoTour() {
-                window.dispatchEvent(new CustomEvent('shms:facility-toggle-autotour'));
-            },
-
-            resetCamera() {
-                window.dispatchEvent(new CustomEvent('shms:facility-reset-camera'));
-            },
-        };
-    }
-
-    /**
-     * Alpine Controller: Section 6 — 3D Room Interior Studio
-     */
-    function shmsRoomStudio(rooms) {
+    function shmsRoomExplorer(rooms) {
         return {
             rooms: rooms,
             activeKey: 'double',
-            viewMode: 'orbit',
-            waypoints: [],
-            waypointIndex: 0,
-            autoTour: false,
+            showCompare: false,
+            compareKeys: ['single', 'double', 'triple'],
 
             get currentRoom() {
                 return this.rooms.find((r) => r.key === this.activeKey) || this.rooms[0];
             },
 
-            get currentWaypoint() {
-                return this.waypoints[this.waypointIndex] || { title: 'Guided Tour', caption: '' };
+            get comparedRooms() {
+                const selected = this.rooms.filter((r) => this.compareKeys.includes(r.key));
+                return selected.length ? selected : this.rooms.slice(0, 2);
             },
 
-            init() {
-                window.addEventListener('shms:room-changed', (e) => {
-                    if (e.detail?.key) this.activeKey = e.detail.key;
-                    if (e.detail?.mode) this.viewMode = e.detail.mode;
-                    if (Array.isArray(e.detail?.waypoints)) this.waypoints = e.detail.waypoints;
-                    if (typeof e.detail?.waypointIndex === 'number') this.waypointIndex = e.detail.waypointIndex;
-                });
-                window.addEventListener('shms:room-mode-changed', (e) => {
-                    if (e.detail?.mode) this.viewMode = e.detail.mode;
-                });
-                window.addEventListener('shms:room-waypoint-changed', (e) => {
-                    if (typeof e.detail?.index === 'number') this.waypointIndex = e.detail.index;
-                });
-                window.addEventListener('shms:room-autotour-changed', (e) => {
-                    this.autoTour = Boolean(e.detail?.active);
-                });
-            },
-
-            selectRoomKey(key) {
+            selectRoom(key) {
                 this.activeKey = key;
-                window.dispatchEvent(new CustomEvent('shms:select-room-3d', { detail: { key } }));
             },
 
-            setMode(mode) {
-                this.viewMode = mode;
-                window.dispatchEvent(new CustomEvent('shms:room-set-mode', { detail: { mode } }));
+            isCompared(key) {
+                return this.compareKeys.includes(key);
             },
 
-            stepWaypoint(direction) {
-                window.dispatchEvent(new CustomEvent('shms:room-step-waypoint', { detail: { direction } }));
+            toggleCompareKey(key) {
+                if (this.compareKeys.includes(key)) {
+                    if (this.compareKeys.length > 2) {
+                        this.compareKeys = this.compareKeys.filter((k) => k !== key);
+                    }
+                } else {
+                    this.compareKeys = [...this.compareKeys, key];
+                }
             },
 
-            toggleAutoTour() {
-                window.dispatchEvent(new CustomEvent('shms:room-toggle-autotour'));
-            },
-
-            resetCamera() {
-                window.dispatchEvent(new CustomEvent('shms:room-reset-camera'));
+            openFullscreen(src, title, caption) {
+                window.dispatchEvent(new CustomEvent('shms:open-lightbox', { detail: { src, title, caption, category: 'Accommodation' } }));
             },
 
             enquireCurrentRoom() {
                 const type = this.currentRoom?.type;
                 if (!type) return;
                 window.dispatchEvent(new CustomEvent('shms-select-room', { detail: type }));
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('admission')?.scrollIntoView({ behavior: 'smooth' });
                 setTimeout(() => document.getElementById('student_name')?.focus({ preventScroll: true }), 450);
             },
         };
     }
 
     /**
-     * Alpine Controller: Section 7 — Weekly Food Menu
+     * Alpine Controller: Section 8 — Dining & Weekly Food Menu (Veg & Non-Veg)
      */
-    function shmsFoodMenu(menuItems) {
+    function shmsFoodMenu(vegItems, nonVegItems) {
         const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
         const todayName = weekdays[new Date().getDay()];
-        const todayIdx = menuItems.findIndex((item) => item.day === todayName);
+        const todayIdx = vegItems.findIndex((item) => item.day === todayName);
 
         return {
-            menu: menuItems,
+            diet: 'veg',
+            vegMenu: vegItems,
+            nonVegMenu: nonVegItems,
             todayName: todayName,
             selectedIndex: todayIdx >= 0 ? todayIdx : 0,
+
+            get activeMenu() {
+                return this.diet === 'nonveg' ? this.nonVegMenu : this.vegMenu;
+            },
         };
     }
 
     /**
-     * Alpine Controller: Section 8 — Live Hostel Timings Status
+     * Alpine Controller: Section 11 — Live Hostel Timings Status
      */
     function shmsTimingsStatus() {
         const schedule = [
@@ -2760,7 +2441,7 @@
     }
 
     /**
-     * Alpine Controller: Section 14 — Admission Enquiry Form
+     * Alpine Controller: Section 9 — Admission Enquiry Form
      */
     function shmsEnquiryForm(initial) {
         return {
@@ -2793,49 +2474,105 @@
     }
 
     /**
-     * Room Matrix CTA Bridge & Scroll-Triggered Statistics Counter
+     * Alpine Controller: Section 14 — General Contact Form
      */
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('[data-select-room]').forEach((btn) => {
-            btn.addEventListener('click', function () {
-                const roomType = this.getAttribute('data-select-room');
-                window.dispatchEvent(new CustomEvent('shms-select-room', { detail: roomType }));
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                setTimeout(() => document.getElementById('student_name')?.focus({ preventScroll: true }), 450);
-            });
-        });
+    function shmsContactForm(initial) {
+        return {
+            message: initial.message || '',
+            clientError: '',
+            submitting: false,
 
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const statsGrid = document.getElementById('shmsStatsGrid');
-        if (!prefersReducedMotion && statsGrid && 'IntersectionObserver' in window) {
-            let animated = false;
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting && !animated) {
-                            animated = true;
-                            statsGrid.querySelectorAll('[data-count-target]').forEach((el) => {
-                                const target = parseInt(el.getAttribute('data-count-target'), 10);
-                                if (Number.isNaN(target)) return;
-                                const duration = 800;
-                                const start = performance.now();
-                                const tick = (now) => {
-                                    const p = Math.min((now - start) / duration, 1);
-                                    const eased = 1 - Math.pow(1 - p, 3);
-                                    el.textContent = Math.round(eased * target);
-                                    if (p < 1) requestAnimationFrame(tick);
-                                    else el.textContent = target;
-                                };
-                                requestAnimationFrame(tick);
-                            });
-                            observer.disconnect();
-                        }
-                    });
-                },
-                { threshold: 0.3 },
-            );
-            observer.observe(statsGrid);
-        }
-    });
+            validateBeforeSubmit(event) {
+                const form = event.target;
+                this.clientError = '';
+
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    form.classList.add('was-validated');
+                    form.querySelector(':invalid')?.focus();
+                    this.clientError = 'Please enter your name, contact detail, topic, and message.';
+                    return;
+                }
+                this.submitting = true;
+            },
+        };
+    }
+
+    /**
+     * Alpine Controller: Section 10 — Editorial Masonry Gallery & Global Lightbox
+     */
+    function shmsEditorialGallery(items) {
+        return {
+            items: items,
+            filter: 'All',
+            lightboxOpen: false,
+            lightboxIndex: 0,
+            singleOverride: null,
+            touchStartX: 0,
+
+            get filteredItems() {
+                if (this.filter === 'All') return this.items;
+                return this.items.filter((i) => i.category === this.filter);
+            },
+
+            get activeList() {
+                return this.singleOverride ? [this.singleOverride] : this.filteredItems;
+            },
+
+            get currentLightbox() {
+                return this.activeList[this.lightboxIndex] || { src: '', title: '', caption: '', category: '' };
+            },
+
+            init() {
+                window.addEventListener('shms:open-lightbox', (e) => {
+                    if (!e.detail?.src) return;
+                    this.singleOverride = e.detail;
+                    this.lightboxIndex = 0;
+                    this.lightboxOpen = true;
+                    document.body.style.overflow = 'hidden';
+                });
+            },
+
+            setFilter(cat) {
+                this.filter = cat;
+            },
+
+            openLightbox(idx) {
+                this.singleOverride = null;
+                this.lightboxIndex = idx;
+                this.lightboxOpen = true;
+                document.body.style.overflow = 'hidden';
+            },
+
+            closeLightbox() {
+                this.lightboxOpen = false;
+                this.singleOverride = null;
+                document.body.style.overflow = '';
+            },
+
+            nextImage() {
+                if (this.activeList.length <= 1) return;
+                this.lightboxIndex = (this.lightboxIndex + 1) % this.activeList.length;
+            },
+
+            prevImage() {
+                if (this.activeList.length <= 1) return;
+                this.lightboxIndex = (this.lightboxIndex - 1 + this.activeList.length) % this.activeList.length;
+            },
+
+            onTouchStart(e) {
+                this.touchStartX = e.changedTouches?.[0]?.screenX || 0;
+            },
+
+            onTouchEnd(e) {
+                const endX = e.changedTouches?.[0]?.screenX || 0;
+                const diff = this.touchStartX - endX;
+                if (Math.abs(diff) > 48) {
+                    if (diff > 0) this.nextImage();
+                    else this.prevImage();
+                }
+            },
+        };
+    }
 </script>
 @endPush
