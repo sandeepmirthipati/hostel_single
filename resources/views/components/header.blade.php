@@ -32,10 +32,11 @@
         position: sticky;
         top: 0;
         z-index: 1040;
-        background-color: rgba(255, 255, 255, 0.9);
+        background-color: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--shms-border);
+        overflow: visible;
         transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
     .shms-header.is-scrolled {
@@ -45,11 +46,13 @@
     }
 
     .shms-header-inner {
-        min-height: var(--shms-nav-h);
+        min-height: 78px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.85rem;
+        gap: 0.75rem;
+        padding-top: 6px;
+        padding-bottom: 4px;
     }
 
     /* Refined SHMS Monogram Crest + Editorial Wordmark */
@@ -98,50 +101,118 @@
         margin-top: 2px;
     }
 
-    /* Centered / Balanced Primary Navigation */
+    /* Animated Floating Pill Navigation (SHMS Burgundy & Blush Adaptation) */
+    .shms-nav-shell {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        background-color: var(--shms-bg);
+        border: 1px solid var(--shms-border);
+        border-radius: 999px;
+        padding: 0.18rem 0.55rem;
+        box-shadow: 0 4px 16px rgba(84, 38, 56, 0.05);
+    }
     .shms-nav {
+        position: relative;
         display: flex;
         align-items: center;
-        gap: 0.82rem;
+        gap: 0.12rem;
         list-style: none;
         margin: 0;
         padding: 0;
     }
+    .shms-nav-indicator {
+        position: absolute;
+        top: -11px;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background-color: var(--shms-primary);
+        border: 2px solid var(--shms-champagne);
+        box-shadow: 0 6px 16px rgba(142, 41, 72, 0.26);
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .shms-nav-indicator::after {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 249, 245, 0.88);
+        pointer-events: none;
+    }
+    .shms-nav-indicator.is-ready {
+        opacity: 1;
+    }
+    .shms-nav-item {
+        position: relative;
+        z-index: 2;
+    }
     .shms-nav-item a.shms-nav-link {
         position: relative;
         display: inline-flex;
+        flex-direction: column;
         align-items: center;
-        padding: 0.45rem 0.12rem;
+        justify-content: flex-end;
+        min-width: 56px;
+        height: 48px;
+        padding: 0.24rem 0.42rem 0.3rem;
         font-family: var(--shms-font-sans);
-        font-size: 0.82rem;
-        font-weight: 600;
-        color: var(--shms-heading) !important;
         text-decoration: none !important;
-        transition: color 0.2s ease;
         white-space: nowrap;
+        cursor: pointer;
     }
-    .shms-nav-item a.shms-nav-link::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 2px;
-        border-radius: 2px;
-        background: linear-gradient(90deg, var(--shms-primary), var(--shms-champagne));
-        transform: scaleX(0);
-        transform-origin: center;
-        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    .shms-nav-icon {
+        position: relative;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        font-size: 0.9rem;
+        line-height: 1;
+        color: var(--shms-muted);
+        transform: translateY(0);
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
     }
-    .shms-nav-item a.shms-nav-link:hover,
-    .shms-nav-item a.shms-nav-link:focus-visible,
-    .shms-nav-item a.shms-nav-link.active {
+    .shms-nav-label {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 1;
+        margin-top: 2px;
+        color: var(--shms-heading);
+        transition: color 0.22s ease;
+    }
+    .shms-nav-item a.shms-nav-link:hover .shms-nav-icon,
+    .shms-nav-item a.shms-nav-link:focus-visible .shms-nav-icon {
+        color: var(--shms-primary);
+        transform: translateY(-2px);
+    }
+    .shms-nav-item a.shms-nav-link:hover .shms-nav-label,
+    .shms-nav-item a.shms-nav-link:focus-visible .shms-nav-label {
+        color: var(--shms-primary);
+    }
+    .shms-nav-item a.shms-nav-link.active .shms-nav-icon {
+        color: var(--shms-white) !important;
+        transform: translateY(-10px);
+    }
+    .shms-nav-item a.shms-nav-link.active .shms-nav-label {
         color: var(--shms-primary) !important;
-        text-decoration: none !important;
+        font-weight: 700;
     }
-    .shms-nav-item a.shms-nav-link:hover::after,
-    .shms-nav-item a.shms-nav-link.active::after {
-        transform: scaleX(1);
+
+    @media (prefers-reduced-motion: reduce) {
+        .shms-nav-indicator,
+        .shms-nav-icon,
+        .shms-nav-label {
+            transition: none !important;
+        }
     }
 
     /* Header Action Controls */
@@ -302,19 +373,67 @@
             </span>
         </a>
 
-        {{-- Primary Navigation in Exact Required Order --}}
+        {{-- Animated Floating Pill Navigation in Exact Required Order --}}
         <nav class="d-none d-xl-block" aria-label="Primary Hostel Navigation">
-            <ul class="shms-nav">
-                <li class="shms-nav-item"><a class="shms-nav-link active" href="#home" data-nav-section="home">Home</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#about" data-nav-section="about">About</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#facilities" data-nav-section="facilities">Facilities</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#rooms" data-nav-section="rooms">Rooms</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#services" data-nav-section="services">Services</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#dining" data-nav-section="dining">Dining</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#admission" data-nav-section="admission">Admission</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#gallery" data-nav-section="gallery">Gallery</a></li>
-                <li class="shms-nav-item"><a class="shms-nav-link" href="#contact" data-nav-section="contact">Contact</a></li>
-            </ul>
+            <div class="shms-nav-shell">
+                <ul class="shms-nav" id="shmsFloatingNavList">
+                    <li class="shms-nav-indicator" id="shmsNavIndicator" aria-hidden="true"></li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link active" href="#home" data-nav-section="home">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-house-door"></i></span>
+                            <span class="shms-nav-label">Home</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#about" data-nav-section="about">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-building"></i></span>
+                            <span class="shms-nav-label">About</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#facilities" data-nav-section="facilities">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-compass"></i></span>
+                            <span class="shms-nav-label">Facilities</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#rooms" data-nav-section="rooms">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-door-open"></i></span>
+                            <span class="shms-nav-label">Rooms</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#services" data-nav-section="services">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
+                            <span class="shms-nav-label">Services</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#dining" data-nav-section="dining">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-cup-hot"></i></span>
+                            <span class="shms-nav-label">Dining</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#admission" data-nav-section="admission">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-clipboard-check"></i></span>
+                            <span class="shms-nav-label">Admission</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#gallery" data-nav-section="gallery">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-images"></i></span>
+                            <span class="shms-nav-label">Gallery</span>
+                        </a>
+                    </li>
+                    <li class="shms-nav-item">
+                        <a class="shms-nav-link" href="#contact" data-nav-section="contact">
+                            <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+                            <span class="shms-nav-label">Contact</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </nav>
 
         <div class="shms-header-ctas d-none d-xl-flex">
@@ -418,16 +537,34 @@
     (function () {
         document.addEventListener('DOMContentLoaded', function () {
             const header = document.getElementById('shmsHeader');
+            const navList = document.getElementById('shmsFloatingNavList');
+            const indicator = document.getElementById('shmsNavIndicator');
             const desktopLinks = document.querySelectorAll('[data-nav-section]');
             const mobileLinks = document.querySelectorAll('[data-mobile-nav]');
             const mobileDrawerEl = document.getElementById('shmsMobileNav');
 
+            if (navList && navList.dataset.shmsNavInit === '1') return;
+            if (navList) navList.dataset.shmsNavInit = '1';
+
+            const positionIndicator = (activeLink) => {
+                if (!navList || !indicator || !activeLink) return;
+                const itemEl = activeLink.closest('.shms-nav-item') || activeLink;
+                if (!itemEl.offsetWidth) return;
+                const indicatorW = indicator.offsetWidth || 34;
+                const x = itemEl.offsetLeft + (itemEl.offsetWidth - indicatorW) / 2;
+                indicator.style.transform = `translate3d(${Math.round(x)}px, 0, 0)`;
+                indicator.classList.add('is-ready');
+            };
+
+            let scrollSpyLockUntil = 0;
+
             const syncHeaderState = () => {
                 if (!header) return;
                 header.classList.toggle('is-scrolled', window.scrollY > 18);
+                if (window.scrollY < 90 && Date.now() >= scrollSpyLockUntil) {
+                    setActiveSection('home');
+                }
             };
-            syncHeaderState();
-            window.addEventListener('scroll', syncHeaderState, { passive: true });
 
             /* Exact Homepage Section Order for Scroll-Spy */
             const sectionIds = [
@@ -444,17 +581,44 @@
             const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
             const setActiveSection = (activeId) => {
+                let matchedDesktop = null;
                 desktopLinks.forEach((link) => {
-                    link.classList.toggle('active', link.getAttribute('data-nav-section') === activeId);
+                    const isMatch = link.getAttribute('data-nav-section') === activeId;
+                    link.classList.toggle('active', isMatch);
+                    if (isMatch) matchedDesktop = link;
                 });
                 mobileLinks.forEach((link) => {
                     link.classList.toggle('active', link.getAttribute('data-mobile-nav') === activeId);
                 });
+                if (matchedDesktop) {
+                    positionIndicator(matchedDesktop);
+                }
             };
+
+            desktopLinks.forEach((link) => {
+                link.addEventListener('click', () => {
+                    const sec = link.getAttribute('data-nav-section');
+                    if (sec) {
+                        scrollSpyLockUntil = Date.now() + 850;
+                        setActiveSection(sec);
+                    }
+                });
+            });
+
+            syncHeaderState();
+            window.addEventListener('scroll', syncHeaderState, { passive: true });
+            positionIndicator(document.querySelector('[data-nav-section].active') || desktopLinks[0]);
+            window.addEventListener('resize', () => {
+                positionIndicator(document.querySelector('[data-nav-section].active') || desktopLinks[0]);
+            }, { passive: true });
+            document.fonts?.ready?.then(() => {
+                positionIndicator(document.querySelector('[data-nav-section].active') || desktopLinks[0]);
+            });
 
             if ('IntersectionObserver' in window && sections.length > 0) {
                 const observer = new IntersectionObserver(
                     (entries) => {
+                        if (Date.now() < scrollSpyLockUntil) return;
                         entries.forEach((entry) => {
                             if (entry.isIntersecting) setActiveSection(entry.target.id);
                         });

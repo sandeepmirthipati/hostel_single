@@ -6,8 +6,12 @@
     class="shms-sec shms-sec--ivory"
     aria-labelledby="facilitiesHeading"
     x-data="shmsFacilitiesExplorer(@js($facilityScenes))"
-    @keydown.arrow-right.prevent="nextScene()"
-    @keydown.arrow-left.prevent="prevScene()">
+    @mouseenter="pauseAuto()"
+    @mouseleave="resumeAuto()"
+    @focusin="pauseAuto()"
+    @focusout="onFocusOut($event)"
+    @keydown.arrow-right.prevent="nextScene(true)"
+    @keydown.arrow-left.prevent="prevScene(true)">
 
     <div class="container">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
@@ -33,7 +37,7 @@
                     class="shms-facility-chip"
                     :class="{ 'is-active': activeIndex === {{ $idx }} }"
                     :aria-selected="activeIndex === {{ $idx }}"
-                    @click="selectScene({{ $idx }})">
+                    @click="selectScene({{ $idx }}, true)">
                     <img src="{{ $scene['image'] }}" alt="" class="shms-facility-chip-thumb" loading="lazy">
                     <span>{{ $scene['short'] }}</span>
                 </button>
@@ -43,7 +47,12 @@
         <div class="shms-facility-explorer" data-shms-reveal>
             <div class="shms-explorer-grid">
                 {{-- Left: Contained Facility Photograph with Crossfade & Subtle Zoom --}}
-                <div class="shms-explorer-media shms-facility-stage" role="region" aria-label="Selected facility visual">
+                <div
+                    class="shms-explorer-media shms-facility-stage"
+                    role="region"
+                    aria-label="Selected facility visual"
+                    @touchstart.passive="onTouchStart($event)"
+                    @touchend.passive="onTouchEnd($event)">
                     @foreach($facilityScenes as $idx => $scene)
                         <figure
                             class="shms-facility-slide mb-0"
@@ -81,10 +90,19 @@
                             <div class="font-editorial fs-5 fw-bold text-truncate" style="color: var(--shms-heading);" x-text="currentScene.title"></div>
                         </div>
                         <div class="d-flex gap-2 flex-shrink-0">
-                            <button type="button" class="shms-circle-step" @click="prevScene()" aria-label="Previous facility">
+                            <button
+                                type="button"
+                                class="shms-circle-step"
+                                @click="toggleUserPause()"
+                                :aria-pressed="userPaused"
+                                :aria-label="userPaused ? 'Resume facility auto-scroll' : 'Pause facility auto-scroll'"
+                                :title="userPaused ? 'Resume auto-scroll' : 'Pause auto-scroll'">
+                                <i class="bi" :class="userPaused ? 'bi-play-fill' : 'bi-pause-fill'"></i>
+                            </button>
+                            <button type="button" class="shms-circle-step" @click="prevScene(true)" aria-label="Previous facility">
                                 <i class="bi bi-arrow-left"></i>
                             </button>
-                            <button type="button" class="shms-circle-step" @click="nextScene()" aria-label="Next facility">
+                            <button type="button" class="shms-circle-step" @click="nextScene(true)" aria-label="Next facility">
                                 <i class="bi bi-arrow-right"></i>
                             </button>
                         </div>
@@ -102,7 +120,7 @@
                                     class="shms-facility-selector"
                                     :class="{ 'is-active': activeIndex === {{ $idx }} }"
                                     :aria-selected="activeIndex === {{ $idx }}"
-                                    @click="selectScene({{ $idx }})">
+                                    @click="selectScene({{ $idx }}, true)">
                                     <span class="shms-facility-code">{{ $scene['code'] }}</span>
                                     <span class="fw-semibold">{{ $scene['short'] }}</span>
                                     <span class="ms-auto small" style="opacity: 0.72;" x-text="activeIndex === {{ $idx }} ? 'Active' : ''"></span>

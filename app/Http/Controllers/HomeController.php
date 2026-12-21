@@ -550,12 +550,12 @@ class HomeController extends Controller
         ];
 
         $timings = [
-            ['activity' => 'Hostel Opening', 'time' => '5:30 AM', 'hour' => 5.5, 'category' => 'Gate & Access', 'icon' => 'bi-sunrise'],
-            ['activity' => 'Breakfast', 'time' => '7:30 AM', 'hour' => 7.5, 'category' => 'Dining Hall', 'icon' => 'bi-cup-hot'],
-            ['activity' => 'Lunch', 'time' => '12:30 PM', 'hour' => 12.5, 'category' => 'Dining Hall', 'icon' => 'bi-brightness-high'],
-            ['activity' => 'Evening Snacks', 'time' => '5:00 PM', 'hour' => 17.0, 'category' => 'Dining Hall', 'icon' => 'bi-cup-straw'],
-            ['activity' => 'Dinner', 'time' => '8:00 PM', 'hour' => 20.0, 'category' => 'Dining Hall', 'icon' => 'bi-moon-stars'],
-            ['activity' => 'Hostel Entry Closing', 'time' => '9:30 PM', 'hour' => 21.5, 'category' => 'Gate & Access', 'icon' => 'bi-door-closed'],
+            ['activity' => 'Hostel Opening & Entry Closing', 'from' => '5:30 AM', 'to' => '9:30 PM', 'hour' => 5.5, 'category' => 'Gate & Access', 'icon' => 'bi-door-open'],
+            ['activity' => 'Breakfast', 'from' => '7:30 AM', 'to' => null, 'hour' => 7.5, 'category' => 'Dining Hall', 'icon' => 'bi-cup-hot'],
+            ['activity' => 'Lunch', 'from' => '12:30 PM', 'to' => null, 'hour' => 12.5, 'category' => 'Dining Hall', 'icon' => 'bi-brightness-high'],
+            ['activity' => 'Evening Snacks', 'from' => '5:00 PM', 'to' => null, 'hour' => 17.0, 'category' => 'Dining Hall', 'icon' => 'bi-cup-straw'],
+            ['activity' => 'Dinner', 'from' => '8:00 PM', 'to' => null, 'hour' => 20.0, 'category' => 'Dining Hall', 'icon' => 'bi-moon-stars'],
+            ['activity' => 'Administration Office (Mon–Sat)', 'from' => '9:00 AM', 'to' => '6:00 PM', 'hour' => 9.0, 'category' => 'Gate & Access', 'icon' => 'bi-clock'],
         ];
 
         $rules = [

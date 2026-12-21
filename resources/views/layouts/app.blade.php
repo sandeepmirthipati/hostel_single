@@ -121,19 +121,23 @@
                 </div>
 
                 <div class="modal-body" style="padding: 1.25rem 1.4rem; background-color: var(--shms-bg); color: var(--shms-heading);">
-                    {{-- Authenticated Session State (Dashboard Pending in Next Milestone) --}}
+                    {{-- Authenticated Session State --}}
                     <template x-if="authUser">
                         <div>
                             <div class="p-3 mb-3 rounded-2" style="background-color: var(--shms-white); border: 1px solid var(--shms-border); border-left: 3px solid var(--shms-primary);">
                                 <div class="fw-bold small mb-1" style="color: var(--shms-primary);" x-text="'Signed in as ' + authUser.name + ' (' + roleLabel(authUser.role) + ')'"></div>
                                 <div class="small" style="color: var(--shms-muted); font-size: 0.8rem;">
-                                    Your credentials and database role are verified. Role-specific management dashboards are scheduled for the next milestone.
+                                    Your session and database role are verified. Phase 2 management modules are queued next.
                                 </div>
                             </div>
-                            <form action="{{ route('logout') }}" method="POST">
-                                @csrf
-                                <button type="submit" class="btn btn-shms-burgundy btn-sm">Sign Out</button>
-                            </form>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a :href="portalDestination(authUser.role)" class="btn btn-shms-burgundy btn-sm">Open Portal</a>
+                                <a href="{{ route('password.change') }}" class="btn btn-shms-outline btn-sm">Change Password</a>
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn btn-shms-peach btn-sm">Sign Out</button>
+                                </form>
+                            </div>
                         </div>
                     </template>
 
@@ -180,13 +184,6 @@
                             <span x-text="errorMessage"></span>
                         </div>
 
-                        <div class="alert alert-warning small mb-3" role="status" x-show="forgotOpen" x-cloak>
-                            <div class="fw-bold mb-1">Password Reset Unavailable</div>
-                            <div>
-                                Automated email delivery is not configured in this environment. Please contact the Hostel Admin desk to reset your account password.
-                            </div>
-                        </div>
-
                         <form @submit.prevent="submitLogin($event)" novalidate>
                             <input type="hidden" name="selected_role" :value="selectedRole">
 
@@ -230,9 +227,9 @@
                                     <input class="form-check-input" type="checkbox" id="shmsLoginRemember" x-model="remember">
                                     <label class="form-check-label small" for="shmsLoginRemember" style="color: var(--shms-heading);">Remember me</label>
                                 </div>
-                                <button type="button" class="btn btn-link btn-sm p-0 small" style="color: var(--shms-primary); text-decoration: underline;" @click="forgotOpen = !forgotOpen">
+                                <a href="{{ route('password.request') }}" class="small fw-semibold" style="color: var(--shms-primary); text-decoration: underline;">
                                     Forgot password?
-                                </button>
+                                </a>
                             </div>
 
                             <div class="d-grid">
@@ -324,10 +321,19 @@
                     return (this.roles.find((r) => r.key === key) || {}).title || key;
                 },
 
+                portalDestination(role) {
+                    const map = {
+                        super_admin: '{{ route('portal.super-admin.dashboard') }}',
+                        hostel_admin: '{{ route('portal.hostel-admin.dashboard') }}',
+                        hostel_warden: '{{ route('portal.warden.dashboard') }}',
+                        hostel_student: '{{ route('portal.student.dashboard') }}',
+                    };
+                    return map[role] || map.hostel_student;
+                },
+
                 chooseRole(key) {
                     this.selectedRole = key;
                     this.errorMessage = '';
-                    this.forgotOpen = false;
                     this.$nextTick(() => document.getElementById('shmsLoginEmail')?.focus());
                 },
 
@@ -335,7 +341,6 @@
                     this.selectedRole = '';
                     this.password = '';
                     this.errorMessage = '';
-                    this.forgotOpen = false;
                 },
 
                 async submitLogin() {
@@ -364,6 +369,10 @@
                         const data = await res.json().catch(() => ({}));
                         if (!res.ok) {
                             this.errorMessage = data.message || 'Unable to sign in with those credentials.';
+                            return;
+                        }
+                        if (data.redirect_to) {
+                            window.location.assign(data.redirect_to);
                             return;
                         }
                         this.authUser = {

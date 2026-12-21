@@ -273,6 +273,7 @@
         font-size: clamp(2.65rem, 4vw, 3.65rem);
         font-weight: 700;
         line-height: 1;
+        min-height: 1em;
         color: var(--shms-primary);
         font-variant-numeric: tabular-nums;
     }
@@ -329,8 +330,8 @@
         position: absolute;
         inset: 0;
         opacity: 0;
-        transform: scale(1.04);
-        transition: opacity 0.55s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: scale(1.035);
+        transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 1;
     }
     .shms-facility-slide.is-active {
@@ -597,57 +598,70 @@
     }
 
     /* =====================================================================
-       SECTION 7 & 8: SERVICES MOSAIC + DINING & WEEKLY MENU
+       SECTION 7 & 8: COMPACT 3×3 ICON SERVICES + 7-DAY AUTO-SCROLL MENU
     ===================================================================== */
-    .shms-service-featured {
-        background-color: var(--shms-white);
-        border: 1px solid var(--shms-border);
-        border-top: 4px solid var(--shms-primary);
-        border-radius: var(--shms-radius-lg);
-        padding: 2.25rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-shadow: var(--shms-shadow-md);
-    }
-    .shms-services-mosaic {
+    .shms-services-icon-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-        height: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.15rem;
     }
-    .shms-service-panel {
+    .shms-service-tile {
         background-color: var(--shms-white);
         border: 1px solid var(--shms-border);
         border-radius: var(--shms-radius-md);
-        padding: 1.35rem 1.4rem;
-        transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .shms-service-panel:last-child {
-        grid-column: span 2;
-    }
-    .shms-service-panel:hover {
-        border-color: var(--shms-champagne);
-        transform: translateY(-2px);
+        min-height: 156px;
+        padding: 1.45rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.85rem;
         box-shadow: var(--shms-shadow-sm);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .shms-service-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
+    .shms-service-tile:hover {
+        transform: translateY(-4px);
+        border-color: var(--shms-champagne);
+        box-shadow: var(--shms-shadow-md);
+    }
+    .shms-service-badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
         background-color: var(--shms-blush);
-        border: 1px solid var(--shms-border);
+        border: 1px solid var(--shms-champagne);
         color: var(--shms-primary);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.1rem;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
-    .shms-service-icon--lg {
-        width: 52px;
-        height: 52px;
-        font-size: 1.35rem;
-        border-color: var(--shms-champagne);
+    .shms-service-tile:hover .shms-service-badge {
+        background-color: var(--shms-primary);
+        border-color: var(--shms-primary);
+        color: var(--shms-white);
+        transform: scale(1.05);
+    }
+    .shms-service-heading {
+        font-family: var(--shms-font-serif);
+        font-size: 1.22rem;
+        font-weight: 700;
+        line-height: 1.22;
+        color: var(--shms-heading);
+        margin: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .shms-service-tile,
+        .shms-service-badge {
+            transition: none;
+        }
+        .shms-service-tile:hover,
+        .shms-service-tile:hover .shms-service-badge {
+            transform: none;
+        }
     }
 
     .shms-diet-switch {
@@ -692,21 +706,22 @@
         background-color: var(--shms-white);
         border: 1px solid var(--shms-border);
         border-radius: var(--shms-radius-lg);
-        padding: 1.75rem;
+        padding: 1.55rem;
         box-shadow: var(--shms-shadow-sm);
+        overflow: hidden;
     }
     .shms-day-rail {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.45rem;
+        gap: 0.42rem;
     }
     .shms-day-tab {
         border: 1px solid var(--shms-border);
         background-color: var(--shms-bg);
         color: var(--shms-heading);
         border-radius: 8px;
-        padding: 0.48rem 0.95rem;
-        font-size: 0.84rem;
+        padding: 0.42rem 0.88rem;
+        font-size: 0.82rem;
         font-weight: 700;
         transition: all 0.2s ease;
     }
@@ -719,17 +734,51 @@
         border-color: var(--shms-primary);
         color: var(--shms-white);
     }
-    .shms-meal-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
+    .shms-menu-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--shms-champagne) var(--shms-bg);
+        padding-bottom: 0.4rem;
     }
-    .shms-meal-card {
+    .shms-menu-track {
+        display: flex;
+        gap: 1.15rem;
+        align-items: stretch;
+    }
+    .shms-menu-day-card {
+        flex: 0 0 calc((100% - 1.15rem) / 2);
+        min-width: 0;
+        scroll-snap-align: start;
         background-color: var(--shms-bg);
         border: 1px solid var(--shms-border);
-        border-top: 3px solid var(--shms-champagne);
+        border-top: 3px solid var(--shms-border);
         border-radius: var(--shms-radius-md);
         padding: 1.25rem;
+        transition: border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+    .shms-menu-day-card.is-active {
+        background-color: var(--shms-white);
+        border-color: var(--shms-champagne);
+        border-top-color: var(--shms-primary);
+        box-shadow: var(--shms-shadow-sm);
+    }
+    .shms-day-meals-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+    .shms-meal-card {
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-left: 3px solid var(--shms-champagne);
+        border-radius: var(--shms-radius-sm);
+        padding: 0.85rem 0.95rem;
+    }
+    .shms-menu-day-card.is-active .shms-meal-card {
+        background-color: var(--shms-bg);
     }
 
     /* =====================================================================
@@ -917,6 +966,86 @@
         padding: 1.85rem;
         box-shadow: var(--shms-shadow-sm);
     }
+    .shms-timings-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: var(--shms-bg);
+    }
+    .shms-timings-table thead th {
+        background-color: var(--shms-blush);
+        color: var(--shms-heading);
+        font-size: 0.71rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        padding: 0.72rem 0.9rem;
+        border-bottom: 1.5px solid var(--shms-champagne);
+    }
+    .shms-timings-table tbody td {
+        padding: 0.72rem 0.9rem;
+        border-bottom: 1px solid var(--shms-border);
+        vertical-align: middle;
+    }
+    .shms-timings-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .shms-rules-compact-list {
+        display: grid;
+        gap: 0.52rem;
+    }
+    .shms-rule-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.56rem 0.85rem;
+        background-color: var(--shms-bg);
+        border: 1px solid var(--shms-border);
+        border-left: 3px solid var(--shms-primary);
+        border-radius: 8px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .shms-rule-item:hover {
+        background-color: var(--shms-white);
+        border-color: var(--shms-champagne);
+        border-left-color: var(--shms-primary);
+    }
+    .shms-rule-main {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-width: 0;
+    }
+    .shms-rule-num {
+        flex-shrink: 0;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 0.14rem 0.42rem;
+        border-radius: 4px;
+        background-color: var(--shms-blush);
+        color: var(--shms-primary);
+        border: 1px solid var(--shms-border);
+    }
+    .shms-rule-text {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--shms-heading);
+        line-height: 1.35;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .shms-rule-cat {
+        flex-shrink: 0;
+        font-size: 0.67rem;
+        color: var(--shms-muted);
+        background-color: var(--shms-white);
+        border: 1px solid var(--shms-border);
+        border-radius: 999px;
+        padding: 0.14rem 0.55rem;
+        white-space: nowrap;
+    }
 
     .shms-ticker-shell {
         background-color: var(--shms-white);
@@ -1089,35 +1218,41 @@
     .shms-form-card textarea.form-control {
         min-height: 118px;
     }
-    .shms-contact-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 0.41fr) minmax(0, 0.59fr);
-        gap: 1.75rem;
-        align-items: stretch;
-        position: relative;
-        z-index: 1;
-    }
     .shms-contact-desk-card {
         background-color: var(--shms-white);
         border: 1px solid var(--shms-border);
         border-top: 4px solid var(--shms-champagne);
         border-radius: var(--shms-radius-lg);
         padding: 2.35rem;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
         box-shadow: var(--shms-shadow-md);
+        position: relative;
+        z-index: 1;
         min-width: 0;
+    }
+    .shms-concierge-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem 2rem;
     }
     .shms-concierge-item {
         display: flex;
         align-items: flex-start;
         gap: 0.95rem;
-        padding: 1rem 0;
-        border-bottom: 1px solid var(--shms-border);
+        padding: 1rem 1.1rem;
+        background-color: var(--shms-bg);
+        border: 1px solid var(--shms-border);
+        border-radius: var(--shms-radius-md);
     }
-    .shms-concierge-item:last-of-type { border-bottom: none; }
+    .shms-contact-direct-link {
+        color: var(--shms-heading) !important;
+        text-decoration: none !important;
+        transition: color 0.2s ease;
+    }
+    .shms-contact-direct-link:hover,
+    .shms-contact-direct-link:focus-visible {
+        color: var(--shms-primary) !important;
+        text-decoration: underline !important;
+    }
     .shms-concierge-icon {
         width: 42px;
         height: 42px;
@@ -1341,7 +1476,7 @@
         .shms-explorer-grid { grid-template-columns: minmax(0, 1fr); }
         .shms-explorer-media { min-height: 0; aspect-ratio: 4 / 3; }
         .shms-explorer-details { border-left: none; border-top: 1px solid var(--shms-border); }
-        .shms-contact-grid { grid-template-columns: minmax(0, 1fr); }
+        .shms-concierge-grid { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
         .shms-contact-arch { display: none; }
         .shms-map-canvas { height: 350px; }
         .shms-map-floating-card {
@@ -1355,9 +1490,8 @@
         .shms-stat-box:nth-child(3) { border-left: none; }
         .shms-stat-box:nth-child(3), .shms-stat-box:nth-child(4) { border-top: 1px solid var(--shms-border); }
         .shms-room-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .shms-services-mosaic { grid-template-columns: 1fr; }
-        .shms-service-panel:last-child { grid-column: span 1; }
-        .shms-meal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .shms-services-icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .shms-menu-day-card { flex: 0 0 86%; }
         .shms-staff-grid { grid-template-columns: 1fr; }
         .shms-masonry-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 195px; }
         .shms-masonry-item, .shms-masonry-item--tall { grid-column: span 3; grid-row: span 1; }
@@ -1372,8 +1506,19 @@
         .shms-trust-item + .shms-trust-item { border-left: none; padding-left: 0; border-top: 1px solid var(--shms-border); padding-top: 0.65rem; }
         .shms-room-tabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.35rem; }
         .shms-room-tab { flex: 0 0 245px; scroll-snap-align: start; }
-        .shms-meal-grid { grid-template-columns: 1fr; }
-        .shms-faq-answer { padding-left: 1.45rem; }
+        .shms-services-icon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        .shms-service-tile { min-height: 132px; padding: 1.1rem 0.85rem; }
+        .shms-service-heading { font-size: 1.08rem; }
+        .shms-menu-stage { padding: 1.1rem; }
+        .shms-menu-day-card { flex: 0 0 100%; padding: 1rem; }
+        .shms-day-meals-grid { grid-template-columns: 1fr; }
+        .shms-timings-panel { padding: 1.25rem 1rem; }
+        .shms-timings-table thead th,
+        .shms-timings-table tbody td { padding: 0.56rem 0.5rem; font-size: 0.78rem; }
+        .shms-timings-table .badge { font-size: 0.64rem; padding: 0.22rem 0.42rem; }
+        .shms-rule-item { flex-wrap: wrap; align-items: flex-start; }
+        .shms-rule-text { white-space: normal; overflow: visible; }
+        .shms-faq-answer { padding-left: 1.25rem; padding-right: 1.25rem; }
         .shms-form-card, .shms-contact-desk-card { padding: 1.5rem; }
         .shms-map-canvas { height: 300px; }
         .shms-map-header { padding: 1rem 1.15rem; }
@@ -1839,211 +1984,80 @@
             </p>
         </div>
 
-        <div class="shms-contact-grid">
-            {{-- Left: Visit or Reach Us --}}
-            <div data-shms-reveal>
-                <div class="shms-contact-desk-card">
-                    <div>
-                        <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.7rem; letter-spacing: 0.12em; color: var(--shms-primary);">
-                            Residence Desk
-                        </div>
-                        <h3 class="font-editorial h2 mb-2" style="color: var(--shms-heading);">Visit or Reach Us</h3>
-                        <p class="small mb-3" style="color: var(--shms-muted);">
-                            Speak with our hostel office or stop by during working hours for assistance.
-                        </p>
-
-                        <div data-shms-stagger-group>
-                            <div class="shms-concierge-item" data-shms-stagger-item>
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
-                                <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
-                                        Hostel Address (Sample Placeholder)
-                                    </div>
-                                    <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['address'] }}</div>
-                                    <div class="small" style="color: var(--shms-muted);">{{ $hostelProfile['location'] }} &ndash; {{ $hostelProfile['pin_code'] }}</div>
-                                </div>
-                            </div>
-
-                            <div class="shms-concierge-item" data-shms-stagger-item>
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-telephone-fill"></i></span>
-                                <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
-                                        Primary Contact Number
-                                    </div>
-                                    <div class="fw-bold small font-mono-tabular mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['contact_number'] }}</div>
-                                    <div class="small" style="color: var(--shms-muted);">{{ $hostelProfile['phone_note'] }}</div>
-                                </div>
-                            </div>
-
-                            <div class="shms-concierge-item" data-shms-stagger-item>
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-envelope-fill"></i></span>
-                                <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
-                                        Official Email Address
-                                    </div>
-                                    <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['email'] }}</div>
-                                    <div class="small" style="color: var(--shms-muted);">Responds during office working hours</div>
-                                </div>
-                            </div>
-
-                            <div class="shms-concierge-item" data-shms-stagger-item>
-                                <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-clock-fill"></i></span>
-                                <div>
-                                    <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
-                                        Office Hours
-                                    </div>
-                                    <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['office_hours'] }}</div>
-                                    <div class="small" style="color: var(--shms-muted);">Gate Hours: {{ $hostelProfile['gate_hours'] }}</div>
-                                </div>
-                            </div>
-                        </div>
+        <div class="shms-contact-desk-card" data-shms-reveal>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 pb-3" style="border-bottom: 1px solid var(--shms-border);">
+                <div>
+                    <div class="font-mono-tabular text-uppercase mb-1" style="font-size: 0.7rem; letter-spacing: 0.12em; color: var(--shms-primary);">
+                        Residence Desk
                     </div>
-
-                    <div class="mt-4 pt-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="border-top: 1px solid var(--shms-border);">
-                        <span class="small fw-medium" style="color: var(--shms-muted);">Planning a campus visit?</span>
-                        <a href="#location-map" class="btn btn-shms-peach btn-sm">
-                            <i class="bi bi-compass"></i>
-                            <span>Get Directions</span>
-                        </a>
-                    </div>
+                    <h3 class="font-editorial h2 mb-1" style="color: var(--shms-heading);">Visit or Reach Us</h3>
+                    <p class="small mb-0" style="color: var(--shms-muted);">
+                        Speak with our hostel office or stop by during working hours for assistance.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="#location-map" class="btn btn-shms-peach btn-sm">
+                        <i class="bi bi-compass"></i>
+                        <span>Get Directions</span>
+                    </a>
+                    <a href="#admission" class="btn btn-shms-burgundy btn-sm">
+                        <span>Apply for Admission</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
                 </div>
             </div>
 
-            {{-- Right: Send a General Message --}}
-            <div data-shms-reveal>
-                <div class="shms-form-card h-100" x-data="shmsContactForm({ message: @js(old('contact_message', '')) })">
-                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                        <div>
-                            <h3 class="font-editorial h2 mb-1" style="color: var(--shms-heading);">Send a General Message</h3>
-                            <p class="small mb-0" style="color: var(--shms-muted);">
-                                For parent enquiries, campus visits, existing student assistance and general questions.
-                            </p>
+            <div class="shms-concierge-grid" data-shms-stagger-group>
+                <div class="shms-concierge-item" data-shms-stagger-item>
+                    <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+                    <div>
+                        <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                            Hostel Address (Sample Placeholder)
                         </div>
-                        <span class="badge font-mono-tabular px-2.5 py-1.5" style="font-size: 0.7rem; background: var(--shms-bg); border: 1px solid var(--shms-border); color: var(--shms-primary);">
-                            <i class="bi bi-shield-check me-1"></i>CSRF Protected
-                        </span>
+                        <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['address'] }}</div>
+                        <div class="small" style="color: var(--shms-muted);">{{ $hostelProfile['location'] }} &ndash; {{ $hostelProfile['pin_code'] }}</div>
                     </div>
+                </div>
 
-                    @if(session('contact_success'))
-                        @php($msg = session('contact_success'))
-                        <div class="alert alert-success mb-3" role="alert">
-                            <div class="d-flex align-items-start gap-2">
-                                <i class="bi bi-check-circle-fill fs-5 mt-1"></i>
-                                <div>
-                                    <div class="fw-bold">Message Received</div>
-                                    <div class="small mt-1">
-                                        Thank you, <strong>{{ $msg['contact_name'] }}</strong>. Your <strong>{{ $msg['contact_subject'] }}</strong> message has been logged (<span class="font-mono-tabular">{{ $msg['reference_id'] }}</span>).
-                                    </div>
-                                </div>
-                            </div>
+                <div class="shms-concierge-item" data-shms-stagger-item>
+                    <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-telephone-fill"></i></span>
+                    <div>
+                        <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                            Primary Contact Number
                         </div>
-                    @endif
-
-                    @if($errors->contact->any())
-                        <div class="alert alert-danger mb-3" role="alert">
-                            <div class="fw-bold small mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Please review the highlighted fields:</div>
-                            <ul class="mb-0 small ps-3">
-                                @foreach($errors->contact->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
+                        <div class="fw-bold small font-mono-tabular mt-0.5">
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hostelProfile['contact_number']) }}" class="shms-contact-direct-link">
+                                {{ $hostelProfile['contact_number'] }}
+                            </a>
                         </div>
-                    @endif
-
-                    <div class="alert alert-warning small mb-3" role="alert" x-show="clientError" x-cloak>
-                        <i class="bi bi-exclamation-circle me-1"></i><span x-text="clientError"></span>
+                        <div class="small" style="color: var(--shms-muted);">{{ $hostelProfile['phone_note'] }}</div>
                     </div>
+                </div>
 
-                    <form
-                        action="{{ route('contact.store') }}"
-                        method="POST"
-                        novalidate
-                        @submit="validateBeforeSubmit($event)">
-                        @csrf
-
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="contact_name" class="form-label">Full Name <span class="text-danger">*</span></label>
-                                <input
-                                    type="text"
-                                    id="contact_name"
-                                    name="contact_name"
-                                    class="form-control {{ $errors->contact->has('contact_name') ? 'is-invalid' : '' }}"
-                                    value="{{ old('contact_name') }}"
-                                    placeholder="e.g., Meera Krishnan"
-                                    required
-                                    minlength="2"
-                                    maxlength="100">
-                                @if($errors->contact->has('contact_name'))
-                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_name') }}</div>
-                                @endif
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="contact_email_or_phone" class="form-label">Mobile Number or Email <span class="text-danger">*</span></label>
-                                <input
-                                    type="text"
-                                    id="contact_email_or_phone"
-                                    name="contact_email_or_phone"
-                                    class="form-control {{ $errors->contact->has('contact_email_or_phone') ? 'is-invalid' : '' }}"
-                                    value="{{ old('contact_email_or_phone') }}"
-                                    placeholder="Phone number or email address"
-                                    required
-                                    minlength="5"
-                                    maxlength="120">
-                                @if($errors->contact->has('contact_email_or_phone'))
-                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_email_or_phone') }}</div>
-                                @endif
-                            </div>
-
-                            <div class="col-12">
-                                <label for="contact_subject" class="form-label">Enquiry Topic <span class="text-danger">*</span></label>
-                                <select
-                                    id="contact_subject"
-                                    name="contact_subject"
-                                    class="form-select {{ $errors->contact->has('contact_subject') ? 'is-invalid' : '' }}"
-                                    required>
-                                    <option value="">Select topic...</option>
-                                    @foreach(['General enquiry', 'Parent enquiry', 'Campus visit', 'Existing student support', 'Other'] as $topic)
-                                        <option value="{{ $topic }}" @selected(old('contact_subject') === $topic)>{{ $topic }}</option>
-                                    @endforeach
-                                </select>
-                                @if($errors->contact->has('contact_subject'))
-                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_subject') }}</div>
-                                @endif
-                            </div>
-
-                            <div class="col-12">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <label for="contact_message" class="form-label">Message <span class="text-danger">*</span></label>
-                                    <span class="font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);" x-text="message.length + ' / 1000'">0 / 1000</span>
-                                </div>
-                                <textarea
-                                    id="contact_message"
-                                    name="contact_message"
-                                    rows="4"
-                                    required
-                                    minlength="5"
-                                    maxlength="1000"
-                                    x-model="message"
-                                    class="form-control {{ $errors->contact->has('contact_message') ? 'is-invalid' : '' }}"
-                                    placeholder="How can our hostel office assist you?">{{ old('contact_message') }}</textarea>
-                                @if($errors->contact->has('contact_message'))
-                                    <div class="invalid-feedback">{{ $errors->contact->first('contact_message') }}</div>
-                                @endif
-                            </div>
-
-                            <div class="col-12 pt-2 d-flex flex-wrap align-items-center justify-content-between gap-3">
-                                <button type="submit" class="btn btn-shms-burgundy px-4" :disabled="submitting">
-                                    <span x-show="!submitting"><i class="bi bi-chat-left-text-fill me-2"></i>Send Message</span>
-                                    <span x-show="submitting" x-cloak><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...</span>
-                                </button>
-                                <span class="small" style="color: var(--shms-muted);">
-                                    Applying for a room? <a href="#admission" class="fw-bold" style="color: var(--shms-primary); text-decoration: underline;">Go to Admission Enquiry</a>
-                                </span>
-                            </div>
+                <div class="shms-concierge-item" data-shms-stagger-item>
+                    <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-envelope-fill"></i></span>
+                    <div>
+                        <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                            Official Email Address
                         </div>
-                    </form>
+                        <div class="fw-bold small mt-0.5">
+                            <a href="mailto:{{ $hostelProfile['email'] }}" class="shms-contact-direct-link">
+                                {{ $hostelProfile['email'] }}
+                            </a>
+                        </div>
+                        <div class="small" style="color: var(--shms-muted);">Responds during office working hours</div>
+                    </div>
+                </div>
+
+                <div class="shms-concierge-item" data-shms-stagger-item>
+                    <span class="shms-concierge-icon" aria-hidden="true"><i class="bi bi-clock-fill"></i></span>
+                    <div>
+                        <div class="font-mono-tabular text-uppercase" style="font-size: 0.68rem; color: var(--shms-primary); letter-spacing: 0.08em;">
+                            Office Hours
+                        </div>
+                        <div class="fw-bold small mt-0.5" style="color: var(--shms-heading);">{{ $hostelProfile['office_hours'] }}</div>
+                        <div class="small" style="color: var(--shms-muted);">Gate Hours: {{ $hostelProfile['gate_hours'] }}</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2302,32 +2316,107 @@
 @push('scripts')
 <script>
     /**
-     * Alpine Controller: Section 5 — Interactive Visual Facilities Explorer
+     * Alpine Controller: Section 5 — Interactive Visual Facilities Explorer (Slow Auto-Scroll)
      */
     function shmsFacilitiesExplorer(scenes) {
         return {
             scenes: scenes,
             activeIndex: 0,
+            isHovering: false,
+            userPaused: false,
+            isVisible: false,
+            manualCooldownUntil: 0,
+            intervalId: null,
+            touchStartX: 0,
+
+            init() {
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (prefersReducedMotion) return;
+
+                if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver(
+                        (entries) => {
+                            this.isVisible = Boolean(entries[0]?.isIntersecting);
+                        },
+                        { threshold: 0.25 },
+                    );
+                    io.observe(this.$el);
+                } else {
+                    this.isVisible = true;
+                }
+
+                this.intervalId = setInterval(() => {
+                    if (
+                        !document.hidden
+                        && this.isVisible
+                        && !this.isHovering
+                        && !this.userPaused
+                        && Date.now() >= this.manualCooldownUntil
+                    ) {
+                        this.nextScene(false);
+                    }
+                }, 6000);
+            },
 
             get currentScene() {
                 return this.scenes[this.activeIndex] || this.scenes[0];
             },
 
-            selectScene(index) {
-                if (index >= 0 && index < this.scenes.length) {
-                    this.activeIndex = index;
+            pauseAuto() {
+                this.isHovering = true;
+            },
+
+            resumeAuto() {
+                this.isHovering = false;
+            },
+
+            onFocusOut(event) {
+                if (!this.$el.contains(event.relatedTarget)) {
+                    this.isHovering = false;
                 }
             },
 
-            nextScene() {
-                this.activeIndex = (this.activeIndex + 1) % this.scenes.length;
+            toggleUserPause() {
+                this.userPaused = !this.userPaused;
             },
 
-            prevScene() {
+            noteManualInteraction() {
+                this.manualCooldownUntil = Date.now() + 10000;
+            },
+
+            selectScene(index, fromUser = false) {
+                if (index >= 0 && index < this.scenes.length) {
+                    this.activeIndex = index;
+                    if (fromUser) this.noteManualInteraction();
+                }
+            },
+
+            nextScene(fromUser = false) {
+                this.activeIndex = (this.activeIndex + 1) % this.scenes.length;
+                if (fromUser) this.noteManualInteraction();
+            },
+
+            prevScene(fromUser = false) {
                 this.activeIndex = (this.activeIndex - 1 + this.scenes.length) % this.scenes.length;
+                if (fromUser) this.noteManualInteraction();
+            },
+
+            onTouchStart(e) {
+                this.touchStartX = e.changedTouches?.[0]?.screenX || 0;
+                this.noteManualInteraction();
+            },
+
+            onTouchEnd(e) {
+                const endX = e.changedTouches?.[0]?.screenX || 0;
+                const diff = this.touchStartX - endX;
+                if (Math.abs(diff) > 42) {
+                    if (diff > 0) this.nextScene(true);
+                    else this.prevScene(true);
+                }
             },
 
             openFullscreen(src, title, caption) {
+                this.noteManualInteraction();
                 window.dispatchEvent(new CustomEvent('shms:open-lightbox', { detail: { src, title, caption, category: 'Facility' } }));
             },
         };
@@ -2385,7 +2474,7 @@
     }
 
     /**
-     * Alpine Controller: Section 8 — Dining & Weekly Food Menu (Veg & Non-Veg)
+     * Alpine Controller: Section 8 — Monday-to-Sunday Smooth Horizontal Food Menu Carousel
      */
     function shmsFoodMenu(vegItems, nonVegItems) {
         const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -2398,9 +2487,126 @@
             nonVegMenu: nonVegItems,
             todayName: todayName,
             selectedIndex: todayIdx >= 0 ? todayIdx : 0,
+            isHovering: false,
+            userPaused: false,
+            isVisible: false,
+            programmaticScroll: false,
+            manualCooldownUntil: 0,
+            intervalId: null,
+
+            init() {
+                this.$nextTick(() => this.scrollToDay(this.selectedIndex, false));
+
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (prefersReducedMotion) return;
+
+                if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver(
+                        (entries) => {
+                            this.isVisible = Boolean(entries[0]?.isIntersecting);
+                        },
+                        { threshold: 0.25 },
+                    );
+                    io.observe(this.$el);
+                } else {
+                    this.isVisible = true;
+                }
+
+                this.intervalId = setInterval(() => {
+                    if (
+                        !document.hidden
+                        && this.isVisible
+                        && !this.isHovering
+                        && !this.userPaused
+                        && Date.now() >= this.manualCooldownUntil
+                    ) {
+                        this.nextDay(false);
+                    }
+                }, 5500);
+            },
 
             get activeMenu() {
                 return this.diet === 'nonveg' ? this.nonVegMenu : this.vegMenu;
+            },
+
+            setDiet(type) {
+                this.diet = type;
+                this.interactPause();
+                this.$nextTick(() => this.scrollToDay(this.selectedIndex, false));
+            },
+
+            pauseAuto() {
+                this.isHovering = true;
+            },
+
+            resumeAuto() {
+                this.isHovering = false;
+            },
+
+            onFocusOut(event) {
+                if (!this.$el.contains(event.relatedTarget)) {
+                    this.isHovering = false;
+                }
+            },
+
+            toggleUserPause() {
+                this.userPaused = !this.userPaused;
+            },
+
+            interactPause() {
+                this.manualCooldownUntil = Date.now() + 10000;
+            },
+
+            selectDay(idx, fromUser = false) {
+                if (idx >= 0 && idx < this.activeMenu.length) {
+                    this.selectedIndex = idx;
+                    if (fromUser) this.interactPause();
+                    this.scrollToDay(idx, true);
+                }
+            },
+
+            nextDay(fromUser = false) {
+                const next = (this.selectedIndex + 1) % this.activeMenu.length;
+                this.selectDay(next, fromUser);
+            },
+
+            prevDay(fromUser = false) {
+                const prev = (this.selectedIndex - 1 + this.activeMenu.length) % this.activeMenu.length;
+                this.selectDay(prev, fromUser);
+            },
+
+            scrollToDay(idx, smooth = true) {
+                const viewport = this.$refs.menuViewport;
+                if (!viewport) return;
+                const card = viewport.querySelector(`[data-day-index="${idx}"]`);
+                if (!card) return;
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                this.programmaticScroll = true;
+                viewport.scrollTo({
+                    left: Math.max(0, card.offsetLeft - 2),
+                    behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto',
+                });
+                setTimeout(() => {
+                    this.programmaticScroll = false;
+                }, 650);
+            },
+
+            syncFromScroll() {
+                if (this.programmaticScroll) return;
+                const viewport = this.$refs.menuViewport;
+                if (!viewport) return;
+                const cards = viewport.querySelectorAll('[data-day-index]');
+                let closestIdx = this.selectedIndex;
+                let closestDist = Infinity;
+                const scrollLeft = viewport.scrollLeft;
+                cards.forEach((card, i) => {
+                    const dist = Math.abs(card.offsetLeft - scrollLeft);
+                    if (dist < closestDist) {
+                        closestDist = dist;
+                        closestIdx = i;
+                    }
+                });
+                this.selectedIndex = closestIdx;
             },
         };
     }
@@ -2473,30 +2679,7 @@
         };
     }
 
-    /**
-     * Alpine Controller: Section 14 — General Contact Form
-     */
-    function shmsContactForm(initial) {
-        return {
-            message: initial.message || '',
-            clientError: '',
-            submitting: false,
 
-            validateBeforeSubmit(event) {
-                const form = event.target;
-                this.clientError = '';
-
-                if (!form.checkValidity()) {
-                    event.preventDefault();
-                    form.classList.add('was-validated');
-                    form.querySelector(':invalid')?.focus();
-                    this.clientError = 'Please enter your name, contact detail, topic, and message.';
-                    return;
-                }
-                this.submitting = true;
-            },
-        };
-    }
 
     /**
      * Alpine Controller: Section 10 — Editorial Masonry Gallery & Global Lightbox

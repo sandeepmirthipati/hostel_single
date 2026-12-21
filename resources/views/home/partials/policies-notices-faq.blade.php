@@ -44,17 +44,47 @@
                         <div class="font-mono-tabular small" style="color: var(--shms-primary);" x-text="'Local Time · ' + currentTimeText"></div>
                     </div>
 
-                    <ul class="list-unstyled d-grid gap-2 mb-0">
-                        @foreach($timings as $timing)
-                            <li class="d-flex align-items-center justify-content-between p-2.5 px-3 py-2 rounded-2" style="background-color: var(--shms-bg); border: 1px solid var(--shms-border);">
-                                <span class="d-flex align-items-center gap-2">
-                                    <i class="bi {{ $timing['icon'] }}" style="color: var(--shms-primary);"></i>
-                                    <span class="fw-semibold small" style="color: var(--shms-heading);">{{ $timing['activity'] }}</span>
-                                </span>
-                                <span class="font-mono-tabular small fw-bold" style="color: var(--shms-primary);">{{ $timing['time'] }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
+                    <div class="table-responsive rounded-2" style="border: 1px solid var(--shms-border);">
+                        <table class="shms-timings-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Timing</th>
+                                    <th scope="col">From</th>
+                                    <th scope="col">To</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($timings as $timing)
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="bi {{ $timing['icon'] }}" style="color: var(--shms-primary);" aria-hidden="true"></i>
+                                                <div>
+                                                    <div class="fw-semibold" style="color: var(--shms-heading); font-size: 0.85rem;">{{ $timing['activity'] }}</div>
+                                                    <div style="font-size: 0.7rem; color: var(--shms-subtle);">{{ $timing['category'] }}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="font-mono-tabular fw-bold" style="color: var(--shms-primary); font-size: 0.83rem; white-space: nowrap;">
+                                            {{ $timing['from'] }}
+                                        </td>
+                                        <td class="font-mono-tabular" style="font-size: 0.83rem; white-space: nowrap;">
+                                            @if(!empty($timing['to']))
+                                                <span class="fw-bold" style="color: var(--shms-heading);">{{ $timing['to'] }}</span>
+                                            @else
+                                                <span class="badge" style="background: var(--shms-blush); color: var(--shms-muted); border: 1px solid var(--shms-border); font-weight: 600;">
+                                                    To be confirmed
+                                                </span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="small mb-0 mt-2" style="font-size: 0.74rem; color: var(--shms-subtle);">
+                        Configured start times are shown as verified; meal closing (&ldquo;To&rdquo;) times are pending confirmation.
+                    </p>
                 </div>
             </div>
 
@@ -77,19 +107,17 @@
                             </button>
                         </h3>
                         <div class="shms-faq-answer" x-show="openPolicy === 'rules'" x-transition x-cloak>
-                            <div class="row g-3 pt-1">
+                            <ul class="shms-rules-compact-list list-unstyled mb-0 pt-1">
                                 @foreach($rules as $rule)
-                                    <div class="col-md-6">
-                                        <div class="p-3 rounded-2 h-100" style="background: var(--shms-bg); border: 1px solid var(--shms-border);">
-                                            <div class="font-mono-tabular mb-1" style="font-size: 0.68rem; color: var(--shms-primary); text-transform: uppercase;">
-                                                Rule {{ $rule['number'] }} &middot; {{ $rule['category'] }}
-                                            </div>
-                                            <div class="fw-bold small mb-1" style="color: var(--shms-heading);">{{ $rule['title'] }}</div>
-                                            <p class="small shms-justify mb-0" style="color: var(--shms-muted);">{{ $rule['detail'] }}</p>
-                                        </div>
-                                    </div>
+                                    <li class="shms-rule-item" title="{{ $rule['detail'] }}">
+                                        <span class="shms-rule-main">
+                                            <span class="shms-rule-num font-mono-tabular">{{ $rule['number'] }}</span>
+                                            <span class="shms-rule-text">{{ $rule['title'] }}</span>
+                                        </span>
+                                        <span class="shms-rule-cat font-mono-tabular">{{ $rule['category'] }}</span>
+                                    </li>
                                 @endforeach
-                            </div>
+                            </ul>
                         </div>
                     </div>
 

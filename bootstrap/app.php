@@ -12,8 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        $middleware->authenticateSessions();
+        $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'no.cache' => \App\Http\Middleware\PreventBackHistory::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

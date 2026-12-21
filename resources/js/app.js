@@ -98,48 +98,68 @@ function initHeroEntrance() {
 /* Scroll-Triggered Statistics Counter (Runs Once on Viewport Entry)   */
 /* ------------------------------------------------------------------ */
 function initStatisticsCounter() {
+    const statsSection = document.getElementById('statistics');
     const statsGrid = document.getElementById('shmsStatsGrid');
     if (!statsGrid) return;
 
     const counters = statsGrid.querySelectorAll('[data-count-target]');
     if (!counters.length) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    const setFinalValues = () => {
         counters.forEach((el) => {
             el.textContent = el.getAttribute('data-count-target');
         });
+    };
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        setFinalValues();
         return;
     }
 
+    // Reserve zero initial state until section actually enters viewport
+    counters.forEach((el) => {
+        el.textContent = '0';
+    });
+
     let animated = false;
+    const triggerCountUp = () => {
+        if (animated) return;
+        animated = true;
+        counters.forEach((el) => {
+            const target = parseInt(el.getAttribute('data-count-target'), 10);
+            if (Number.isNaN(target)) return;
+            const duration = 1400;
+            const start = performance.now();
+            const tick = (now) => {
+                const p = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = String(Math.round(eased * target));
+                if (p < 1) requestAnimationFrame(tick);
+                else el.textContent = String(target);
+            };
+            requestAnimationFrame(tick);
+        });
+    };
+
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting && !animated) {
+                    triggerCountUp();
+                    observer.disconnect();
+                } else if (!animated && entry.boundingClientRect.bottom < 0) {
+                    // User loaded page deep-linked below #statistics
+                    setFinalValues();
                     animated = true;
-                    counters.forEach((el) => {
-                        const target = parseInt(el.getAttribute('data-count-target'), 10);
-                        if (Number.isNaN(target)) return;
-                        const duration = 1100;
-                        const start = performance.now();
-                        const tick = (now) => {
-                            const p = Math.min((now - start) / duration, 1);
-                            const eased = 1 - Math.pow(1 - p, 3);
-                            el.textContent = String(Math.round(eased * target));
-                            if (p < 1) requestAnimationFrame(tick);
-                            else el.textContent = String(target);
-                        };
-                        requestAnimationFrame(tick);
-                    });
                     observer.disconnect();
                 }
             });
         },
-        { threshold: 0.25 },
+        { threshold: 0.42, rootMargin: '0px 0px -8% 0px' },
     );
 
-    observer.observe(statsGrid);
+    observer.observe(statsSection || statsGrid);
 }
 
 /* ------------------------------------------------------------------ */

@@ -78,8 +78,42 @@ class HomepageTest extends TestCase
             $lastPos = $pos;
         }
 
-        // Verify Contact, Location Map, and Footer specification
+        // Verify Contact (Visit or Reach Us, no General Message form), Location Map, and Footer
         $this->assertStringContainsString('id="shmsResidenceMap"', $html);
+        $this->assertStringContainsString('Visit or Reach Us', $html);
+        $this->assertStringContainsString('href="tel:+919876543210"', $html);
+        $this->assertStringContainsString('href="mailto:admissions@abchostel.example"', $html);
+        $this->assertStringNotContainsString('Send a General Message', $html);
+        $this->assertStringNotContainsString('id="contact_message"', $html);
+
+        // Verify Review 3 & Residence Services 3x3 grid
+        $this->assertStringContainsString('class="shms-services-icon-grid"', $html);
+        foreach ([
+            '24/7 Security',
+            'High-Speed Wi-Fi',
+            'Daily Dining',
+            'Purified RO Drinking Water',
+            'Uninterrupted Power Backup',
+            'Housekeeping',
+            'First Aid',
+            'Study Lounge',
+            'Parking Facility',
+        ] as $serviceTitle) {
+            $this->assertStringContainsString('>' . $serviceTitle . '</h3>', $html);
+        }
+        $servicesPos = strpos($html, 'id="services"');
+        $diningPos = strpos($html, 'id="dining"');
+        $servicesHtml = substr($html, $servicesPos, $diningPos - $servicesPos);
+        $this->assertStringNotContainsString('Laundry', $servicesHtml);
+        $this->assertStringContainsString('class="shms-menu-viewport"', $html);
+        $this->assertStringContainsString('class="shms-timings-table mb-0"', $html);
+        $this->assertStringContainsString('<th scope="col">From</th>', $html);
+        $this->assertStringContainsString('<th scope="col">To</th>', $html);
+        $this->assertStringContainsString('To be confirmed', $html);
+        $this->assertStringContainsString('shms-rules-compact-list', $html);
+        $this->assertStringContainsString('id="shmsNavIndicator"', $html);
+        $this->assertStringContainsString('/assets/images/hostel/hero/residence-lounge.jpg', $html);
+
         $this->assertStringContainsString('id="shmsFooterVisitorBadge"', $html);
         $this->assertStringContainsString('id="shmsFooterVisitorCount"', $html);
         $this->assertStringContainsString('Recorded Visits:', $html);
@@ -265,7 +299,7 @@ class HomepageTest extends TestCase
         $this->assertMatchesRegularExpression('/src="https:\/\/hostel-single\.onrender\.com\/build\/assets\/app-[^"]+\.js"/i', $html);
         $this->assertStringContainsString('shms-portal-dialog', $html);
         $this->assertStringContainsString('action="https://hostel-single.onrender.com/admission-enquiry"', $html);
-        $this->assertStringContainsString('action="https://hostel-single.onrender.com/contact-enquiry"', $html);
+        $this->assertStringNotContainsString('action="https://hostel-single.onrender.com/contact-enquiry"', $html);
     }
 
     public function test_footer_visitor_counter_persists_deduplicates_excludes_bots_and_handles_unavailable_db(): void

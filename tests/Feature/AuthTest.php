@@ -3,8 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
@@ -12,7 +16,23 @@ class AuthTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_rejects_invalid_credentials(): void
+    public function test_login_page_and_homepage_contain_only_email_password_auth(): void
+    {
+        $loginHtml = $this->get('/login')->assertStatus(200)->getContent();
+
+        $this->assertStringContainsString('name="_token"', $loginHtml);
+        $this->assertStringContainsString('name="email"', $loginHtml);
+        $this->assertStringContainsString('name="password"', $loginHtml);
+        $this->assertStringContainsString('name="remember"', $loginHtml);
+        $this->assertStringContainsString(route('password.request'), $loginHtml);
+
+        $lower = strtolower($loginHtml);
+        $this->assertStringNotContainsString('continue with google', $lower);
+        $this->assertStringNotContainsString('google oauth', $lower);
+        $this->assertStringNotContainsString('socialite', $lower);
+    }
+
+    public function test_login_rejects_invalid_credentials_and_unregistered_email(): void
     {
         User::factory()->create([
             'email' => 'student@abchostel.example',
@@ -21,13 +41,24 @@ class AuthTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->postJson('/login', [
+        $wrongPassword = $this->postJson('/login', [
             'email' => 'student@abchostel.example',
             'password' => 'wrong-password',
             'selected_role' => User::ROLE_HOSTEL_STUDENT,
         ]);
 
-        $response->assertStatus(422);
+        $wrongPassword->assertStatus(422)
+            ->assertJsonPath('message', 'These credentials do not match our records.');
+        $this->assertGuest();
+
+        $unregistered = $this->postJson('/login', [
+            'email' => 'nobody@abchostel.example',
+            'password' => 'wrong-password',
+            'selected_role' => User::ROLE_HOSTEL_STUDENT,
+        ]);
+
+        $unregistered->assertStatus(422)
+            ->assertJsonPath('message', 'These credentials do not match our records.');
         $this->assertGuest();
     }
 
@@ -50,6 +81,29 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_login_rate_limiting_blocks_after_repeated_failures(): void
+    {
+        User::factory()->create([
+            'email' => 'throttle@abchostel.example',
+            'password' => Hash::make('secret1234'),
+            'role' => User::ROLE_HOSTEL_STUDENT,
+            'is_active' => true,
+        ]);
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/login', [
+                'email' => 'throttle@abchostel.example',
+                'password' => 'bad-pass-' . $i,
+            ])->assertStatus(422);
+        }
+
+        $this->postJson('/login', [
+            'email' => 'throttle@abchostel.example',
+            'password' => 'bad-pass-final',
+        ])->assertStatus(429);
+        $this->assertGuest();
+    }
+
     public function test_login_rejects_mismatched_selected_role(): void
     {
         User::factory()->create([
@@ -69,7 +123,55 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_login_succeeds_for_valid_user_and_logout_works(): void
+    public function test_all_four_roles_redirect_to_respective_portals_and_enforce_boundaries(): void
+    {
+        $roleDestinations = [
+            User::ROLE_SUPER_ADMIN => route('portal.super-admin.dashboard'),
+            User::ROLE_HOSTEL_ADMIN => route('portal.hostel-admin.dashboard'),
+            User::ROLE_HOSTEL_WARDEN => route('portal.warden.dashboard'),
+            User::ROLE_HOSTEL_STUDENT => route('portal.student.dashboard'),
+        ];
+
+        $users = [];
+        foreach ($roleDestinations as $role => $destination) {
+            $user = User::factory()->create([
+                'email' => "{$role}@abchostel.example",
+                'password' => Hash::make('PortalPass123'),
+                'role' => $role,
+                'is_active' => true,
+            ]);
+            $users[$role] = $user;
+
+            $res = $this->post('/login', [
+                'email' => $user->email,
+                'password' => 'PortalPass123',
+                'selected_role' => $role,
+                'remember' => '1',
+            ]);
+
+            $res->assertRedirect($destination);
+            $this->assertAuthenticatedAs($user);
+            $this->assertNotNull($user->fresh()->getRememberToken());
+
+            // Allowed role portal responds 200 with strict no-cache headers
+            $portal = $this->get($destination)->assertStatus(200);
+            $cacheControl = strtolower((string) $portal->headers->get('Cache-Control'));
+            $this->assertStringContainsString('no-store', $cacheControl);
+            $this->assertStringContainsString('no-cache', $cacheControl);
+
+            // Other role destinations are strictly rejected with 403
+            foreach ($roleDestinations as $otherRole => $otherUrl) {
+                if ($otherRole !== $role) {
+                    $this->get($otherUrl)->assertStatus(403);
+                }
+            }
+
+            $this->post('/logout')->assertRedirect(route('home'));
+            $this->assertGuest();
+        }
+    }
+
+    public function test_session_id_regenerates_on_login_and_invalidates_with_new_token_on_logout(): void
     {
         $user = User::factory()->create([
             'email' => 'warden@abchostel.example',
@@ -77,6 +179,10 @@ class AuthTest extends TestCase
             'role' => User::ROLE_HOSTEL_WARDEN,
             'is_active' => true,
         ]);
+
+        $this->get('/login')->assertStatus(200);
+        $initialSessionId = session()->getId();
+        $initialCsrfToken = csrf_token();
 
         $response = $this->postJson('/login', [
             'email' => 'warden@abchostel.example',
@@ -89,11 +195,20 @@ class AuthTest extends TestCase
                 'authenticated' => true,
                 'role' => User::ROLE_HOSTEL_WARDEN,
                 'dashboard_pending' => true,
+                'redirect_to' => route('portal.warden.dashboard'),
             ]);
         $this->assertAuthenticatedAs($user);
+        $this->assertNotSame($initialSessionId, session()->getId());
 
+        $loggedInSessionId = session()->getId();
         $this->post('/logout')->assertRedirect(route('home'));
         $this->assertGuest();
+        $this->assertNotSame($loggedInSessionId, session()->getId());
+        $this->assertNotSame($initialCsrfToken, csrf_token());
+
+        // Protected route rejects unauthenticated access after logout
+        $this->get(route('portal.warden.dashboard'))->assertRedirect(route('login'));
+        $this->get(route('password.change'))->assertRedirect(route('login'));
     }
 
     public function test_role_middleware_enforces_database_role(): void
@@ -105,5 +220,127 @@ class AuthTest extends TestCase
 
         $super = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN, 'is_active' => true]);
         $this->actingAs($super)->get('/_test-super-admin')->assertStatus(200);
+    }
+
+    public function test_forgot_and_reset_password_workflow(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create([
+            'email' => 'resident@abchostel.example',
+            'password' => Hash::make('OldPass1234'),
+            'role' => User::ROLE_HOSTEL_STUDENT,
+            'is_active' => true,
+        ]);
+
+        $this->get(route('password.request'))->assertStatus(200);
+
+        // Unregistered email receives same neutral confirmation and triggers zero notifications
+        $this->post(route('password.email'), ['email' => 'missing@abchostel.example'])
+            ->assertRedirect()
+            ->assertSessionHas('status', 'If an active account matches that email address, a password reset link has been sent.');
+        Notification::assertNothingSent();
+
+        // Registered active user receives ResetPassword notification + identical confirmation text
+        $this->post(route('password.email'), ['email' => $user->email])
+            ->assertRedirect()
+            ->assertSessionHas('status', 'If an active account matches that email address, a password reset link has been sent.');
+
+        $capturedToken = null;
+        Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use (&$capturedToken): bool {
+            $capturedToken = $notification->token;
+            return !empty($capturedToken);
+        });
+
+        // Show reset password screen
+        $this->get(route('password.reset', ['token' => $capturedToken, 'email' => $user->email]))
+            ->assertStatus(200)
+            ->assertSee('Create a New Password');
+
+        // Invalid token is rejected
+        $this->post(route('password.update'), [
+            'token' => 'invalid-reset-token',
+            'email' => $user->email,
+            'password' => 'NewPass1234',
+            'password_confirmation' => 'NewPass1234',
+        ])->assertSessionHasErrors('email');
+        $this->assertTrue(Hash::check('OldPass1234', $user->fresh()->password));
+
+        // Valid token resets password and deletes token from broker table
+        $this->post(route('password.update'), [
+            'token' => $capturedToken,
+            'email' => $user->email,
+            'password' => 'NewPass1234',
+            'password_confirmation' => 'NewPass1234',
+        ])->assertRedirect(route('login'))
+            ->assertSessionHas('status');
+
+        $this->assertTrue(Hash::check('NewPass1234', $user->fresh()->password));
+        $this->assertDatabaseMissing('password_reset_tokens', ['email' => $user->email]);
+
+        // Token cannot be reused a second time
+        $this->post(route('password.update'), [
+            'token' => $capturedToken,
+            'email' => $user->email,
+            'password' => 'AnotherPass99',
+            'password_confirmation' => 'AnotherPass99',
+        ])->assertSessionHasErrors('email');
+    }
+
+    public function test_authenticated_change_password_validates_updates_and_invalidates_other_sessions(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'hosteladmin@abchostel.example',
+            'password' => Hash::make('InitialPass123'),
+            'role' => User::ROLE_HOSTEL_ADMIN,
+            'is_active' => true,
+        ]);
+
+        // Sign in on Session A (simulate another browser/device already logged in)
+        $this->post('/login', [
+            'email' => $admin->email,
+            'password' => 'InitialPass123',
+        ])->assertRedirect(route('portal.hostel-admin.dashboard'));
+
+        $stalePasswordHash = session('password_hash_web');
+        $this->assertNotEmpty($stalePasswordHash);
+
+        // Wrong current password rejected
+        $this->put(route('password.change.update'), [
+            'current_password' => 'WrongCurrent1',
+            'password' => 'UpdatedPass123',
+            'password_confirmation' => 'UpdatedPass123',
+        ])->assertSessionHasErrors('current_password');
+
+        // Confirmation mismatch rejected
+        $this->put(route('password.change.update'), [
+            'current_password' => 'InitialPass123',
+            'password' => 'UpdatedPass123',
+            'password_confirmation' => 'DifferentPass99',
+        ])->assertSessionHasErrors('password');
+
+        // Same password as current rejected
+        $this->put(route('password.change.update'), [
+            'current_password' => 'InitialPass123',
+            'password' => 'InitialPass123',
+            'password_confirmation' => 'InitialPass123',
+        ])->assertSessionHasErrors('password');
+
+        // Valid change succeeds, keeps current session authenticated, and invalidates stale hashes
+        $this->put(route('password.change.update'), [
+            'current_password' => 'InitialPass123',
+            'password' => 'UpdatedPass456',
+            'password_confirmation' => 'UpdatedPass456',
+        ])->assertRedirect(route('password.change'))
+            ->assertSessionHas('status');
+
+        $this->assertAuthenticatedAs($admin);
+        $this->assertTrue(Hash::check('UpdatedPass456', $admin->fresh()->password));
+        $this->assertNotSame($stalePasswordHash, session('password_hash_web'));
+
+        // Simulate stale device request holding pre-change password_hash_web -> rejected by AuthenticateSession
+        session()->put('password_hash_web', $stalePasswordHash);
+        $this->get(route('portal.hostel-admin.dashboard'))->assertRedirect(route('login'));
+        $this->assertGuest();
     }
 }

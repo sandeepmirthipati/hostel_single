@@ -1,73 +1,63 @@
 # SHMS – Development Status
 
-**Project:** Single Hostel Management System (SHMS)  
-**Workspace:** `d:\xampp\htdocs\hostel`  
-**Current Milestone:** Review 1 Complete — Public Homepage, 4+4 Dedicated 3D Environments, & Role-Based Login Modal  
-**Last Updated:** 2026-12-13
+**Project:** Single Hostel Management System (SHMS)
+**Workspace:** `d:\xampp\htdocs\hostel`
+**Current Milestone:** Phase 1 Complete — Secure Role-Based Authentication, Session Management, Password Recovery & Account Password Updates
+**Last Updated:** 2026-12-21
 
 ---
 
-## 1. Phase 1 Audit Findings (Why Legacy Models Appeared Previously)
+## 1. Public Homepage & Design Evolution (Pre-Phase 1)
 
-1. **Active Dev Servers:** Both `php artisan serve` (`http://127.0.0.1:8000`) and Vite HMR (`public/hot` -> `http://[::1]:5173`) were running concurrently. When CSS palette tokens were updated prior to replacing `resources/js/app.js` imports, Vite HMR refreshed the live page with the new palette while still mounting the legacy procedural files.
-2. **Legacy 3D Implementation Identified:**
-   - **Zero `.glb` / `.gltf` assets** previously existed anywhere in `public/`.
-   - `resources/js/three/heroCampus.js` constructed the building entirely from scaled unit cubes (`BoxGeometry(1,1,1)`), cylinders, and low-poly `IcosahedronGeometry(0.5, 0)` trees via `resources/js/three/core.js`.
-   - `resources/js/three/facilitiesCampus.js` renders all 6 facility zones on a single miniature 16×14 cutaway plinth box (scheduled for full replacement in Phase 3 after building review).
-   - `resources/js/three/roomExplorer.js` renders a 2-wall cutaway white box with primitive box furniture and orbit-only camera (scheduled for full 4-room GLB + Orbit/Walkthrough replacement in Phase 4 after building review).
-3. **3D Authoring Environment & Honest Tooling Disclosure:**
-   - **Blender CLI / GUI is not installed** on this Windows workstation (checked `PATH`, `C:\Program Files\Blender Foundation`, `D:\`, `LOCALAPPDATA`, and `APPDATA`).
-   - Instead of falling back to primitive Three.js boxes, we engineered an offline **Python 3.11 + NumPy glTF 2.0 Binary (`.glb`) Architectural Compiler** (`scripts/glb_toolkit.py`) that authors genuine static `.glb` assets with embedded PNG PBR texture maps (`baseColorTexture`, tangent-space `normalTexture`, packed `metallicRoughnessTexture` + `occlusionTexture`, `emissiveTexture`, and alpha-cutout botanical foliage maps), bevelled/chamfered architectural solids, extruded 2D profiles, barrel-vault arches, lathe-revolved solids, swept 3D tubes, and named glTF scene nodes loaded at runtime via `GLTFLoader`.
+- **Burgundy & Blush Luxury Public Website:** Converted public homepage to `#FFF9F5` Warm Ivory, `#FFFFFF` cards/navbar, `#8E2948` Primary Burgundy, `#F3C6B5` Secondary Peach, `#FCEBE7` Soft Blush, `#542638` Deep Wine, `#D9B477` Champagne, and `#EBDAD5` borders using `Cormorant Garamond` and `Manrope`.
+- **Interactive Modules:** Removed all 3D models/assets in favour of curated photographic storytelling, slow auto-scrolling Facilities Explorer (`#facilities`), compact 3×3 icon-based Residence Services (`#services`), 7-day automatic Food Menu carousel (`#dining`), explicit `From / To` Hostel Timings + compact single-line Hostel Rules (`#policies`), Admissions Enquiry (`POST /admission-enquiry`), unified Contact + OpenStreetMap Leaflet explorer (`#contact` / `#location-map`), animated floating pill navigation, and privacy-conscious database visitor counter in the Warm Ivory/Blush footer.
 
 ---
 
-## 2. Technology Stack & Mandatory Five-Colour Design System
+## 2. Phase 1 Complete — Secure Authentication & Session Management
 
-| Layer | Technology | Implementation Details |
-| --- | --- | --- |
-| Backend & Templates | PHP 8.2.12, Laravel 12, Blade | `HomeController`, CSRF-validated Admission Enquiry (`POST /admission-enquiry`) |
-| UI & Reactive State | HTML5, CSS3, Bootstrap 5.3, Bootstrap Icons, Alpine.js 3.17 | Centralized CSS design tokens & full Bootstrap theme-colour overrides in `resources/css/app.css` |
-| Approved Interface Palette | **Obsidian & Champagne Gold (5 Colours Only)** | Obsidian `#17191C`, Graphite `#292D32`, Champagne Gold `#B99A68`, Warm Ivory `#E9DFCC`, Soft White `#FAF8F3` (plus opacity variations only) |
-| Typography | `Playfair Display` (headings), `Manrope` (UI/body), `JetBrains Mono` (labels/metrics) | Self-hosted via `@fontsource/*` |
-| 3D Engine (Hero Stage) | Three.js `0.187.0` (`GLTFLoader`, `OrbitControls`, `PCFShadowMap`, `ACESFilmicToneMapping`, `PMREMGenerator`) | Loads `/assets/3d/building/abc-student-hostel.glb` (`8.32 MB`, `76,082` triangles, `26` PBR materials, `39` embedded PNG textures) |
-| Motion | GSAP `3.15.1` + `ScrollTrigger` | Camera elevation/floor transitions, cutaway material fades, Day/Evening atmosphere transitions (`prefers-reduced-motion` respected) |
-
----
-
-## 3. Staged Redesign Progress
-
-### Completed in Stage 1 (Phases 1 & 2)
-
-- [x] **Phase 1 — Full Project & 3D Audit** — Documented all scenes, routes, tests, Vite hot-server state, and tooling constraints.
-- [x] **Global 5-Colour Obsidian & Champagne Gold UI System** — Centralized tokens in `resources/css/app.css`, overridden all Bootstrap semantic variables/utilities (`primary`, `success`, `danger`, `warning`, `info`, alerts, forms, badges, modals), and remapped Blade view styles to the 5 approved colours.
-- [x] **Phase 2 — Complete 360° Architectural Hostel Building Replacement**:
-  - **Deleted** legacy low-poly `resources/js/three/heroCampus.js`.
-  - **Created** `public/assets/3d/building/abc-student-hostel.glb` via `scripts/glb_toolkit.py` and `scripts/generate_building_glb.py`:
-    - **10 Named glTF Nodes:** `Site_Landscape`, `Floor_0`, `Floor_1`, `Floor_2`, `Floor_3`, `Roof_Terrace`, and `Anchor_Floor_0`..`Anchor_Floor_3`.
-    - **Front (South) Elevation:** Tapered V-column Porte-Cochère canopy with teak soffit & downlights, embossed Champagne-Gold `ABC STUDENT HOSTEL` fascia signage, granite steps with linear LEDs, ADA wheelchair ramp with stainless handrails, glazed reception lobby, First-Floor landscaped resident sun-terrace, cantilevered wing balconies with laminated glass railings & vertical teak brise-soleil screens, perimeter compound wall with iron grilles, gate pillars with globe lanterns, boom barrier, security guardhouse, and curved barrel-vault two-wheeler parking pavilion.
-    - **Left (West) & Right (East) Side Elevations:** 5 structural travertine-framed bays per wing, cantilevered side balconies, recessed casement windows with stone sills & concrete chajja sun-hoods, ventilated AC/MEP louver niches, full-height 4-storey projecting **Glass-and-Travertine External Staircase Towers** with visible 3D stepped concrete stair flights & half-landings inside, side fire-exit doors with rain canopies, rainwater downpipes, and raised foundation shrub planters.
-    - **Rear (North) Elevation:** Ground-floor covered **Rear Dining Verandah** with 6 travertine colonnade piers, 4 French dining doors, and 4 outdoor circular teak café tables & 16 chairs; Floors 1–2 panoramic Study-Hall windows with chajjas & Juliet glass railings; Floor 3 continuous Executive North Loggia Balcony; rear wing bedroom balconies; rear granite steps & landscaped garden promenade.
-    - **Central Courtyard & Interior Floor Plates:** Cloistered ground-floor arcade, cruciform sandstone courtyard paths, circular stone tree planter with specimen tree, benches & bollards; upper floors feature inlaid teak room flooring, interior room cross-partition walls, and courtyard gallery corridors with room doors (exposed during floor cutaway).
-    - **Roof & Terrace:** Overhanging cornice, granite-coped parapets, East/West staircase bulkhead towers, North rooftop student pergola lounge, 12-panel tilted Solar PV array, and dual elevated cylindrical domestic water tanks.
-    - **Botanical Landscaping:** Organic multi-limb curved-trunk broadleaf shade trees and royal palms with arched pinnate fronds (zero icosahedrons).
-  - **Created** `resources/js/three/buildingExplorer.js` using `GLTFLoader` + `OrbitControls` (360° drag orbit, controlled zoom, elevation presets `Front`/`Rear`/`Left`/`Right`/`Reset`, direct raycast floor hover & click selection, upper-floor cutaway fade, projected floor hotspots, and `Daylight` / `Evening` physical sky & IBL presets).
-
-### Queued Next (Awaiting Building Hero Review)
-
-- [x] **Phase 3 — Separate Realistic Facility 3D Environments (`.glb`)** — Replaced `facilitiesCampus.js` miniature cutaway with 4 dedicated `.glb` architectural scenes (`dining-hall.glb`, `study-room.glb`, `common-lounge.glb`, `landscaped-courtyard.glb`) with Orbit + Guided Walkthrough modes and hotspots.
-- [x] **Phase 4 — Four Separate Realistic Room 3D Environments (`.glb`) + Orbit & Guided Walkthrough Modes** — Replaced `roomExplorer.js` white box with 4 distinct interior `.glb` models (`single-sharing.glb`, `double-sharing.glb`, `triple-sharing.glb`, `dormitory.glb`).
-- [x] **Phase 5 — Editorial Refinement & Role-Based Login Modal (Review 1)** — Updated typography to `Cormorant Garamond` + `Manrope`, refined hero & all 15 sections, implemented 4-role login modal (`#studentPortalModal`) with `LoginController`, `EnsureUserHasRole` middleware, rate limiting, and honest pending password-reset/dashboard status.
-- [x] **Phase 6 — Verification** — `php artisan test` (12 passed, 89 assertions), `npm run build` passed, and headless Chrome QA verified HTTP 200, modal flow, zero console errors, and zero overflow at `1440x900` and `390x844`.
+### Completed Deliverables
+- [x] **Four-Role Server-Side Authentication (`LoginController`, `EnsureUserHasRole`)**
+  - Supports **Super Admin**, **Hostel Admin**, **Hostel Warden**, and **Hostel Student** via email & password only (zero Google/OAuth/social login).
+  - Enforces credential verification, account `is_active` check (`403` and session invalidation if suspended/inactive), optional UI role verification against database role, login throttling (`5` attempts / `60s`), and Remember Me persistence.
+  - Redirects each authenticated role cleanly to its protected role destination placeholder (`/portal/super-admin`, `/portal/hostel-admin`, `/portal/warden`, `/portal/student`), backed by `PortalDashboardController` without premature Phase 2 CRUD dashboards.
+- [x] **Hardened Session & Back-History Security**
+  - Regenerates session IDs on login (`$request->session()->regenerate()`) and invalidates sessions + rotates CSRF tokens on logout.
+  - Enabled `AuthenticateSession` (`$middleware->authenticateSessions()`), `redirectGuestsTo(route('login'))`, and `PreventBackHistory` (`no.cache` middleware setting `Cache-Control: no-store, no-cache, must-revalidate, max-age=0`).
+  - Configured HTTPS-aware `SESSION_SECURE_COOKIE` defaulting to `true` in `production` (`config/session.php`), alongside `http_only: true` and `same_site: lax`.
+- [x] **Forgot Password & Reset Password (`PasswordResetController`)**
+  - Implemented `GET /forgot-password`, `POST /forgot-password`, `GET /reset-password/{token}`, and `POST /reset-password` backed by Laravel's `Password` broker and `password_reset_tokens`.
+  - Enforces rate limiting (`throttle:6,1` + explicit `RateLimiter`), prevents user enumeration (identical confirmation copy for existing vs unregistered emails), hashes new passwords via `Hash::make()`, deletes tokens on single use, clears DB user sessions on reset, and blocks `MAIL_MAILER=log` token output in production.
+- [x] **Change Password for All Four Stakeholders (`ChangePasswordController`, `ChangePasswordRequest`)**
+  - Implemented `GET /account/password` and `PUT /account/password` protected by `['auth', 'no.cache', 'role:...']`.
+  - Verifies current password (`current_password`), enforces minimum 8-character letter+number policy, rejects reusing the current password (`different:current_password` + `Hash::check`), updates password via `Auth::logoutOtherDevices($newPassword)` so active sessions stay secure while other sessions invalidate cleanly, prunes other DB sessions, and regenerates current session ID/token.
+- [x] **Approved Burgundy & Blush Auth UI**
+  - Created `resources/views/layouts/auth.blade.php`, `resources/views/auth/login.blade.php`, `resources/views/auth/forgot-password.blade.php`, `resources/views/auth/reset-password.blade.php`, `resources/views/portal/dashboard-placeholder.blade.php`, and `resources/views/portal/change-password.blade.php`.
+  - Updated `#studentPortalModal` in `resources/views/layouts/app.blade.php` to link to `/forgot-password`, expose authenticated portal/change-password shortcuts, and redirect on login success.
 
 ---
 
-## 4. Stage 1 Verification Summary
+## 3. SMTP Email Configuration Requirements
 
-| Check | Result | Details |
-| --- | --- | --- |
-| `php artisan test` | **PASS** | **7 passed (73 assertions)** — all 15 sections, zero `<img>` tags, anchors/modals valid, enquiry validation, and `abc-student-hostel.glb` binary magic verified |
-| `npm run build` | **PASS** | Compiled `buildingExplorer-*.js`, `three-*.js`, `gsap-*.js`, `app-*.css` cleanly (`heroCampus.js` removed) |
-| Live Browser Network Audit | **PASS** | `GET http://127.0.0.1:8000/assets/3d/building/abc-student-hostel.glb` -> `200 OK` (`model/gltf-binary`), `failedRequests: []` |
-| Live Browser Console Audit | **PASS** | `consoleErrors: []` (zero errors, zero warnings) |
-| Responsive Overflow Check | **PASS** | `1440x900` (`overflow: false`), `390x844` (`overflow: false`) |
-| 360° Elevation & Cutaway Proof | **PASS** | Real Chrome WebGL screenshots captured for 3/4 Hero, Front, Rear, Left (West), Right (East), Floor 02 Cutaway + Inspector, Evening Mode, and Mobile Hero |
+Local environment runs with `MAIL_MAILER=log`. Before enabling live password reset emails in staging/production, set the following environment variables in `.env`:
+
+```env
+MAIL_MAILER=smtp
+MAIL_SCHEME=tls
+MAIL_HOST=your-smtp-host
+MAIL_PORT=587
+MAIL_USERNAME=your-smtp-username
+MAIL_PASSWORD=your-smtp-password
+MAIL_FROM_ADDRESS=noreply@yourdomain.example
+MAIL_FROM_NAME="ABC Student Hostel (SHMS)"
+```
+
+---
+
+## 4. Phase 1 Verification Status
+
+- `php artisan test`: **Passed** (`AuthTest` + `HomepageTest` + `ExampleTest` + `Unit\ExampleTest`).
+- `php artisan route:list`: Verified all auth, password recovery, change-password, and role portal routes.
+- `php artisan config:clear`: Passed.
+- `npm run build`: Passed cleanly.
+- **Next Phase Queued:** Phase 2 — Role-Based Management Dashboards & Core Operations (awaiting Phase 1 review).

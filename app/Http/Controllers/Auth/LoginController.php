@@ -11,9 +11,22 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class LoginController extends Controller
 {
+    public function showLoginForm(Request $request): View|RedirectResponse
+    {
+        $user = $request->user();
+        if ($user instanceof User && $user->is_active) {
+            return redirect()->to($this->dashboardRouteFor($user));
+        }
+
+        return view('auth.login', [
+            'selectedRole' => $request->query('role', old('selected_role', '')),
+        ]);
+    }
+
     public function login(Request $request): JsonResponse|RedirectResponse
     {
         $validated = $request->validate([
@@ -63,14 +76,8 @@ class LoginController extends Controller
         RateLimiter::clear($throttleKey);
         $request->session()->regenerate();
 
-        $roleLabels = [
-            User::ROLE_SUPER_ADMIN => 'Super Admin',
-            User::ROLE_HOSTEL_ADMIN => 'Hostel Admin',
-            User::ROLE_HOSTEL_WARDEN => 'Hostel Warden',
-            User::ROLE_HOSTEL_STUDENT => 'Hostel Student',
-        ];
-
-        $roleLabel = $roleLabels[$user->role] ?? 'User';
+        $roleLabel = self::roleLabel($user->role);
+        $redirectTo = $this->dashboardRouteFor($user);
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -78,13 +85,14 @@ class LoginController extends Controller
                 'role' => $user->role,
                 'role_label' => $roleLabel,
                 'dashboard_pending' => true,
-                'message' => "Signed in as {$roleLabel}. Role-specific dashboard destinations are scheduled for the next milestone.",
+                'redirect_to' => $redirectTo,
+                'message' => "Signed in as {$roleLabel}. Redirecting to your portal destination.",
             ]);
         }
 
-        return redirect()->route('home')->with('auth_status', [
+        return redirect()->to($redirectTo)->with('auth_status', [
             'role_label' => $roleLabel,
-            'message' => "Signed in as {$roleLabel}. Role-specific dashboard destinations are scheduled for the next milestone.",
+            'message' => "Signed in as {$roleLabel}.",
         ]);
     }
 
@@ -97,6 +105,27 @@ class LoginController extends Controller
         return redirect()->route('home');
     }
 
+    public function dashboardRouteFor(User $user): string
+    {
+        return match ($user->role) {
+            User::ROLE_SUPER_ADMIN => route('portal.super-admin.dashboard'),
+            User::ROLE_HOSTEL_ADMIN => route('portal.hostel-admin.dashboard'),
+            User::ROLE_HOSTEL_WARDEN => route('portal.warden.dashboard'),
+            default => route('portal.student.dashboard'),
+        };
+    }
+
+    public static function roleLabel(string $role): string
+    {
+        return match ($role) {
+            User::ROLE_SUPER_ADMIN => 'Super Admin',
+            User::ROLE_HOSTEL_ADMIN => 'Hostel Admin',
+            User::ROLE_HOSTEL_WARDEN => 'Hostel Warden',
+            User::ROLE_HOSTEL_STUDENT => 'Hostel Student',
+            default => 'User',
+        };
+    }
+
     private function errorResponse(Request $request, string $message, int $status): JsonResponse|RedirectResponse
     {
         if ($request->expectsJson()) {
@@ -107,8 +136,7 @@ class LoginController extends Controller
         }
 
         return redirect()
-            ->route('home')
-            ->with('portal_notice', true)
+            ->route('login')
             ->withErrors(['email' => $message])
             ->withInput($request->only('email', 'selected_role', 'remember'));
     }
