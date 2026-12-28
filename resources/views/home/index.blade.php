@@ -606,50 +606,73 @@
         gap: 1.15rem;
     }
     .shms-service-tile {
-        background-color: var(--shms-white);
+        position: relative;
+        background: linear-gradient(180deg, var(--shms-white) 0%, var(--shms-bg) 100%);
         border: 1px solid var(--shms-border);
-        border-radius: var(--shms-radius-md);
-        min-height: 156px;
-        padding: 1.45rem 1.25rem;
+        border-radius: var(--shms-radius-lg);
+        min-height: 168px;
+        height: 100%;
+        padding: 1.6rem 1.25rem 1.45rem;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         text-align: center;
-        gap: 0.85rem;
+        gap: 0.95rem;
+        overflow: hidden;
         box-shadow: var(--shms-shadow-sm);
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .shms-service-tile:hover {
-        transform: translateY(-4px);
+    .shms-service-tile::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 22%;
+        right: 22%;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--shms-champagne);
+        opacity: 0.55;
+        transition: left 0.3s ease, right 0.3s ease, opacity 0.3s ease;
+    }
+    .shms-service-tile:hover,
+    .shms-service-tile:focus-within {
+        transform: translateY(-3px);
         border-color: var(--shms-champagne);
         box-shadow: var(--shms-shadow-md);
     }
+    .shms-service-tile:hover::before,
+    .shms-service-tile:focus-within::before {
+        left: 10%;
+        right: 10%;
+        opacity: 1;
+    }
     .shms-service-badge {
-        width: 46px;
-        height: 46px;
-        border-radius: 12px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
         background-color: var(--shms-blush);
         border: 1px solid var(--shms-champagne);
+        box-shadow: 0 0 0 5px var(--shms-champagne-soft);
         color: var(--shms-primary);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         flex-shrink: 0;
-        transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
     }
     .shms-service-tile:hover .shms-service-badge {
-        background-color: var(--shms-primary);
-        border-color: var(--shms-primary);
-        color: var(--shms-white);
-        transform: scale(1.05);
+        background-color: var(--shms-heading);
+        border-color: var(--shms-heading);
+        color: var(--shms-champagne);
     }
     .shms-service-heading {
         font-family: var(--shms-font-serif);
-        font-size: 1.22rem;
+        font-size: 1.2rem;
         font-weight: 700;
-        line-height: 1.22;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
         color: var(--shms-heading);
         margin: 0;
     }
@@ -773,11 +796,39 @@
     .shms-meal-card {
         background-color: var(--shms-white);
         border: 1px solid var(--shms-border);
-        border-left: 3px solid var(--shms-champagne);
+        border-left: 4px solid var(--shms-champagne);
         border-radius: var(--shms-radius-sm);
         padding: 0.85rem 0.95rem;
+        transition: box-shadow 0.25s ease;
     }
-    .shms-menu-day-card.is-active .shms-meal-card {
+    .shms-meal-card:hover { box-shadow: var(--shms-shadow-sm); }
+    /* Colour-coded meals (derived from the SHMS palette) */
+    .shms-menu-day-card .shms-day-meals-grid > .shms-meal-card:nth-child(1),
+    .shms-menu-day-card.is-active .shms-day-meals-grid > .shms-meal-card:nth-child(1) {
+        background-color: var(--shms-blush);
+        border-left-color: var(--shms-champagne);
+    }
+    .shms-menu-day-card .shms-day-meals-grid > .shms-meal-card:nth-child(2),
+    .shms-menu-day-card.is-active .shms-day-meals-grid > .shms-meal-card:nth-child(2) {
+        background-color: var(--shms-bg);
+        border-left-color: var(--shms-heading);
+    }
+    .shms-menu-day-card .shms-day-meals-grid > .shms-meal-card:nth-child(3),
+    .shms-menu-day-card.is-active .shms-day-meals-grid > .shms-meal-card:nth-child(3) {
+        background-color: var(--shms-champagne-soft);
+        border-color: var(--shms-champagne);
+        border-left-color: var(--shms-champagne);
+    }
+    .shms-menu-day-card .shms-day-meals-grid > .shms-meal-card:nth-child(4),
+    .shms-menu-day-card.is-active .shms-day-meals-grid > .shms-meal-card:nth-child(4) {
+        background-color: var(--shms-heading);
+        border-color: var(--shms-heading);
+        border-left-color: var(--shms-champagne);
+    }
+    .shms-day-meals-grid > .shms-meal-card:nth-child(4) .font-editorial { color: var(--shms-bg) !important; }
+    .shms-day-meals-grid > .shms-meal-card:nth-child(4) .font-mono-tabular { color: var(--shms-champagne) !important; }
+    .shms-meal-card .font-mono-tabular { font-weight: 700; }
+    .shms-menu-day-card.is-active .shms-meal-card:not(:nth-child(-n+4)) {
         background-color: var(--shms-bg);
     }
 

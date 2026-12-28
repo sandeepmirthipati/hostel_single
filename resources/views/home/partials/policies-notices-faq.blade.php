@@ -72,8 +72,8 @@
                                             @if(!empty($timing['to']))
                                                 <span class="fw-bold" style="color: var(--shms-heading);">{{ $timing['to'] }}</span>
                                             @else
-                                                <span class="badge" style="background: var(--shms-blush); color: var(--shms-muted); border: 1px solid var(--shms-border); font-weight: 600;">
-                                                    To be confirmed
+                                                <span class="badge" style="background: var(--shms-champagne-soft); color: var(--shms-heading); border: 1px solid var(--shms-champagne); font-weight: 600;">
+                                                    Tentative Time
                                                 </span>
                                             @endif
                                         </td>
@@ -83,7 +83,7 @@
                         </table>
                     </div>
                     <p class="small mb-0 mt-2" style="font-size: 0.74rem; color: var(--shms-subtle);">
-                        Configured start times are shown as verified; meal closing (&ldquo;To&rdquo;) times are pending confirmation.
+                        Configured start times are shown as verified; meal closing (&ldquo;To&rdquo;) times are tentative.
                     </p>
                 </div>
             </div>

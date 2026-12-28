@@ -188,6 +188,75 @@
         }
     }
 
+    /* ---- Premium dark treatment (Deep Wine + Champagne Gold + Ivory/Blush text) ---- */
+    .shms-footer {
+        background: linear-gradient(180deg, #542638 0%, #3F1B2B 100%);
+        color: var(--shms-bg);
+        border-top: 3px solid var(--shms-champagne);
+    }
+    .shms-footer-arch-bg { opacity: 0.22; }
+    .shms-footer-main { border-bottom: 1px solid rgba(217, 180, 119, 0.35); }
+    .shms-footer-col-title {
+        color: var(--shms-champagne);
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid rgba(217, 180, 119, 0.3);
+        display: inline-block;
+        min-width: 6.5rem;
+    }
+    .shms-footer-nav a,
+    .shms-footer-nav button { color: rgba(255, 249, 245, 0.9) !important; }
+    .shms-footer-nav a:hover,
+    .shms-footer-nav a:focus-visible,
+    .shms-footer-nav button:hover,
+    .shms-footer-nav button:focus-visible { color: var(--shms-champagne) !important; }
+    .shms-footer a:focus-visible,
+    .shms-footer button:focus-visible {
+        outline: 2px solid var(--shms-champagne);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+    .shms-footer-contact-link { color: var(--shms-bg) !important; }
+    .shms-footer-contact-link:hover,
+    .shms-footer-contact-link:focus-visible { color: var(--shms-champagne) !important; }
+    .shms-footer-contact {
+        padding-top: 1rem;
+        border-top: 1px solid rgba(217, 180, 119, 0.28);
+        max-width: 345px;
+    }
+    .shms-social-link {
+        background-color: rgba(255, 249, 245, 0.06);
+        border-color: rgba(217, 180, 119, 0.5);
+        color: var(--shms-champagne) !important;
+    }
+    .shms-social-link:hover,
+    .shms-social-link:focus-visible {
+        background-color: var(--shms-champagne);
+        border-color: var(--shms-champagne);
+        color: #3F1B2B !important;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+    .shms-footer-bottom {
+        background-color: #34121F;
+        color: rgba(252, 235, 231, 0.78);
+    }
+    .shms-footer-legal button { color: rgba(255, 249, 245, 0.9); }
+    .shms-footer-legal button:hover,
+    .shms-footer-legal button:focus-visible { color: var(--shms-champagne); }
+    .shms-visitor-pill {
+        background-color: rgba(255, 249, 245, 0.06);
+        border-color: rgba(217, 180, 119, 0.4);
+        box-shadow: none;
+        color: rgba(252, 235, 231, 0.78);
+    }
+    .shms-visitor-label { color: rgba(252, 235, 231, 0.78); }
+    .shms-visitor-num { color: var(--shms-champagne); }
+    .shms-visitor-unavailable { color: rgba(252, 235, 231, 0.6); }
+    .shms-visitor-icon { background-color: rgba(217, 180, 119, 0.14); color: var(--shms-champagne); }
+    @media (min-width: 992px) {
+        .shms-footer-navzone { border-left: 1px solid rgba(217, 180, 119, 0.28); padding-left: 2.25rem !important; }
+        .shms-footer-navcol + .shms-footer-navcol { border-left: 1px solid rgba(217, 180, 119, 0.14); padding-left: 1.5rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .shms-footer-nav a,
         .shms-footer-nav button,
@@ -226,25 +295,25 @@
                             </svg>
                         </span>
                         <div>
-                            <div class="font-editorial" style="font-size: 1.54rem; line-height: 1.05; color: var(--shms-heading);">{{ config('hostel.name') }}</div>
-                            <div class="small" style="font-size: 0.7rem; color: var(--shms-primary); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
+                            <div class="font-editorial" style="font-size: 1.54rem; line-height: 1.05; color: var(--shms-bg);">{{ config('hostel.name') }}</div>
+                            <div class="small" style="font-size: 0.7rem; color: var(--shms-champagne); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;">
                                 {{ config('hostel.tagline') }}
                             </div>
                         </div>
                     </div>
 
-                    <p class="mb-3" style="max-width: 345px; font-size: 0.89rem; line-height: 1.6; color: var(--shms-muted);">
+                    <p class="mb-3" style="max-width: 345px; font-size: 0.89rem; line-height: 1.6; color: rgba(252, 235, 231, 0.82);">
                         A thoughtfully managed student residence designed around comfortable living, supportive services and a welcoming community.
                     </p>
 
-                    <div class="small d-grid gap-1" style="color: var(--shms-heading);">
+                    <div class="small d-grid gap-2 shms-footer-contact" style="color: var(--shms-bg);">
                         <div>
-                            <i class="bi bi-telephone me-2" style="color: var(--shms-primary);"></i>
+                            <i class="bi bi-telephone me-2" style="color: var(--shms-champagne);"></i>
                             <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('hostel.contact.phone')) }}" class="shms-footer-contact-link">{{ config('hostel.contact.phone') }}</a>
-                            <span style="color: var(--shms-subtle);"> (Sample Desk)</span>
+                            <span style="color: rgba(252, 235, 231, 0.62);"> (Sample Desk)</span>
                         </div>
                         <div>
-                            <i class="bi bi-envelope me-2" style="color: var(--shms-primary);"></i>
+                            <i class="bi bi-envelope me-2" style="color: var(--shms-champagne);"></i>
                             <a href="mailto:{{ config('hostel.contact.email') }}" class="shms-footer-contact-link">{{ config('hostel.contact.email') }}</a>
                         </div>
                     </div>
@@ -267,10 +336,10 @@
                 </div>
 
                 {{-- Columns 2-4: Evenly Aligned Navigation Columns --}}
-                <div class="col-lg-7 offset-lg-1 pt-lg-1" data-shms-stagger-item>
+                <div class="col-lg-7 offset-lg-1 pt-lg-1 shms-footer-navzone" data-shms-stagger-item>
                     <div class="row g-4">
                         {{-- Column 2: Explore --}}
-                        <div class="col-6 col-sm-4">
+                        <div class="col-6 col-sm-4 shms-footer-navcol">
                             <h3 class="shms-footer-col-title">Explore</h3>
                             <ul class="shms-footer-nav">
                                 <li><a href="#about">About Residence</a></li>
@@ -284,7 +353,7 @@
                         </div>
 
                         {{-- Column 3: Information --}}
-                        <div class="col-6 col-sm-4">
+                        <div class="col-6 col-sm-4 shms-footer-navcol">
                             <h3 class="shms-footer-col-title">Information</h3>
                             <ul class="shms-footer-nav">
                                 <li><a href="#admission">Admission &amp; Fees</a></li>
@@ -298,7 +367,7 @@
                         </div>
 
                         {{-- Column 4: Support --}}
-                        <div class="col-12 col-sm-4">
+                        <div class="col-12 col-sm-4 shms-footer-navcol">
                             <h3 class="shms-footer-col-title">Support</h3>
                             <ul class="shms-footer-nav">
                                 <li>
@@ -333,7 +402,7 @@
     <div class="shms-footer-bottom">
         <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
             <div class="text-center text-lg-start">
-                &copy; {{ date('Y') }} <strong style="color: var(--shms-heading);">{{ config('hostel.name') }}</strong>
+                &copy; {{ date('Y') }} <strong style="color: var(--shms-champagne);">{{ config('hostel.name') }}</strong>
                 <span class="mx-1" aria-hidden="true">&middot;</span>
                 <span>Single Hostel Management System (SHMS)</span>
             </div>

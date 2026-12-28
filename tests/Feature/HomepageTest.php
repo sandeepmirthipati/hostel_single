@@ -109,7 +109,8 @@ class HomepageTest extends TestCase
         $this->assertStringContainsString('class="shms-timings-table mb-0"', $html);
         $this->assertStringContainsString('<th scope="col">From</th>', $html);
         $this->assertStringContainsString('<th scope="col">To</th>', $html);
-        $this->assertStringContainsString('To be confirmed', $html);
+        $this->assertStringContainsString('Tentative Time', $html);
+        $this->assertStringNotContainsString('To be confirmed', $html);
         $this->assertStringContainsString('shms-rules-compact-list', $html);
         $this->assertStringContainsString('id="shmsNavIndicator"', $html);
         $this->assertStringContainsString('/assets/images/hostel/hero/residence-lounge.jpg', $html);
