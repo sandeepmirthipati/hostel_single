@@ -343,4 +343,96 @@ class AuthTest extends TestCase
         $this->get(route('portal.hostel-admin.dashboard'))->assertRedirect(route('login'));
         $this->assertGuest();
     }
+
+    public function test_super_admin_password_change_flow_with_database_sessions_feedback_and_relogin(): void
+    {
+        config(['session.driver' => 'database']);
+
+        $superAdmin = User::factory()->create([
+            'name' => 'Super Admin',
+            'email' => 'super.pw@abchostel.example',
+            'password' => Hash::make('CurrentPass123'),
+            'role' => User::ROLE_SUPER_ADMIN,
+            'is_active' => true,
+        ]);
+
+        // Seed another active DB session belonging to the same user to verify logout-other-devices cleanup
+        DB::table('sessions')->insert([
+            'id' => 'other-device-session-id',
+            'user_id' => $superAdmin->id,
+            'ip_address' => '127.0.0.2',
+            'user_agent' => 'OtherDevice/1.0',
+            'payload' => base64_encode(serialize([])),
+            'last_activity' => time(),
+        ]);
+
+        $this->post('/login', [
+            'email' => $superAdmin->email,
+            'password' => 'CurrentPass123',
+        ])->assertRedirect(route('portal.super-admin.dashboard'));
+
+        $this->get(route('password.change'))->assertStatus(200);
+        $preChangeSessionId = session()->getId();
+
+        // 1. Incorrect current password renders inline validation error and preserves stored password
+        $wrongCurrent = $this->followingRedirects()->from(route('password.change'))->put(route('password.change.update'), [
+            'current_password' => 'WrongPass999',
+            'password' => 'NewSecurePass456',
+            'password_confirmation' => 'NewSecurePass456',
+        ]);
+        $wrongCurrent->assertStatus(200)
+            ->assertSee('Your current password does not match our records.');
+        $this->assertTrue(Hash::check('CurrentPass123', $superAdmin->fresh()->password));
+
+        // 2. Mismatched password confirmation renders inline validation error and preserves stored password
+        $mismatch = $this->followingRedirects()->from(route('password.change'))->put(route('password.change.update'), [
+            'current_password' => 'CurrentPass123',
+            'password' => 'NewSecurePass456',
+            'password_confirmation' => 'MismatchPass789',
+        ]);
+        $mismatch->assertStatus(200)
+            ->assertSee('The new password confirmation does not match.');
+        $this->assertTrue(Hash::check('CurrentPass123', $superAdmin->fresh()->password));
+
+        // 3. Valid change updates DB password, cleans up old/other DB sessions, stays signed in, and renders visible success banner
+        $updateResponse = $this->from(route('password.change'))->put(route('password.change.update'), [
+            'current_password' => 'CurrentPass123',
+            'password' => 'NewSecurePass456',
+            'password_confirmation' => 'NewSecurePass456',
+        ]);
+        $updateResponse->assertRedirect(route('password.change'))
+            ->assertSessionHas('status');
+
+        $regeneratedSessionId = session()->getId();
+        $this->assertNotSame($preChangeSessionId, $regeneratedSessionId);
+        $this->assertDatabaseMissing('sessions', ['id' => 'other-device-session-id']);
+        $this->assertDatabaseMissing('sessions', ['id' => $preChangeSessionId]);
+        $this->assertSame(1, DB::table('sessions')->where('user_id', $superAdmin->id)->count());
+
+        $redirectedView = $this->get(route('password.change'));
+        $redirectedView->assertStatus(200)
+            ->assertSee('Your password has been updated and other active sessions have been signed out.');
+
+        $this->assertAuthenticatedAs($superAdmin);
+        $this->assertTrue(Hash::check('NewSecurePass456', $superAdmin->fresh()->password));
+
+        // 4. Subsequent authenticated navigation succeeds without AuthenticateSession false-logout
+        $this->get(route('portal.super-admin.dashboard'))->assertStatus(200);
+
+        // 5. Logout, confirm old password fails, and confirm new password logs in cleanly
+        $this->post('/logout')->assertRedirect(route('home'));
+        $this->assertGuest();
+
+        $this->postJson('/login', [
+            'email' => $superAdmin->email,
+            'password' => 'CurrentPass123',
+        ])->assertStatus(422);
+        $this->assertGuest();
+
+        $this->post('/login', [
+            'email' => $superAdmin->email,
+            'password' => 'NewSecurePass456',
+        ])->assertRedirect(route('portal.super-admin.dashboard'));
+        $this->assertAuthenticatedAs($superAdmin);
+    }
 }

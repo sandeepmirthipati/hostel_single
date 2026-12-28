@@ -1,3 +1,13 @@
+@props(['appSettings' => null])
+@php
+    $publicAppSettings = is_array($appSettings)
+        ? $appSettings
+        : app(\App\Services\ApplicationSettingsService::class)->all();
+    $admissionOpen = (bool) ($publicAppSettings['admission_enquiry_enabled'] ?? true);
+    $ribbonEnabled = (bool) ($publicAppSettings['public_top_ribbon_enabled'] ?? true);
+    $ribbonText = (string) ($publicAppSettings['public_top_ribbon_text'] ?? 'Boutique Student Residence & Hospitality');
+    $galleryEnabled = (bool) ($publicAppSettings['public_gallery_enabled'] ?? true);
+@endphp
 <style>
     /* =====================================================================
        SECTION 1: BURGUNDY & BLUSH LUXURY FLOATING NAVBAR
@@ -341,11 +351,12 @@
 </style>
 
 {{-- Subtle Luxury Utility Ribbon --}}
+@if($ribbonEnabled)
 <div class="shms-ribbon d-none d-lg-block">
     <div class="container py-2 d-flex justify-content-between align-items-center">
         <div>
             <span class="shms-ribbon-dot" aria-hidden="true"></span>
-            <span>Admissions Open &middot; Boutique Student Residence &amp; Hospitality</span>
+            <span>{{ $admissionOpen ? 'Admissions Open' : 'Admissions Closed' }} &middot; {{ $ribbonText }}</span>
         </div>
         <div class="d-flex align-items-center gap-4 font-mono-tabular" style="font-size: 0.74rem;">
             <span>Gate Hours 5:30 AM &ndash; 9:30 PM</span>
@@ -353,6 +364,7 @@
         </div>
     </div>
 </div>
+@endif
 
 {{-- Floating Sticky White Navbar --}}
 <header id="shmsHeader" class="shms-header">
@@ -420,12 +432,14 @@
                             <span class="shms-nav-label">Admission</span>
                         </a>
                     </li>
+                    @if($galleryEnabled)
                     <li class="shms-nav-item">
                         <a class="shms-nav-link" href="#gallery" data-nav-section="gallery">
                             <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-images"></i></span>
                             <span class="shms-nav-label">Gallery</span>
                         </a>
                     </li>
+                    @endif
                     <li class="shms-nav-item">
                         <a class="shms-nav-link" href="#contact" data-nav-section="contact">
                             <span class="shms-nav-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
@@ -497,7 +511,7 @@
         <div>
             <div class="mb-3 p-2 rounded-2 small" style="background: var(--shms-white); border: 1px solid var(--shms-border);">
                 <span class="shms-ribbon-dot"></span>
-                <span class="fw-bold" style="color: var(--shms-primary);">Admissions Open</span>
+                <span class="fw-bold" style="color: var(--shms-primary);">{{ $admissionOpen ? 'Admissions Open' : 'Admissions Closed' }}</span>
                 <span class="d-block mt-1 font-mono-tabular" style="font-size: 0.72rem; color: var(--shms-muted);">Gate Hours: 5:30 AM &ndash; 9:30 PM</span>
             </div>
 
@@ -509,7 +523,9 @@
                 <a class="shms-drawer-link" href="#services" data-mobile-nav="services"><span>Residence Services</span><i class="bi bi-arrow-up-right small"></i></a>
                 <a class="shms-drawer-link" href="#dining" data-mobile-nav="dining"><span>Dining &amp; Food Menu</span><i class="bi bi-arrow-up-right small"></i></a>
                 <a class="shms-drawer-link" href="#admission" data-mobile-nav="admission"><span>Admission &amp; Enquiry</span><i class="bi bi-arrow-up-right small"></i></a>
-                <a class="shms-drawer-link" href="#gallery" data-mobile-nav="gallery"><span>Photo Gallery</span><i class="bi bi-arrow-up-right small"></i></a>
+                @if($galleryEnabled)
+                    <a class="shms-drawer-link" href="#gallery" data-mobile-nav="gallery"><span>Photo Gallery</span><i class="bi bi-arrow-up-right small"></i></a>
+                @endif
                 <a class="shms-drawer-link" href="#contact" data-mobile-nav="contact"><span>Contact &amp; Map</span><i class="bi bi-arrow-up-right small"></i></a>
             </nav>
         </div>

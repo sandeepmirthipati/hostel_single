@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ApplicationSettingsService;
 use App\Services\VisitorTracker;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -17,10 +19,11 @@ class HomeController extends Controller
      * Note: Actual live records will be retrieved from MySQL once the
      * administration and inventory modules are implemented in later phases.
      */
-    public function index(Request $request, VisitorTracker $visitorTracker): View
+    public function index(Request $request, VisitorTracker $visitorTracker, ApplicationSettingsService $settings): View
     {
         $cfg = config('hostel');
-        $visitorStats = $visitorTracker->recordHomepageVisit($request);
+        $appSettings = $settings->all();
+        $visitorStats = $visitorTracker->recordHomepageVisit($request, (bool) $appSettings['public_visitor_tracking_enabled']);
 
         $hostelProfile = [
             'name' => $cfg['name'],
@@ -836,15 +839,28 @@ class HomeController extends Controller
             'staffMembers',
             'announcements',
             'faqs',
-            'galleryItems'
+            'galleryItems',
+            'appSettings'
         ));
     }
 
     /**
      * Validate and process public admission enquiry form submissions.
      */
-    public function submitEnquiry(Request $request): RedirectResponse
+    public function submitEnquiry(Request $request, ApplicationSettingsService $appSettings): RedirectResponse|JsonResponse
     {
+        if (!$appSettings->isAdmissionEnquiryEnabled()) {
+            $closedMessage = $appSettings->admissionClosedMessage();
+
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $closedMessage], 403);
+            }
+
+            return redirect()
+                ->to(route('home') . '#admission')
+                ->withErrors(['intake' => $closedMessage], 'admission');
+        }
+
         $validator = Validator::make($request->all(), [
             'student_name' => ['required', 'string', 'min:2', 'max:100'],
             'mobile_number' => ['required', 'string', 'regex:/^[0-9+\-\s()]{10,15}$/'],
@@ -875,15 +891,16 @@ class HomeController extends Controller
         $validated = $validator->validated();
         $referenceId = 'ENQ-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
 
-        Log::info('SHMS Public Admission Enquiry Received', [
-            'reference_id' => $referenceId,
-            'student_name' => $validated['student_name'],
-            'mobile_number' => $validated['mobile_number'],
-            'email' => $validated['email'],
-            'course_occupation' => $validated['course_occupation'],
-            'preferred_room_type' => $validated['preferred_room_type'],
-            'expected_joining_date' => $validated['expected_joining_date'],
-        ]);
+        if ($appSettings->isEnquiryAlertEnabled()) {
+            Log::info('SHMS Public Admission Enquiry Received', [
+                'reference_id' => $referenceId,
+                'preferred_room_type' => $validated['preferred_room_type'],
+                'expected_joining_date' => $validated['expected_joining_date'],
+                'has_message' => trim((string) ($validated['message'] ?? '')) !== '',
+                'alert_channel' => 'log_only',
+                'custom_recipient_configured' => $appSettings->hasCustomEnquiryRecipient(),
+            ]);
+        }
 
         return redirect()
             ->to(route('home') . '#admission')
@@ -898,8 +915,20 @@ class HomeController extends Controller
     /**
      * Validate and process general contact enquiry submissions (distinct from Admission).
      */
-    public function submitContact(Request $request): RedirectResponse
+    public function submitContact(Request $request, ApplicationSettingsService $appSettings): RedirectResponse|JsonResponse
     {
+        if (!$appSettings->isContactEnquiryEnabled()) {
+            $closedMessage = 'Online general contact submissions are currently paused. Please reach the hostel office by phone or email during working hours.';
+
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $closedMessage], 403);
+            }
+
+            return redirect()
+                ->to(route('home') . '#contact')
+                ->withErrors(['intake' => $closedMessage], 'contact');
+        }
+
         $validator = Validator::make($request->all(), [
             'contact_name' => ['required', 'string', 'min:2', 'max:100'],
             'contact_email_or_phone' => ['required', 'string', 'min:5', 'max:120'],
@@ -922,12 +951,14 @@ class HomeController extends Controller
         $validated = $validator->validated();
         $referenceId = 'MSG-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
 
-        Log::info('SHMS General Contact Enquiry Received', [
-            'reference_id' => $referenceId,
-            'contact_name' => $validated['contact_name'],
-            'contact_email_or_phone' => $validated['contact_email_or_phone'],
-            'contact_subject' => $validated['contact_subject'],
-        ]);
+        if ($appSettings->isEnquiryAlertEnabled()) {
+            Log::info('SHMS General Contact Enquiry Received', [
+                'reference_id' => $referenceId,
+                'contact_subject' => $validated['contact_subject'],
+                'alert_channel' => 'log_only',
+                'custom_recipient_configured' => $appSettings->hasCustomEnquiryRecipient(),
+            ]);
+        }
 
         return redirect()
             ->to(route('home') . '#contact')

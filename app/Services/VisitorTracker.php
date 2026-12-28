@@ -19,12 +19,12 @@ class VisitorTracker
      *
      * @return array{available: bool, count: int|null, label: string, description: string}
      */
-    public function recordHomepageVisit(Request $request): array
+    public function recordHomepageVisit(Request $request, bool $trackingEnabled = true): array
     {
         try {
             $today = now()->toDateString();
 
-            if ($this->shouldTrackRequest($request, $today)) {
+            if ($trackingEnabled && $this->shouldTrackRequest($request, $today)) {
                 $visitorHash = $this->anonymousVisitorHash($request, $today);
                 $now = now();
 

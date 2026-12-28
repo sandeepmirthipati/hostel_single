@@ -213,14 +213,24 @@
     </div>
 </section>
 
+@php
+    $partialAppSettings = isset($appSettings) && is_array($appSettings)
+        ? $appSettings
+        : app(\App\Services\ApplicationSettingsService::class)->all();
+    $noticesEnabled = (bool) ($partialAppSettings['public_announcements_enabled'] ?? true);
+    $noticesAutoscroll = (bool) ($partialAppSettings['public_announcements_autoscroll'] ?? true);
+    $faqEnabled = (bool) ($partialAppSettings['public_faq_enabled'] ?? true);
+@endphp
+
 {{-- =====================================================================
      SECTION 12: ANNOUNCEMENTS & NOTICES (HORIZONTAL TICKER + STATIC FALLBACK)
 ===================================================================== --}}
+@if($noticesEnabled)
 <section
     id="announcements"
     class="shms-sec shms-sec--blush"
     aria-labelledby="announcementsHeading"
-    x-data="{ paused: false }">
+    x-data="{ paused: {{ $noticesAutoscroll ? 'false' : 'true' }} }">
     <div class="container">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4" data-shms-reveal>
             <div>
@@ -289,18 +299,18 @@
         </div>
     </div>
 </section>
+@endif
 
 {{-- =====================================================================
-     SECTION 13: LEADERSHIP & FREQUENTLY ASKED QUESTIONS
+     SECTION 13A: HOSTEL LEADERSHIP (MANAGEMENT & SUPERVISION)
 ===================================================================== --}}
-<section id="faq" class="shms-sec shms-sec--ivory" aria-labelledby="faqHeading">
+<section id="leadership" class="shms-sec shms-sec--ivory {{ $faqEnabled ? 'pb-0' : '' }}" aria-labelledby="leadershipHeading">
     <div class="container">
-        {{-- Compact Staff Leadership Band --}}
-        <div class="mb-5" data-shms-reveal>
+        <div class="{{ $faqEnabled ? 'mb-4' : '' }}" data-shms-reveal>
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
                 <div>
                     <div class="shms-kicker">Management &amp; Supervision</div>
-                    <h2 class="shms-heading-lg mb-1">Hostel Leadership</h2>
+                    <h2 id="leadershipHeading" class="shms-heading-lg mb-1">Hostel Leadership</h2>
                 </div>
                 <span class="small" style="color: var(--shms-muted);">Approved public designations &amp; sample desk contacts</span>
             </div>
@@ -325,9 +335,16 @@
                 @endforeach
             </div>
         </div>
+    </div>
+</section>
 
-        {{-- Polished Editorial FAQ Accordion --}}
-        <div class="row g-4 g-lg-5 pt-3">
+{{-- =====================================================================
+     SECTION 13B: FREQUENTLY ASKED QUESTIONS
+===================================================================== --}}
+@if($faqEnabled)
+<section id="faq" class="shms-sec shms-sec--ivory pt-4" aria-labelledby="faqHeading">
+    <div class="container">
+        <div class="row g-4 g-lg-5 pt-2">
             <div class="col-lg-4" data-shms-reveal>
                 <div class="shms-kicker">Resident Guidance</div>
                 <h2 id="faqHeading" class="shms-heading-lg mb-3">Frequently Asked Questions</h2>
@@ -380,3 +397,4 @@
         </div>
     </div>
 </section>
+@endif

@@ -15,3 +15,14 @@ database/*.sqlite
 database/*.sqlite-journal
 .phpunit.result.cache
 tests
+*.sql
+*.sql.gz
+*.dump
+*.log
+*.pem
+*.key
+*.crt
+auth.json
+.vscode
+.idea
+*.docx

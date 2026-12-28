@@ -1,4 +1,9 @@
-@props(['socialLinks' => [], 'visitorStats' => null])
+@props(['socialLinks' => [], 'visitorStats' => null, 'appSettings' => null])
+@php
+    $publicAppSettings = is_array($appSettings)
+        ? $appSettings
+        : app(\App\Services\ApplicationSettingsService::class)->all();
+@endphp
 
 <style>
     /* =====================================================================
@@ -272,7 +277,9 @@
                                 <li><a href="#facilities">Facilities</a></li>
                                 <li><a href="#rooms">Room Categories</a></li>
                                 <li><a href="#services">Services</a></li>
-                                <li><a href="#gallery">Gallery</a></li>
+                                @if($publicAppSettings['public_gallery_enabled'] ?? true)
+                                    <li><a href="#gallery">Gallery</a></li>
+                                @endif
                             </ul>
                         </div>
 
@@ -283,7 +290,9 @@
                                 <li><a href="#admission">Admission &amp; Fees</a></li>
                                 <li><a href="#dining">Dining</a></li>
                                 <li><a href="#policies">Timings &amp; Rules</a></li>
-                                <li><a href="#faq">Resident FAQ</a></li>
+                                @if($publicAppSettings['public_faq_enabled'] ?? true)
+                                    <li><a href="#faq">Resident FAQ</a></li>
+                                @endif
                                 <li><a href="#contact">Contact &amp; Location</a></li>
                             </ul>
                         </div>
@@ -329,24 +338,26 @@
                 <span>Single Hostel Management System (SHMS)</span>
             </div>
 
-            <div
-                class="shms-visitor-pill"
-                id="shmsFooterVisitorBadge"
-                title="{{ $visitorDescription }}"
-                aria-label="{{ $visitorAvailable ? ($visitorLabel . ': ' . number_format($visitorCount)) : ($visitorLabel . ': Temporarily unavailable') }}">
-                <span class="shms-visitor-icon" aria-hidden="true">
-                    <i class="bi bi-people-fill"></i>
-                </span>
-                <span class="shms-visitor-label">{{ $visitorLabel }}:</span>
-                @if($visitorAvailable)
-                    <span
-                        id="shmsFooterVisitorCount"
-                        class="shms-visitor-num font-mono-tabular"
-                        data-visitor-target="{{ $visitorCount }}">{{ number_format($visitorCount) }}</span>
-                @else
-                    <span id="shmsFooterVisitorCount" class="shms-visitor-unavailable">Unavailable</span>
-                @endif
-            </div>
+            @if($publicAppSettings['public_visitor_counter_enabled'] ?? true)
+                <div
+                    class="shms-visitor-pill"
+                    id="shmsFooterVisitorBadge"
+                    title="{{ $visitorDescription }}"
+                    aria-label="{{ $visitorAvailable ? ($visitorLabel . ': ' . number_format($visitorCount)) : ($visitorLabel . ': Temporarily unavailable') }}">
+                    <span class="shms-visitor-icon" aria-hidden="true">
+                        <i class="bi bi-people-fill"></i>
+                    </span>
+                    <span class="shms-visitor-label">{{ $visitorLabel }}:</span>
+                    @if($visitorAvailable)
+                        <span
+                            id="shmsFooterVisitorCount"
+                            class="shms-visitor-num font-mono-tabular"
+                            data-visitor-target="{{ $visitorCount }}">{{ number_format($visitorCount) }}</span>
+                    @else
+                        <span id="shmsFooterVisitorCount" class="shms-visitor-unavailable">Unavailable</span>
+                    @endif
+                </div>
+            @endif
 
             <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 shms-footer-legal">
                 <button type="button" data-bs-toggle="modal" data-bs-target="#privacyPolicyModal">Privacy Policy</button>

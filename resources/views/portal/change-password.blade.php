@@ -63,6 +63,9 @@
                             <i class="bi" :class="showCurrent ? 'bi-eye-slash' : 'bi-eye'"></i>
                         </button>
                     </div>
+                    @error('current_password')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="mb-3">
@@ -73,7 +76,7 @@
                             :type="showNew ? 'text' : 'password'"
                             name="password"
                             class="form-control @error('password') is-invalid @enderror"
-                            minlength="8"
+                            minlength="{{ app(\App\Services\SystemConfigurationService::class)->passwordMinLength() }}"
                             required
                             autocomplete="new-password">
                         <button
@@ -84,20 +87,27 @@
                             <i class="bi" :class="showNew ? 'bi-eye-slash' : 'bi-eye'"></i>
                         </button>
                     </div>
+                    @error('password')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
                     <div class="form-text small" style="color: var(--shms-subtle);">
-                        Minimum 8 characters with letters and numbers; must differ from your current password.
+                        {{ app(\App\Services\SystemConfigurationService::class)->passwordPolicyHint() }} Must differ from your current password.
                     </div>
                 </div>
 
                 <div class="mb-4">
                     <label for="new_password_confirmation" class="form-label small fw-bold" style="color: var(--shms-heading);">Confirm New Password</label>
+                    @php
+                        $confirmInvalid = $errors->has('password_confirmation')
+                            || ($errors->has('password') && str_contains(strtolower($errors->first('password')), 'confirmation'));
+                    @endphp
                     <div class="input-group">
                         <input
                             id="new_password_confirmation"
                             :type="showConfirm ? 'text' : 'password'"
                             name="password_confirmation"
-                            class="form-control"
-                            minlength="8"
+                            class="form-control {{ $confirmInvalid ? 'is-invalid' : '' }}"
+                            minlength="{{ app(\App\Services\SystemConfigurationService::class)->passwordMinLength() }}"
                             required
                             autocomplete="new-password">
                         <button
@@ -108,6 +118,9 @@
                             <i class="bi" :class="showConfirm ? 'bi-eye-slash' : 'bi-eye'"></i>
                         </button>
                     </div>
+                    @error('password_confirmation')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="d-grid gap-2">

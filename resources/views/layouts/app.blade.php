@@ -15,10 +15,40 @@
     @stack('styles')
 </head>
 <body>
+    @php
+        $publicAppSettings = isset($appSettings) && is_array($appSettings)
+            ? $appSettings
+            : app(\App\Services\ApplicationSettingsService::class)->all();
+        $showPublicBanner = !empty($publicAppSettings['public_banner_enabled'])
+            && (trim((string) ($publicAppSettings['public_banner_title'] ?? '')) !== ''
+                || trim((string) ($publicAppSettings['public_banner_message'] ?? '')) !== '');
+        $bannerTone = (string) ($publicAppSettings['public_banner_style'] ?? 'info');
+        $bannerStyleAttr = match ($bannerTone) {
+            'highlight' => 'background-color: #FDF9EE; border-bottom: 1.5px solid var(--shms-champagne); color: var(--shms-heading);',
+            'warning' => 'background-color: #FDF2F4; border-bottom: 1.5px solid var(--shms-primary); color: var(--shms-heading);',
+            default => 'background-color: var(--shms-blush); border-bottom: 1.5px solid var(--shms-champagne); color: var(--shms-heading);',
+        };
+    @endphp
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     {{-- Section 1: Floating Luxury Header & Navigation --}}
-    <x-header />
+    <x-header :app-settings="$publicAppSettings" />
+
+    @if($showPublicBanner)
+        <section id="shmsPublicNoticeBanner" aria-label="Official Residence Notice" style="{{ $bannerStyleAttr }}">
+            <div class="container py-2">
+                <div class="d-flex flex-wrap align-items-center gap-2 small">
+                    <span class="badge font-mono-tabular" style="background-color: var(--shms-primary); color: var(--shms-white);">
+                        <i class="bi bi-megaphone-fill me-1" aria-hidden="true"></i>Notice
+                    </span>
+                    @if(trim((string) ($publicAppSettings['public_banner_title'] ?? '')) !== '')
+                        <strong style="color: var(--shms-heading);">{{ $publicAppSettings['public_banner_title'] }}:</strong>
+                    @endif
+                    <span style="color: var(--shms-muted);">{{ $publicAppSettings['public_banner_message'] }}</span>
+                </div>
+            </div>
+        </section>
+    @endif
 
     {{-- Main Page Content --}}
     <main id="main-content">
@@ -26,7 +56,7 @@
     </main>
 
     {{-- Section 15: Separate Warm-Ivory Luxury Footer --}}
-    <x-footer :social-links="$socialLinks ?? []" :visitor-stats="$visitorStats ?? null" />
+    <x-footer :social-links="$socialLinks ?? []" :visitor-stats="$visitorStats ?? null" :app-settings="$publicAppSettings" />
 
     {{-- Floating Scroll-to-Top Control (Burgundy + Champagne Ring) --}}
     <button
@@ -264,10 +294,16 @@
                 { title: 'Residence Services', subtitle: 'Supervised campus living, power backup, RO water & housekeeping', href: '#services' },
                 { title: 'Weekly Food Menu (Veg & Non-Veg)', subtitle: 'Monday to Sunday breakfast, lunch, snacks & dinner', href: '#dining' },
                 { title: 'Admission & Online Enquiry', subtitle: 'Admission steps, fee heads, documents & application form', href: '#admission' },
+                @if($publicAppSettings['public_gallery_enabled'] ?? true)
                 { title: 'Editorial Photo Gallery', subtitle: 'Residence interiors, rooms & study spaces in full-screen lightbox', href: '#gallery' },
+                @endif
                 { title: 'Timings & Hostel Rules', subtitle: 'Gate hours (5:30 AM – 9:30 PM), quiet study & visitor policies', href: '#policies' },
+                @if($publicAppSettings['public_announcements_enabled'] ?? true)
                 { title: 'Announcements & Notices', subtitle: 'Latest sample hostel circulars & intake updates', href: '#announcements' },
+                @endif
+                @if($publicAppSettings['public_faq_enabled'] ?? true)
                 { title: 'Frequently Asked Questions', subtitle: 'Documents, fee payments, dining & leave approvals', href: '#faq' },
+                @endif
                 { title: 'Contact & Campus Map', subtitle: 'Admissions desk phone, email & campus location map', href: '#contact' },
             ];
             return {

@@ -10,7 +10,7 @@
             </div>
             <h1 class="font-editorial fs-2 mb-1" style="color: var(--shms-heading);">Create a New Password</h1>
             <p class="small mb-0" style="color: var(--shms-muted);">
-                Set a strong password containing at least 8 characters with letters and numbers.
+                Set a strong password. {{ app(\App\Services\SystemConfigurationService::class)->passwordPolicyHint() }}
             </p>
         </div>
 
@@ -46,7 +46,7 @@
                             :type="showPassword ? 'text' : 'password'"
                             name="password"
                             class="form-control @error('password') is-invalid @enderror"
-                            minlength="8"
+                            minlength="{{ app(\App\Services\SystemConfigurationService::class)->passwordMinLength() }}"
                             required
                             autocomplete="new-password">
                         <button
@@ -67,7 +67,7 @@
                             :type="showConfirm ? 'text' : 'password'"
                             name="password_confirmation"
                             class="form-control"
-                            minlength="8"
+                            minlength="{{ app(\App\Services\SystemConfigurationService::class)->passwordMinLength() }}"
                             required
                             autocomplete="new-password">
                         <button

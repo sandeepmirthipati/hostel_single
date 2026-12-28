@@ -1532,6 +1532,11 @@
 @endPush
 
 @section('content')
+@php
+    $publicAppSettings = isset($appSettings) && is_array($appSettings)
+        ? $appSettings
+        : app(\App\Services\ApplicationSettingsService::class)->all();
+@endphp
 
 {{-- =====================================================================
      SECTION 2: CINEMATIC ARCHITECTURAL OPENING HERO (86vh, ZERO 3D)
@@ -1663,6 +1668,7 @@
 {{-- =====================================================================
      SECTION 4: RESIDENCE METRICS (ANIMATED ONCE, NO DUPLICATES)
 ===================================================================== --}}
+@if($publicAppSettings['public_statistics_enabled'] ?? true)
 <section id="statistics" class="shms-stats-sec" aria-labelledby="statsHeading">
     <div class="container">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4" data-shms-reveal>
@@ -1690,6 +1696,7 @@
         </div>
     </div>
 </section>
+@endif
 
 {{-- SECTION 5: FACILITIES INTERACTIVE VISUAL EXPLORER --}}
 @include('home.partials.facilities-cinematic')
@@ -1708,7 +1715,7 @@
         <div class="row g-4 g-lg-5 align-items-start">
             {{-- Left: Admission Overview, Process, Fees & Documents --}}
             <div class="col-lg-5" data-shms-reveal>
-                <div class="shms-kicker">Admissions Open</div>
+                <div class="shms-kicker">{{ ($publicAppSettings['admission_enquiry_enabled'] ?? true) ? 'Admissions Open' : 'Admissions Status' }}</div>
                 <h2 id="admissionHeading" class="shms-heading-lg mb-3">Admission &amp; Enquiry</h2>
                 <p class="shms-lead shms-justify mb-4">
                     Begin your stay with a straightforward six-step admission process, clear fee components, and transparent documentation verification at the hostel administration desk.
@@ -1743,8 +1750,9 @@
                 </div>
             </div>
 
-            {{-- Right: Primary Admission Enquiry Form (Preserves CSRF & Validation) --}}
+            {{-- Right: Primary Admission Enquiry Form (Preserves CSRF & Validation, or Paused Notice when disabled) --}}
             <div class="col-lg-7" data-shms-reveal>
+                @if($publicAppSettings['admission_enquiry_enabled'] ?? true)
                 <div
                     class="shms-form-card"
                     x-data="shmsEnquiryForm({
@@ -1948,13 +1956,53 @@
                         </div>
                     </form>
                 </div>
+                @else
+                <div class="shms-form-card" aria-label="Online Admission Enquiries Paused">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h3 class="font-editorial h3 mb-1" style="color: var(--shms-heading);">Online Admission Enquiries Paused</h3>
+                            <p class="small mb-0" style="color: var(--shms-muted);">
+                                Direct hostel office guidance remains available during working hours.
+                            </p>
+                        </div>
+                        <span class="badge font-mono-tabular px-2.5 py-1.5" style="font-size: 0.7rem; background: var(--shms-blush); border: 1px solid var(--shms-champagne); color: var(--shms-primary);">
+                            <i class="bi bi-pause-circle me-1"></i>Intake Paused
+                        </span>
+                    </div>
+
+                    @if($errors->admission->any())
+                        <div class="alert alert-danger mb-3" role="alert">
+                            <ul class="mb-0 small ps-3">
+                                @foreach($errors->admission->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <div class="p-3 rounded-2 mb-3 small" style="background-color: var(--shms-bg); border: 1px solid var(--shms-border); border-left: 3px solid var(--shms-primary); color: var(--shms-heading);">
+                        {{ $publicAppSettings['admission_closed_message'] }}
+                    </div>
+
+                    <div class="small mb-3" style="color: var(--shms-muted);">
+                        <strong style="color: var(--shms-heading);">Office Hours:</strong> {{ $hostelProfile['office_hours'] }}
+                    </div>
+
+                    <a href="#contact" class="btn btn-shms-burgundy btn-sm">
+                        <span>Contact Hostel Office</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                @endif
             </div>
         </div>
     </div>
 </section>
 
 {{-- SECTION 10: EDITORIAL PHOTOGRAPHY GALLERY + BRIGHT LIGHTBOX --}}
-@include('home.partials.gallery')
+@if($publicAppSettings['public_gallery_enabled'] ?? true)
+    @include('home.partials.gallery')
+@endif
 
 {{-- SECTIONS 11, 12, 13: POLICIES & RULES, HORIZONTAL NOTICES, LEADERSHIP & FAQ --}}
 @include('home.partials.policies-notices-faq')

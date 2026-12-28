@@ -21,6 +21,7 @@ WORKDIR /var/www/html
 
 # Install system dependencies, Nginx, and PHP extensions (PostgreSQL + SQLite + Laravel 12)
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     nginx \
     gettext-base \
     git \

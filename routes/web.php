@@ -4,7 +4,13 @@ use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Portal\ApplicationSettingsController;
+use App\Http\Controllers\Portal\AuditLogController;
+use App\Http\Controllers\Portal\HostelAdminManagementController;
 use App\Http\Controllers\Portal\PortalDashboardController;
+use App\Http\Controllers\Portal\SuperAdminDashboardController;
+use App\Http\Controllers\Portal\SystemConfigurationController;
+use App\Http\Controllers\Portal\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,8 +20,12 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::post('/admission-enquiry', [HomeController::class, 'submitEnquiry'])->name('enquiry.store');
-Route::post('/contact-enquiry', [HomeController::class, 'submitContact'])->name('contact.store');
+Route::post('/admission-enquiry', [HomeController::class, 'submitEnquiry'])
+    ->middleware('throttle:10,1')
+    ->name('enquiry.store');
+Route::post('/contact-enquiry', [HomeController::class, 'submitContact'])
+    ->middleware('throttle:10,1')
+    ->name('contact.store');
 
 Route::get('/student-login', function () {
     return redirect()->route('home')->with('portal_notice', true);
@@ -50,9 +60,31 @@ Route::middleware('guest')->group(function (): void {
 | as server-verified role landing placeholders with no-cache protection.
 */
 Route::middleware(['auth', 'no.cache'])->group(function (): void {
-    Route::get('/portal/super-admin', [PortalDashboardController::class, 'show'])
+    Route::prefix('portal/super-admin')
         ->middleware('role:super_admin')
-        ->name('portal.super-admin.dashboard');
+        ->name('portal.super-admin.')
+        ->group(function (): void {
+            Route::get('/', [SuperAdminDashboardController::class, 'index'])->name('dashboard');
+            Route::get('/hostel-admins', [HostelAdminManagementController::class, 'index'])->name('hostel-admins');
+            Route::get('/hostel-admins/create', [HostelAdminManagementController::class, 'create'])->name('hostel-admins.create');
+            Route::post('/hostel-admins', [HostelAdminManagementController::class, 'store'])->name('hostel-admins.store');
+            Route::get('/hostel-admins/{hostelAdmin}/edit', [HostelAdminManagementController::class, 'edit'])->name('hostel-admins.edit');
+            Route::put('/hostel-admins/{hostelAdmin}', [HostelAdminManagementController::class, 'update'])->name('hostel-admins.update');
+            Route::patch('/hostel-admins/{hostelAdmin}/status', [HostelAdminManagementController::class, 'toggleStatus'])->name('hostel-admins.toggle-status');
+            Route::get('/users', [UserManagementController::class, 'index'])->name('users');
+            Route::get('/users/{targetUser}', [UserManagementController::class, 'show'])->whereNumber('targetUser')->name('users.show');
+            Route::patch('/users/{targetUser}/status', [UserManagementController::class, 'toggleStatus'])->whereNumber('targetUser')->name('users.toggle-status');
+            Route::get('/system-configuration', [SystemConfigurationController::class, 'index'])->name('system-configuration');
+            Route::put('/system-configuration', [SystemConfigurationController::class, 'update'])->name('system-configuration.update');
+            Route::post('/system-configuration/reset', [SystemConfigurationController::class, 'reset'])->name('system-configuration.reset');
+            Route::get('/application-settings', [ApplicationSettingsController::class, 'index'])->name('application-settings');
+            Route::put('/application-settings', [ApplicationSettingsController::class, 'update'])->name('application-settings.update');
+            Route::post('/application-settings/reset', [ApplicationSettingsController::class, 'reset'])->name('application-settings.reset');
+            Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs');
+            Route::get('/audit-logs/{auditLog}', [AuditLogController::class, 'show'])->whereNumber('auditLog')->name('audit-logs.show');
+            Route::get('/backups', [SuperAdminDashboardController::class, 'backups'])->name('backups');
+            Route::get('/profile', [SuperAdminDashboardController::class, 'profile'])->name('profile');
+        });
 
     Route::get('/portal/hostel-admin', [PortalDashboardController::class, 'show'])
         ->middleware('role:hostel_admin')

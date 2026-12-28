@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Models\User;
+use Illuminate\Auth\SessionGuard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ChangePasswordController extends Controller
@@ -40,24 +42,31 @@ class ChangePasswordController extends Controller
 
         $currentSessionId = $request->session()->getId();
 
-        $user->forceFill([
-            'password' => Hash::make($validated['password']),
-            'remember_token' => \Illuminate\Support\Str::random(60),
-        ])->save();
+        DB::transaction(function () use ($user, $validated, $currentSessionId): void {
+            $user->forceFill([
+                'password' => Hash::make($validated['password']),
+                'remember_token' => Str::random(60),
+            ])->save();
 
-        // Force-rehash with the new password to rotate password_hash_web cleanly
-        // and trigger Laravel's OtherDeviceLogout / AuthenticateSession invalidation.
-        Auth::logoutOtherDevices($validated['password']);
-        $request->session()->put('password_hash_' . Auth::getDefaultDriver(), $user->fresh()->getAuthPassword());
+            // Rotate password hash for recaller/OtherDeviceLogout and invalidate other devices.
+            Auth::logoutOtherDevices($validated['password']);
 
-        if (config('session.driver') === 'database') {
-            DB::table(config('session.table', 'sessions'))
-                ->where('user_id', $user->id)
-                ->where('id', '!=', $currentSessionId)
-                ->delete();
-        }
+            if (config('session.driver') === 'database') {
+                DB::table(config('session.table', 'sessions'))
+                    ->where('user_id', $user->id)
+                    ->where('id', '!=', $currentSessionId)
+                    ->delete();
+            }
+        });
 
-        $request->session()->regenerate();
+        $guard = Auth::guard();
+        $updatedAuthPassword = (string) $user->fresh()->getAuthPassword();
+        $sessionPasswordHash = $guard instanceof SessionGuard
+            ? $guard->hashPasswordForCookie($updatedAuthPassword)
+            : $updatedAuthPassword;
+
+        $request->session()->put('password_hash_' . Auth::getDefaultDriver(), $sessionPasswordHash);
+        $request->session()->regenerate(true);
         $request->session()->regenerateToken();
 
         Log::info('SHMS user changed account password', [

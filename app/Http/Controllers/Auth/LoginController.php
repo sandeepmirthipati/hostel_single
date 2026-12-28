@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\SystemConfigurationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,7 +39,12 @@ class LoginController extends Controller
 
         $throttleKey = Str::transliterate(Str::lower($validated['email']) . '|' . $request->ip());
 
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+        // Admin-configurable throttling (3-10 attempts, 30-900s); defaults equal the original 5 / 60s.
+        $policy = app(SystemConfigurationService::class);
+        $maxAttempts = $policy->loginMaxAttempts();
+        $decaySeconds = $policy->loginLockoutSeconds();
+
+        if (RateLimiter::tooManyAttempts($throttleKey, $maxAttempts)) {
             $seconds = RateLimiter::availableIn($throttleKey);
             $msg = "Too many login attempts. Please try again in {$seconds} seconds.";
             return $this->errorResponse($request, $msg, 429);
@@ -47,7 +53,7 @@ class LoginController extends Controller
         $remember = (bool) ($validated['remember'] ?? false);
 
         if (!Auth::attempt(['email' => $validated['email'], 'password' => $validated['password']], $remember)) {
-            RateLimiter::hit($throttleKey, 60);
+            RateLimiter::hit($throttleKey, $decaySeconds);
             return $this->errorResponse($request, 'These credentials do not match our records.', 422);
         }
 
@@ -58,7 +64,7 @@ class LoginController extends Controller
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            RateLimiter::hit($throttleKey, 60);
+            RateLimiter::hit($throttleKey, $decaySeconds);
 
             return $this->errorResponse($request, 'This account is currently inactive. Please contact hostel administration.', 403);
         }
@@ -68,7 +74,7 @@ class LoginController extends Controller
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            RateLimiter::hit($throttleKey, 60);
+            RateLimiter::hit($throttleKey, $decaySeconds);
 
             return $this->errorResponse($request, 'These credentials do not match the selected role.', 403);
         }

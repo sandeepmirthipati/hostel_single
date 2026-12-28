@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Services\SystemConfigurationService;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rules\Password as PasswordRule;
 
 class ChangePasswordRequest extends FormRequest
 {
@@ -24,7 +24,7 @@ class ChangePasswordRequest extends FormRequest
                 'string',
                 'confirmed',
                 'different:current_password',
-                PasswordRule::min(8)->letters()->numbers(),
+                app(SystemConfigurationService::class)->passwordRule(),
             ],
         ];
     }

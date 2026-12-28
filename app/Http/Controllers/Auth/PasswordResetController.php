@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\SystemConfigurationService;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password as PasswordRule;
+use Illuminate\Support\Facades\Facade;
 use Illuminate\View\View;
 
 class PasswordResetController extends Controller
@@ -56,6 +57,7 @@ class PasswordResetController extends Controller
 
         // Only dispatch reset links for existing active accounts, while always returning an identical neutral response.
         if ($user && $user->is_active) {
+            $this->applyResetExpiryPolicy();
             $status = Password::broker()->sendResetLink(['email' => $email]);
 
             if ($status === Password::RESET_THROTTLED) {
@@ -85,9 +87,11 @@ class PasswordResetController extends Controller
                 'required',
                 'string',
                 'confirmed',
-                PasswordRule::min(8)->letters()->numbers(),
+                app(SystemConfigurationService::class)->passwordRule(),
             ],
         ]);
+
+        $this->applyResetExpiryPolicy();
 
         $status = Password::broker()->reset(
             [
@@ -126,6 +130,22 @@ class PasswordResetController extends Controller
         return back()
             ->withInput($request->only('email'))
             ->withErrors(['email' => __($status)]);
+    }
+
+    /**
+     * Apply the configured reset-link lifetime (15-120 minutes, default 60) to the password broker.
+     * The broker is resolved lazily, so the config must be set before it is first used; the manager
+     * is also refreshed so a long-lived process (e.g. tests) never keeps a stale expiry.
+     */
+    private function applyResetExpiryPolicy(): void
+    {
+        $minutes = app(SystemConfigurationService::class)->passwordResetExpireMinutes();
+        $broker = config('auth.defaults.passwords', 'users');
+
+        config(["auth.passwords.{$broker}.expire" => $minutes]);
+
+        app()->forgetInstance('auth.password');
+        Facade::clearResolvedInstance('auth.password');
     }
 
     private function isSmtpConfigured(): bool

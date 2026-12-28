@@ -1,8 +1,16 @@
 *.log
 .DS_Store
 .env
+.env.*
+!.env.example
 .env.backup
 .env.production
+*.sql
+*.sql.gz
+*.dump
+*.pem
+*.key
+*.crt
 .phpactor.json
 .phpunit.result.cache
 /.fleet
